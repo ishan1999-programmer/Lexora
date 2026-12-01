@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/card";
 import { FileText, MoreHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "../ui/badge";
+import { Badge } from "../../ui/badge";
 
 interface DocumentCardProps {
   title: string;

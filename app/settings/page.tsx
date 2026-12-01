@@ -1,8 +1,8 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import ProfileSettings from "@/components/common/ProfileSettings";
-import AppearanceSettings from "@/components/common/AppearanceSettings";
-import WritingPreferencesSettings from "@/components/common/WritingPreferencesSettings";
-import AccountSettings from "@/components/common/AccountSettings";
+import ProfileSettings from "@/components/features/settings/ProfileSettings";
+import AppearanceSettings from "@/components/features/settings/AppearanceSettings";
+import WritingPreferencesSettings from "@/components/features/settings/WritingPreferencesSettings";
+import AccountSettings from "@/components/features/settings/AccountSettings";
 
 export default function SettingsPage() {
   return (

@@ -1,4 +1,4 @@
-import { Button } from "../ui/button";
+import { Button } from "../../ui/button";
 import SettingsPanel from "./SettingsPannel";
 import SettingsFieldRow from "./SettingsFieldRow";
 

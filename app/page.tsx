@@ -4,14 +4,14 @@ import {
   Mail,
   Sparkles,
   WandSparkles,
+  ArrowRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import dayjs from "dayjs";
-import WritingToolCard from "@/components/common/WritingToolCard";
-import DocumentRow from "@/components/common/RecentDocumentRow";
-import RecentActivityItem from "@/components/common/RecentActivityItem";
-import SectionHeading from "@/components/common/SectionHeading";
+import WritingToolCard from "@/components/features/home/WritingToolCard";
+import DocumentRow from "@/components/features/home/RecentDocumentRow";
+import RecentActivityItem from "@/components/features/home/RecentActivityItem";
 
 const writingTools = [
   {
@@ -109,7 +109,11 @@ export default function Home() {
         </Button>
       </header>
       <section className="mb-[33px]">
-        <SectionHeading title="What would you like to write?" />
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="font-heading text-[17px] font-semibold tracking-[-0.25px] text-foreground">
+            What would you like to write?
+          </h2>
+        </div>
         <div className="grid grid-cols-1 gap-[13px] sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
           {writingTools.map((tool) => (
             <WritingToolCard
@@ -123,7 +127,19 @@ export default function Home() {
       </section>
       <div className="grid grid-cols-1 gap-9 lg:grid-cols-[minmax(0,1.55fr)_minmax(240px,0.8fr)]">
         <section>
-          <SectionHeading title="Recent documents" link="View all" />
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="font-heading text-[17px] font-semibold tracking-[-0.25px] text-foreground">
+              Recent documents
+            </h2>
+
+            <Button
+              variant="link"
+              size="xs"
+              className="h-auto gap-1 p-0 text-[13px] text-[#b6bc83] no-underline hover:text-[#d0d59d] hover:no-underline"
+            >
+              View all <ArrowRight size={12} />
+            </Button>
+          </div>
           <div>
             {documents.map((document) => (
               <div key={document.title}>
@@ -134,7 +150,19 @@ export default function Home() {
           </div>
         </section>
         <section>
-          <SectionHeading title="Recent activity" link="View history" />
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="font-heading text-[17px] font-semibold tracking-[-0.25px] text-foreground">
+              Recent activity
+            </h2>
+
+            <Button
+              variant="link"
+              size="xs"
+              className="h-auto gap-1 p-0 text-[13px] text-[#b6bc83] no-underline hover:text-[#d0d59d] hover:no-underline"
+            >
+              View history <ArrowRight size={12} />
+            </Button>
+          </div>
           <div className="relative px-0 py-1 before:absolute before:bottom-[18px] before:left-[6px] before:top-[24px] before:border-l before:border-[#343434]">
             {activities.map((activity) => (
               <RecentActivityItem

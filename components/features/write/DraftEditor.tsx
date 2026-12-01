@@ -9,7 +9,7 @@ import {
   Sparkles,
   WandSparkles,
 } from "lucide-react";
-import SelectDropdown from "./SelectDropdown";
+import SelectDropdown from "../../common/SelectDropdown";
 
 const operations = [
   { label: "Summarize", icon: FileText },

@@ -1,4 +1,4 @@
-import DocumentEditor from "@/components/common/DocumentEditor";
+import DocumentEditor from "@/components/features/documents/DocumentEditor";
 
 // function DocumentToolbar() {
 //   return (

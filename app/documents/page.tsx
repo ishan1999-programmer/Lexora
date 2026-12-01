@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import FilterSelect from "@/components/common/FilterSelect";
-import DocumentCard from "@/components/common/DocumentCard";
+import DocumentCard from "@/components/features/documents/DocumentCard";
 
 const documents = [
   {

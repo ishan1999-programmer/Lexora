@@ -2,9 +2,9 @@ import { Search } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
-import HistoryDetailDialog from "@/components/common/HistoryDetailDialog";
+import HistoryDetailDialog from "@/components/features/history/HistoryDetailDialog";
 import FilterSelect from "@/components/common/FilterSelect";
-import HistoryEntry from "@/components/common/HistoryEntry";
+import HistoryEntry from "@/components/features/history/HistoryEntry";
 
 const historyItems = [
   {
@@ -95,7 +95,7 @@ export default function HistoryPage() {
           ))}
         </CardContent>
       </Card>
-      <HistoryDetailDialog open={true} />
+      <HistoryDetailDialog open={false} />
     </div>
   );
 }

@@ -1,5 +1,5 @@
-import DraftEditor from "@/components/common/DraftEditor";
-import LexoraResult from "@/components/common/LexoraResult";
+import DraftEditor from "@/components/features/write/DraftEditor";
+import LexoraResult from "@/components/features/write/LexoraResult";
 
 export default function WritePage() {
   return (
