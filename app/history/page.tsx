@@ -1,25 +1,10 @@
-import { ArrowUpRight, Search } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Search } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import HistoryDetailDialog from "@/components/common/HistoryDetailDialog";
-
-const operations = [
-  "All operations",
-  "Summarize",
-  "Improve writing",
-  "Change tone",
-  "Generate email",
-  "Translate",
-];
+import FilterSelect from "@/components/common/FilterSelect";
+import HistoryEntry from "@/components/common/HistoryEntry";
 
 const historyItems = [
   {
@@ -64,108 +49,52 @@ const historyItems = [
   },
 ];
 
-function PageHeader() {
-  return (
-    <header className="mb-7">
-      <p className="mb-2 text-[13px] text-muted-foreground">Your activity</p>
-      <h1 className="mb-[7px] font-heading text-[30px] font-semibold leading-tight tracking-[-0.8px] text-foreground">
-        History
-      </h1>
-      <p className="text-[15px] text-muted-foreground">
-        A record of the ideas you have worked through.
-      </p>
-    </header>
-  );
-}
-
-function HistoryToolbar() {
-  return (
-    <div className="flex flex-wrap items-center gap-2">
-      <label className="flex h-[33px] min-w-[220px] flex-1 items-center gap-[7px] rounded-md border border-[#343434] bg-[#202020] px-[9px] text-[#777] sm:flex-none">
-        <Search size={14} />
-        <Input
-          aria-label="Search history"
-          placeholder="Search history…"
-          className="h-auto w-full rounded-none border-0 bg-transparent p-0 text-[13px] text-foreground shadow-none outline-none placeholder:text-[#777] focus-visible:ring-0 sm:w-[190px]"
-        />
-      </label>
-      <Select defaultValue="All operations">
-        <SelectTrigger
-          aria-label="Filter by operation"
-          className="h-[33px] w-auto min-w-[145px] rounded-md border-[#343434] bg-[#202020] px-[9px] text-[13px] text-[#c5c3bd] shadow-none"
-        >
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent className="border-[#393939] bg-[#252525] text-[#d3d1cc]">
-          {operations.map((operation) => (
-            <SelectItem key={operation} value={operation} className="text-sm">
-              {operation}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    </div>
-  );
-}
-
-function HistoryEntry({
-  operation,
-  date,
-  original,
-  result,
-}: (typeof historyItems)[number]) {
-  return (
-    <article className="grid grid-cols-[minmax(100px,125px)_minmax(0,1fr)_30px] items-start gap-3 px-2 py-4 transition-colors hover:bg-[#202020] sm:gap-[17px]">
-      <div>
-        <h2 className="text-[13px] font-semibold text-[#b6bc83]">{operation}</h2>
-        <time className="mt-[5px] block text-[12px] text-[#777]">{date}</time>
-      </div>
-      <div className="min-w-0 text-[13px] leading-[1.55] text-[#bbb8b2]">
-        <p className="line-clamp-2">
-          <strong className="font-medium text-[#777]">Original</strong>
-          <span> · {original}</span>
-        </p>
-        <p className="mt-[5px] line-clamp-2 text-[#8f8c86]">
-          <strong className="font-medium text-[#777]">Result</strong>
-          <span> · {result}</span>
-        </p>
-      </div>
-      <Button
-        type="button"
-        variant="ghost"
-        size="icon-sm"
-        aria-label={`View ${operation} history details`}
-        className="size-[30px] rounded-md text-[#92908b] hover:border hover:border-[#363636] hover:bg-[#2a2a2a] hover:text-foreground"
-      >
-        <ArrowUpRight size={14} />
-      </Button>
-    </article>
-  );
-}
-
-function HistoryList() {
-  return (
-    <Card className="mt-5 gap-0 rounded-none border-x-0 border-b-0 border-t-[#303030] bg-transparent p-0 text-card-foreground shadow-none">
-      <CardContent className="p-0">
-        {historyItems.map((item, index) => (
-          <div key={`${item.operation}-${item.date}`}>
-            <HistoryEntry {...item} />
-            {index < historyItems.length - 1 ? (
-              <Separator className="bg-[#2c2c2c]" />
-            ) : null}
-          </div>
-        ))}
-      </CardContent>
-    </Card>
-  );
-}
-
 export default function HistoryPage() {
   return (
     <div className="w-full px-5 pb-[72px] pt-[37px] sm:px-8 lg:px-[42px]">
-      <PageHeader />
-      <HistoryToolbar />
-      <HistoryList />
+      <header className="mb-7">
+        <p className="mb-2 text-[13px] text-muted-foreground">Your activity</p>
+        <h1 className="mb-[7px] font-heading text-[30px] font-semibold leading-tight tracking-[-0.8px] text-foreground">
+          History
+        </h1>
+        <p className="text-[15px] text-muted-foreground">
+          A record of the ideas you have worked through.
+        </p>
+      </header>
+      <div className="flex flex-wrap items-center gap-2">
+        <label className="flex h-[33px] min-w-[220px] flex-1 items-center gap-[7px] rounded-md border border-[#343434] bg-[#202020] px-[9px] text-[#777] sm:flex-none">
+          <Search size={14} />
+          <Input
+            aria-label="Search history"
+            placeholder="Search history…"
+            className="h-auto w-full rounded-none border-0 bg-transparent p-0 text-[13px] text-foreground shadow-none outline-none placeholder:text-[#777] focus-visible:ring-0 sm:w-[190px]"
+          />
+        </label>
+        <FilterSelect
+          label="Filter by operation"
+          value="All operations"
+          items={[
+            "All operations",
+            "Summarize",
+            "Improve writing",
+            "Change tone",
+            "Generate email",
+            "Translate",
+          ]}
+        />
+      </div>
+      <Card className="mt-5 gap-0 rounded-none border-x-0 border-b-0 border-t-[#303030] bg-transparent p-0 text-card-foreground shadow-none">
+        <CardContent className="p-0">
+          {historyItems.map((item, index) => (
+            <div key={`${item.operation}-${item.date}`}>
+              <HistoryEntry {...item} />
+              {index < historyItems.length - 1 ? (
+                <Separator className="bg-[#2c2c2c]" />
+              ) : null}
+            </div>
+          ))}
+        </CardContent>
+      </Card>
       <HistoryDetailDialog open={false} />
     </div>
   );
