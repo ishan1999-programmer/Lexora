@@ -95,7 +95,7 @@ export default function HistoryPage() {
           ))}
         </CardContent>
       </Card>
-      <HistoryDetailDialog open={false} />
+      <HistoryDetailDialog open={true} />
     </div>
   );
 }

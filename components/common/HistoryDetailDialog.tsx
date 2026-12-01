@@ -1,10 +1,5 @@
 import { Button } from "@/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardHeader,
-} from "@/components/ui/card";
-import {
   Dialog,
   DialogClose,
   DialogContent,
@@ -14,37 +9,13 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
-
-function DetailCard({
-  label,
-  children,
-}: {
-  label: string;
-  children: string;
-}) {
-  return (
-    <Card className="gap-0 rounded-md border-[#343434] bg-[#202020] p-0 text-card-foreground shadow-none">
-      <CardHeader className="block p-3.5 pb-0">
-        <h3 className="text-[12px] font-medium uppercase tracking-[0.6px] text-[#85827c]">
-          {label}
-        </h3>
-      </CardHeader>
-      <CardContent className="px-3.5 pb-3.5 pt-2">
-        <p className="whitespace-pre-wrap text-[14px] leading-[1.7] text-[#d0cec8]">
-          {children}
-        </p>
-      </CardContent>
-    </Card>
-  );
-}
+import HistoryDetailCard from "./HistoryDetailCard";
 
 type HistoryDetailDialogProps = {
   open: boolean;
   onOpenChange?: (open: boolean) => void;
   operation?: string;
   date?: string;
-  original?: string;
-  result?: string;
 };
 
 export default function HistoryDetailDialog({
@@ -52,14 +23,12 @@ export default function HistoryDetailDialog({
   onOpenChange,
   operation = "Improve writing",
   date = "Today, 10:42 AM",
-  original = "hey maya just wanted to send a quick update that we made good progress on onboarding and i think the new flow is ready to look at whenever you have a chance this week",
-  result = "Hi Maya, I wanted to share a quick update: we’ve made good progress on the onboarding flow, and the new version is ready for your review. Whenever you have a chance this week, I’d love to hear your thoughts.",
 }: HistoryDetailDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         showCloseButton={false}
-        className="max-w-[680px] gap-0 rounded-xl border border-[#393939] bg-[#202020] p-0 text-foreground shadow-[0_20px_60px_#0008] ring-0"
+        className="w-[calc(100%-2rem)] max-h-[calc(100vh-2rem)] min-h-[360px] max-w-[820px] gap-0 rounded-xl border border-[#393939] bg-[#202020] p-0 text-foreground shadow-[0_20px_60px_#0008] ring-0 sm:max-w-[820px]"
       >
         <DialogHeader className="flex flex-row items-center justify-between gap-3 px-5 py-4">
           <div className="min-w-0">
@@ -86,12 +55,15 @@ export default function HistoryDetailDialog({
         </DialogHeader>
         <Separator className="bg-[#303030]" />
         <div className="grid gap-3 p-5 sm:grid-cols-2">
-          <DetailCard label="Original input">
-            {original}
-          </DetailCard>
-          <DetailCard label="Generated result">
-            {result}
-          </DetailCard>
+          <HistoryDetailCard
+            label="Original input"
+            value="hey maya just wanted to send a quick update that we made good progress on onboarding and i think the new flow is ready to look at whenever you have a chance this week"
+          />
+
+          <HistoryDetailCard
+            label="Generated result"
+            value="Hi Maya, I wanted to share a quick update: we’ve made good progress on the onboarding flow, and the new version is ready for your review. Whenever you have a chance this week, I’d love to hear your thoughts."
+          />
         </div>
         <Separator className="bg-[#303030]" />
         <DialogFooter className="flex-row flex-wrap justify-end gap-2 px-5 py-3.5">
