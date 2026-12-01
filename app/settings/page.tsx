@@ -26,11 +26,11 @@ import {
 function PageHeader() {
   return (
     <header className="mb-7">
-      <p className="mb-2 text-[11px] text-muted-foreground">Preferences</p>
-      <h1 className="mb-[7px] font-heading text-[27px] font-semibold leading-tight tracking-[-0.8px] text-foreground">
+      <p className="mb-2 text-[13px] text-muted-foreground">Preferences</p>
+      <h1 className="mb-[7px] font-heading text-[30px] font-semibold leading-tight tracking-[-0.8px] text-foreground">
         Settings
       </h1>
-      <p className="text-[13px] text-muted-foreground">
+      <p className="text-[15px] text-muted-foreground">
         Make your workspace feel like yours.
       </p>
     </header>
@@ -51,10 +51,10 @@ function FieldRow({
   return (
     <div className="grid grid-cols-1 items-start gap-2 border-b border-[#2c2c2c] py-[17px] sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-[18px]">
       <div>
-        <Label htmlFor={id} className="text-[11px] font-semibold text-foreground">
+        <Label htmlFor={id} className="text-[13px] font-semibold text-foreground">
           {label}
         </Label>
-        <p className="mt-1 text-[11px] leading-[1.45] text-[#85827c]">{help}</p>
+        <p className="mt-1 text-[13px] leading-[1.45] text-[#85827c]">{help}</p>
       </div>
       <div>{children}</div>
     </div>
@@ -74,13 +74,13 @@ function SettingsSelect({
     <Select defaultValue={value}>
       <SelectTrigger
         id={id}
-        className="h-9 w-full rounded-md border-[#3a3a3a] bg-[#202020] px-[10px] text-[11px] text-[#d4d2cd] shadow-none"
+        className="h-9 w-full rounded-md border-[#3a3a3a] bg-[#202020] px-[10px] text-[13px] text-[#d4d2cd] shadow-none"
       >
         <SelectValue />
       </SelectTrigger>
       <SelectContent className="border-[#393939] bg-[#252525] text-[#d3d1cc]">
         {options.map((option) => (
-          <SelectItem key={option} value={option} className="text-xs">
+          <SelectItem key={option} value={option} className="text-sm">
             {option}
           </SelectItem>
         ))}
@@ -101,16 +101,16 @@ function SettingsPanel({
   return (
     <section className="w-full max-w-[690px]">
       <CardHeader className="gap-1 px-0 pb-0">
-        <CardTitle className="text-[17px] font-semibold leading-normal">
+        <CardTitle className="text-[19px] font-semibold leading-normal">
           {title}
         </CardTitle>
-        <CardDescription className="text-[11px] text-muted-foreground">
+        <CardDescription className="text-[13px] text-muted-foreground">
           {description}
         </CardDescription>
       </CardHeader>
       <CardContent className="px-0 pt-[6px]">{children}</CardContent>
       <div className="mt-[18px] flex justify-end">
-        <Button className="h-8 rounded-md border border-primary bg-primary px-[10px] text-[11px] font-semibold text-primary-foreground hover:bg-[#b4ba88]">
+        <Button className="h-8 rounded-md border border-primary bg-primary px-[10px] text-[13px] font-semibold text-primary-foreground hover:bg-[#b4ba88]">
           Save changes
         </Button>
       </div>
@@ -132,7 +132,7 @@ function ProfileSettings() {
         <Input
           id="profile-name"
           defaultValue="Sam Taylor"
-          className="h-[35px] rounded-[5px] border-[#3a3a3a] bg-[#202020] px-[10px] text-[11px] shadow-none focus-visible:ring-0"
+          className="h-[35px] rounded-[5px] border-[#3a3a3a] bg-[#202020] px-[10px] text-[13px] shadow-none focus-visible:ring-0"
         />
       </FieldRow>
       <FieldRow
@@ -144,7 +144,7 @@ function ProfileSettings() {
           id="profile-email"
           type="email"
           defaultValue="sam.taylor@example.com"
-          className="h-[35px] rounded-[5px] border-[#3a3a3a] bg-[#202020] px-[10px] text-[11px] shadow-none focus-visible:ring-0"
+          className="h-[35px] rounded-[5px] border-[#3a3a3a] bg-[#202020] px-[10px] text-[13px] shadow-none focus-visible:ring-0"
         />
       </FieldRow>
       <FieldRow
@@ -156,7 +156,7 @@ function ProfileSettings() {
           id="profile-photo"
           variant="outline"
           size="xs"
-          className="h-[30px] rounded-md border-[#393939] bg-[#242424] px-[9px] text-[11px] text-[#deddd8] hover:bg-[#303030]"
+          className="h-[30px] rounded-md border-[#393939] bg-[#242424] px-[9px] text-[13px] text-[#deddd8] hover:bg-[#303030]"
         >
           Change photo
         </Button>
@@ -251,7 +251,7 @@ function AccountSettings() {
           id="password"
           variant="outline"
           size="xs"
-          className="h-[30px] rounded-md border-[#393939] bg-[#242424] px-[9px] text-[11px] text-[#deddd8] hover:bg-[#303030]"
+          className="h-[30px] rounded-md border-[#393939] bg-[#242424] px-[9px] text-[13px] text-[#deddd8] hover:bg-[#303030]"
         >
           Change password
         </Button>
@@ -261,7 +261,7 @@ function AccountSettings() {
           id="sign-out"
           variant="outline"
           size="xs"
-          className="h-[30px] rounded-md border-[#393939] bg-[#242424] px-[9px] text-[11px] text-[#deddd8] hover:bg-[#303030]"
+          className="h-[30px] rounded-md border-[#393939] bg-[#242424] px-[9px] text-[13px] text-[#deddd8] hover:bg-[#303030]"
         >
           Sign out
         </Button>
@@ -275,7 +275,7 @@ function AccountSettings() {
           id="delete-account"
           variant="outline"
           size="xs"
-          className="h-[30px] rounded-md border-[#493737] bg-transparent px-[9px] text-[11px] text-[#dc9b9b] hover:bg-[#2b2020] hover:text-[#e5aaaa]"
+          className="h-[30px] rounded-md border-[#493737] bg-transparent px-[9px] text-[13px] text-[#dc9b9b] hover:bg-[#2b2020] hover:text-[#e5aaaa]"
         >
           Delete account
         </Button>
@@ -297,25 +297,25 @@ function SettingsTabs() {
       >
         <TabsTrigger
           value="Profile"
-          className="h-auto flex-none justify-start rounded-[5px] px-[10px] py-[9px] text-xs text-[#a09d97] data-active:bg-[#2e3022] data-active:text-[#e2e5ca] after:hidden"
+          className="h-auto flex-none justify-start rounded-[5px] px-[10px] py-[9px] text-sm text-[#a09d97] data-active:bg-[#2e3022] data-active:text-[#e2e5ca] after:hidden"
         >
           Profile
         </TabsTrigger>
         <TabsTrigger
           value="Appearance"
-          className="h-auto flex-none justify-start rounded-[5px] px-[10px] py-[9px] text-xs text-[#a09d97] data-active:bg-[#2e3022] data-active:text-[#e2e5ca] after:hidden"
+          className="h-auto flex-none justify-start rounded-[5px] px-[10px] py-[9px] text-sm text-[#a09d97] data-active:bg-[#2e3022] data-active:text-[#e2e5ca] after:hidden"
         >
           Appearance
         </TabsTrigger>
         <TabsTrigger
           value="Writing preferences"
-          className="h-auto flex-none justify-start rounded-[5px] px-[10px] py-[9px] text-xs text-[#a09d97] data-active:bg-[#2e3022] data-active:text-[#e2e5ca] after:hidden"
+          className="h-auto flex-none justify-start rounded-[5px] px-[10px] py-[9px] text-sm text-[#a09d97] data-active:bg-[#2e3022] data-active:text-[#e2e5ca] after:hidden"
         >
           Writing preferences
         </TabsTrigger>
         <TabsTrigger
           value="Account"
-          className="h-auto flex-none justify-start rounded-[5px] px-[10px] py-[9px] text-xs text-[#a09d97] data-active:bg-[#2e3022] data-active:text-[#e2e5ca] after:hidden"
+          className="h-auto flex-none justify-start rounded-[5px] px-[10px] py-[9px] text-sm text-[#a09d97] data-active:bg-[#2e3022] data-active:text-[#e2e5ca] after:hidden"
         >
           Account
         </TabsTrigger>

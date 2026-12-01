@@ -90,21 +90,21 @@ export default function Home() {
     <div className="w-full px-5 pb-[72px] pt-[37px] sm:px-8 lg:px-[42px]">
       <header className="mb-7 flex items-start justify-between gap-5 pb-[2px]">
         <div>
-          <p className="mb-2 text-[11px] tracking-[0.2px] text-muted-foreground">
+          <p className="mb-2 text-[13px] tracking-[0.2px] text-muted-foreground">
             {/* {dayjs().format("dddd, MMMM D")} */}
           </p>
-          <h1 className="mb-[7px] font-heading text-[27px] font-semibold leading-tight tracking-[-0.8px] text-foreground">
+          <h1 className="mb-[7px] font-heading text-[30px] font-semibold leading-tight tracking-[-0.8px] text-foreground">
             Good morning, Sam
           </h1>
-          <p className="text-[13px] text-muted-foreground">
+          <p className="text-[15px] text-muted-foreground">
             A quiet space to get your next thought into words.
           </p>
         </div>
         <Button
           size="sm"
-          className="h-9 shrink-0 rounded-md border border-primary bg-primary px-3 text-xs font-semibold text-primary-foreground hover:bg-[#b4ba88]"
+          className="h-9 shrink-0 rounded-md border border-primary bg-primary px-3 text-sm font-semibold text-primary-foreground hover:bg-[#b4ba88]"
         >
-          <span className="text-base leading-none">＋</span>
+          <span className="text-lg leading-none">＋</span>
           New writing
         </Button>
       </header>

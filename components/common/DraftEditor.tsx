@@ -24,8 +24,8 @@ export default function DraftEditor() {
     <Card className="min-h-[570px] gap-0 rounded-[9px] border-[#303030] bg-[#1d1d1d] p-0 text-card-foreground shadow-none">
       <CardHeader className="flex grid-cols-none items-center justify-between gap-3 rounded-none border-b border-[#2d2d2d] px-[17px] pb-3 pt-[15px]">
         <div>
-          <h2 className="text-xs font-semibold text-foreground">Your draft</h2>
-          <p className="mt-0.5 text-[10px] text-[#6c6b68]">
+          <h2 className="text-sm font-semibold text-foreground">Your draft</h2>
+          <p className="mt-0.5 text-[12px] text-[#6c6b68]">
             Start with a thought, rough notes, or a full draft.
           </p>
         </div>
@@ -38,7 +38,7 @@ export default function DraftEditor() {
               key={label}
               variant="ghost"
               size="xs"
-              className={`h-[29px] rounded-[5px] border px-[9px] text-[10px] transition-colors ${
+              className={`h-[29px] rounded-[5px] border px-[9px] text-[12px] transition-colors ${
                 index === 0
                   ? "border-[#555b3b] bg-[#303322] text-[#e1e5c8]"
                   : "border-transparent text-[#9b9994] hover:bg-[#282828] hover:text-[#ddd]"
@@ -51,7 +51,7 @@ export default function DraftEditor() {
         </div>
       </div>
       <div className="flex min-h-14 flex-wrap items-center gap-3 border-b border-[#2c2c2c] bg-[#202020] px-[13px] py-[11px]">
-        <span className="mr-[-5px] text-[10px] text-[#77756f]">Options</span>
+        <span className="mr-[-5px] text-[12px] text-[#77756f]">Options</span>
         <SelectDropdown
           label="Length"
           value="Concise"
@@ -69,10 +69,10 @@ export default function DraftEditor() {
         placeholder={
           "Paste or write something here…\n\nTip: A little context helps WriteAI understand what you need."
         }
-        className="min-h-[250px] w-full flex-1 resize-none rounded-none border-0 bg-transparent px-[18px] py-[19px] text-[13px] leading-[1.75] text-[#d9d7d2] shadow-none outline-none placeholder:text-[#66645f] focus-visible:ring-0"
+        className="min-h-[250px] w-full flex-1 resize-none rounded-none border-0 bg-transparent px-[18px] py-[19px] text-[15px] leading-[1.75] text-[#d9d7d2] shadow-none outline-none placeholder:text-[#66645f] focus-visible:ring-0"
       />
       <CardFooter className="flex-wrap justify-between gap-2.5 border-t border-[#2d2d2d] px-[13px] py-2.5">
-        <span className="text-[10px] text-[#77756f]">
+        <span className="text-[12px] text-[#77756f]">
           0 words · 0 characters
         </span>
         <div className="flex items-center gap-1.5">
@@ -80,14 +80,14 @@ export default function DraftEditor() {
             type="button"
             variant="outline"
             size="xs"
-            className="h-[30px] rounded-md border-[#393939] bg-[#242424] px-[9px] text-[11px] text-[#deddd8] hover:bg-[#303030]"
+            className="h-[30px] rounded-md border-[#393939] bg-[#242424] px-[9px] text-[13px] text-[#deddd8] hover:bg-[#303030]"
           >
             Clear
           </Button>
           <Button
             type="button"
             size="xs"
-            className="h-[30px] rounded-md border border-primary bg-primary px-[9px] text-[11px] font-semibold text-primary-foreground hover:bg-[#b4ba88]"
+            className="h-[30px] rounded-md border border-primary bg-primary px-[9px] text-[13px] font-semibold text-primary-foreground hover:bg-[#b4ba88]"
           >
             <Sparkles size={12} />
             Generate

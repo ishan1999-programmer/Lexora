@@ -24,12 +24,12 @@ export default function WritingToolCard({
         <div className="mb-[13px] grid size-[30px] place-items-center rounded-[7px] bg-[#2b2d22] text-primary">
           <Icon size={15} strokeWidth={1.8} />
         </div>
-        <CardTitle className="text-xs font-semibold leading-normal">
+        <CardTitle className="text-sm font-semibold leading-normal">
           {title}
         </CardTitle>
       </CardHeader>
       <CardContent className="px-0 pt-[5px]">
-        <CardDescription className="text-[11px] leading-[1.45]">
+        <CardDescription className="text-[13px] leading-[1.45]">
           {description}
         </CardDescription>
       </CardContent>

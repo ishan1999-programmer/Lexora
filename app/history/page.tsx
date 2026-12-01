@@ -67,11 +67,11 @@ const historyItems = [
 function PageHeader() {
   return (
     <header className="mb-7">
-      <p className="mb-2 text-[11px] text-muted-foreground">Your activity</p>
-      <h1 className="mb-[7px] font-heading text-[27px] font-semibold leading-tight tracking-[-0.8px] text-foreground">
+      <p className="mb-2 text-[13px] text-muted-foreground">Your activity</p>
+      <h1 className="mb-[7px] font-heading text-[30px] font-semibold leading-tight tracking-[-0.8px] text-foreground">
         History
       </h1>
-      <p className="text-[13px] text-muted-foreground">
+      <p className="text-[15px] text-muted-foreground">
         A record of the ideas you have worked through.
       </p>
     </header>
@@ -86,19 +86,19 @@ function HistoryToolbar() {
         <Input
           aria-label="Search history"
           placeholder="Search history…"
-          className="h-auto w-full rounded-none border-0 bg-transparent p-0 text-[11px] text-foreground shadow-none outline-none placeholder:text-[#777] focus-visible:ring-0 sm:w-[190px]"
+          className="h-auto w-full rounded-none border-0 bg-transparent p-0 text-[13px] text-foreground shadow-none outline-none placeholder:text-[#777] focus-visible:ring-0 sm:w-[190px]"
         />
       </label>
       <Select defaultValue="All operations">
         <SelectTrigger
           aria-label="Filter by operation"
-          className="h-[33px] w-auto min-w-[145px] rounded-md border-[#343434] bg-[#202020] px-[9px] text-[11px] text-[#c5c3bd] shadow-none"
+          className="h-[33px] w-auto min-w-[145px] rounded-md border-[#343434] bg-[#202020] px-[9px] text-[13px] text-[#c5c3bd] shadow-none"
         >
           <SelectValue />
         </SelectTrigger>
         <SelectContent className="border-[#393939] bg-[#252525] text-[#d3d1cc]">
           {operations.map((operation) => (
-            <SelectItem key={operation} value={operation} className="text-xs">
+            <SelectItem key={operation} value={operation} className="text-sm">
               {operation}
             </SelectItem>
           ))}
@@ -117,10 +117,10 @@ function HistoryEntry({
   return (
     <article className="grid grid-cols-[minmax(100px,125px)_minmax(0,1fr)_30px] items-start gap-3 px-2 py-4 transition-colors hover:bg-[#202020] sm:gap-[17px]">
       <div>
-        <h2 className="text-[11px] font-semibold text-[#b6bc83]">{operation}</h2>
-        <time className="mt-[5px] block text-[10px] text-[#777]">{date}</time>
+        <h2 className="text-[13px] font-semibold text-[#b6bc83]">{operation}</h2>
+        <time className="mt-[5px] block text-[12px] text-[#777]">{date}</time>
       </div>
-      <div className="min-w-0 text-[11px] leading-[1.55] text-[#bbb8b2]">
+      <div className="min-w-0 text-[13px] leading-[1.55] text-[#bbb8b2]">
         <p className="line-clamp-2">
           <strong className="font-medium text-[#777]">Original</strong>
           <span> · {original}</span>

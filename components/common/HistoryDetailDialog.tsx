@@ -25,12 +25,12 @@ function DetailCard({
   return (
     <Card className="gap-0 rounded-md border-[#343434] bg-[#202020] p-0 text-card-foreground shadow-none">
       <CardHeader className="block p-3.5 pb-0">
-        <h3 className="text-[10px] font-medium uppercase tracking-[0.6px] text-[#85827c]">
+        <h3 className="text-[12px] font-medium uppercase tracking-[0.6px] text-[#85827c]">
           {label}
         </h3>
       </CardHeader>
       <CardContent className="px-3.5 pb-3.5 pt-2">
-        <p className="whitespace-pre-wrap text-[12px] leading-[1.7] text-[#d0cec8]">
+        <p className="whitespace-pre-wrap text-[14px] leading-[1.7] text-[#d0cec8]">
           {children}
         </p>
       </CardContent>
@@ -63,7 +63,7 @@ export default function HistoryDetailDialog({
       >
         <DialogHeader className="flex flex-row items-center justify-between gap-3 px-5 py-4">
           <div className="min-w-0">
-            <DialogTitle className="truncate text-sm font-semibold">
+            <DialogTitle className="truncate text-base font-semibold">
               {operation} · {date}
             </DialogTitle>
             <DialogDescription className="sr-only">
@@ -101,7 +101,7 @@ export default function HistoryDetailDialog({
                 type="button"
                 variant="outline"
                 size="xs"
-                className="h-8 rounded-md border-[#393939] bg-[#242424] px-3 text-[11px] text-[#deddd8] hover:bg-[#303030]"
+                className="h-8 rounded-md border-[#393939] bg-[#242424] px-3 text-[13px] text-[#deddd8] hover:bg-[#303030]"
               />
             }
           >
@@ -110,7 +110,7 @@ export default function HistoryDetailDialog({
           <Button
             type="button"
             size="xs"
-            className="h-8 rounded-md border border-primary bg-primary px-3 text-[11px] font-semibold text-primary-foreground hover:bg-[#b4ba88]"
+            className="h-8 rounded-md border border-primary bg-primary px-3 text-[13px] font-semibold text-primary-foreground hover:bg-[#b4ba88]"
           >
             Save as Document
           </Button>

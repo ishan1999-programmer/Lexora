@@ -73,15 +73,15 @@ function PageHeader() {
   return (
     <header className="mb-7 flex items-start justify-between gap-5">
       <div>
-        <p className="mb-2 text-[11px] text-muted-foreground">Your writing space</p>
-        <h1 className="mb-[7px] font-heading text-[27px] font-semibold leading-tight tracking-[-0.8px] text-foreground">
+        <p className="mb-2 text-[13px] text-muted-foreground">Your writing space</p>
+        <h1 className="mb-[7px] font-heading text-[30px] font-semibold leading-tight tracking-[-0.8px] text-foreground">
           My documents
         </h1>
-        <p className="text-[13px] text-muted-foreground">
+        <p className="text-[15px] text-muted-foreground">
           Drafts and ideas you have saved along the way.
         </p>
       </div>
-      <Button className="h-9 shrink-0 rounded-md border border-primary bg-primary px-3 text-xs font-semibold text-primary-foreground hover:bg-[#b4ba88]">
+      <Button className="h-9 shrink-0 rounded-md border border-primary bg-primary px-3 text-sm font-semibold text-primary-foreground hover:bg-[#b4ba88]">
         <Plus size={14} />
         New document
       </Button>
@@ -102,13 +102,13 @@ function FilterSelect({
     <Select defaultValue={value}>
       <SelectTrigger
         aria-label={label}
-        className="h-[33px] w-auto min-w-[140px] rounded-md border-[#343434] bg-[#202020] px-[9px] text-[11px] text-[#c5c3bd] shadow-none"
+        className="h-[33px] w-auto min-w-[140px] rounded-md border-[#343434] bg-[#202020] px-[9px] text-[13px] text-[#c5c3bd] shadow-none"
       >
         <SelectValue />
       </SelectTrigger>
       <SelectContent className="border-[#393939] bg-[#252525] text-[#d3d1cc]">
         {items.map((item) => (
-          <SelectItem key={item} value={item} className="text-xs">
+          <SelectItem key={item} value={item} className="text-sm">
             {item}
           </SelectItem>
         ))}
@@ -125,7 +125,7 @@ function DocumentToolbar() {
         <Input
           aria-label="Search documents"
           placeholder="Search documents…"
-          className="h-auto w-full rounded-none border-0 bg-transparent p-0 text-[11px] text-foreground shadow-none outline-none placeholder:text-[#777] focus-visible:ring-0 sm:w-[190px]"
+          className="h-auto w-full rounded-none border-0 bg-transparent p-0 text-[13px] text-foreground shadow-none outline-none placeholder:text-[#777] focus-visible:ring-0 sm:w-[190px]"
         />
       </label>
       <FilterSelect
@@ -173,7 +173,7 @@ function OperationTag({ label }: { label: string }) {
   return (
     <Badge
       variant="outline"
-      className="h-auto rounded border-[#3b3e2d] bg-transparent px-[5px] py-0.5 text-[9px] font-normal text-[#b7bd88]"
+      className="h-auto rounded border-[#3b3e2d] bg-transparent px-[5px] py-0.5 text-[11px] font-normal text-[#b7bd88]"
     >
       {label}
     </Badge>
@@ -201,15 +201,15 @@ function DocumentCard({
         </Button>
       </CardHeader>
       <CardContent className="px-0 pt-[13px]">
-        <CardTitle className="mb-1.5 truncate text-xs font-semibold leading-normal">
+        <CardTitle className="mb-1.5 truncate text-sm font-semibold leading-normal">
           {title}
         </CardTitle>
-        <p className="line-clamp-3 text-[10px] leading-[1.55] text-[#99968f]">
+        <p className="line-clamp-3 text-[12px] leading-[1.55] text-[#99968f]">
           {preview}
         </p>
       </CardContent>
       <CardFooter className="mt-auto justify-between gap-2 px-0 pt-[15px]">
-        <time className="text-[10px] text-[#74716c]">{date}</time>
+        <time className="text-[12px] text-[#74716c]">{date}</time>
         <OperationTag label={operation} />
       </CardFooter>
     </Card>
