@@ -1,0 +1,30 @@
+import { FileText } from "lucide-react";
+
+interface RecentDocumentRowProps {
+  title: string;
+  preview: string;
+  date: string;
+}
+
+export default function RecentDocumentRow({
+  title,
+  preview,
+  date,
+}: RecentDocumentRowProps) {
+  return (
+    <div className="flex items-center gap-3 rounded-[5px] px-[10px] py-[11px] transition-colors hover:bg-[#222]">
+      <div className="grid h-8 w-[29px] shrink-0 place-items-center rounded-[5px] bg-[#292929] text-[13px] text-[#aaa]">
+        <FileText size={14} strokeWidth={1.7} />
+      </div>
+      <div className="min-w-0 flex-1">
+        <h3 className="truncate text-xs font-semibold text-foreground">
+          {title}
+        </h3>
+        <p className="mt-[3px] truncate text-[10px] text-muted-foreground">
+          {preview}
+        </p>
+      </div>
+      <time className="shrink-0 text-[10px] text-[#6c6b68]">{date}</time>
+    </div>
+  );
+}

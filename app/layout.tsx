@@ -1,6 +1,6 @@
 import "./globals.css";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
-import Sidebar from "@/components/common/Sidebar";
+import Sidebar from "@/components/layout/Sidebar";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -8,7 +8,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <SidebarProvider>
           <Sidebar />
-          <main>
+          <main className="min-w-0 flex-1">
             <SidebarTrigger />
             {children}
           </main>
