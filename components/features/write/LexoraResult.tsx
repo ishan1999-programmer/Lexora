@@ -7,7 +7,15 @@ import {
   CardHeader,
 } from "@/components/ui/card";
 
-export default function LexoraResult() {
+interface DraftEditorProps {
+  resultText: string;
+  isResultGenerating: boolean;
+}
+
+export default function LexoraResult({
+  resultText,
+  isResultGenerating,
+}: DraftEditorProps) {
   return (
     <Card className="min-h-[570px] gap-0 rounded-[9px] border-[#303030] bg-[#1d1d1d] p-0 text-card-foreground shadow-none">
       <CardHeader className="flex grid-cols-none items-center justify-between gap-3 rounded-none border-b border-[#2d2d2d] px-[17px] pb-3 pt-[15px]">
@@ -21,19 +29,7 @@ export default function LexoraResult() {
         </div>
       </CardHeader>
       <CardContent className="flex flex-1 whitespace-pre-wrap px-5 py-5 text-[15px] leading-[1.8] text-[#d9d7d2]">
-        <p>
-          Hi Maya,
-          <br />
-          <br />
-          I wanted to share a quick update: we’ve made good progress on the
-          onboarding flow, and the new version is ready for your review.
-          Whenever you have a chance this week, I’d love to hear your thoughts.
-          <br />
-          <br />
-          Thanks,
-          <br />
-          Sam
-        </p>
+        {isResultGenerating ? "Lexora is generating..." : resultText}
       </CardContent>
       <CardFooter className="flex-wrap gap-1.5 border-t border-[#2d2d2d] px-[13px] py-[11px]">
         <Button

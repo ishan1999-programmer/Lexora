@@ -12,16 +12,19 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import SelectDropdown from "../../common/SelectDropdown";
-import { useState } from "react";
+import { useState, Dispatch, SetStateAction } from "react";
 
 interface DraftEditorProps {
   draftText: string;
   handleDraftText: (text: string) => void;
+  handleResultText: (text: string) => void;
+  setIsResultGenerating: Dispatch<SetStateAction<boolean>>;
+  isResultGenerating: boolean;
 }
 
 type Operation =
   | "summarize"
-  | "improve"
+  | "improveWriting"
   | "changeTone"
   | "generateEmail"
   | "translate";
@@ -29,7 +32,7 @@ type Operation =
 interface Option {
   key: string;
   label: string;
-  inputType: string;
+  inputType: "select" | "button";
   value: string;
   options?: string[];
 }
@@ -38,7 +41,7 @@ type OperationOptionsMap = Record<Operation, Option[]>;
 
 const operations: { label: string; icon: LucideIcon; value: Operation }[] = [
   { label: "Summarize", icon: FileText, value: "summarize" },
-  { label: "Improve", icon: WandSparkles, value: "improve" },
+  { label: "Improve", icon: WandSparkles, value: "improveWriting" },
   { label: "Change tone", icon: Sparkles, value: "changeTone" },
   { label: "Generate email", icon: Mail, value: "generateEmail" },
   { label: "Translate", icon: Languages, value: "translate" },
@@ -61,7 +64,7 @@ const operationOptionsMap: OperationOptionsMap = {
       options: ["Paragraph", "Bullet Points"],
     },
   ],
-  improve: [
+  improveWriting: [
     {
       key: "focus",
       label: "Focus",
@@ -133,11 +136,25 @@ const operationOptionsMap: OperationOptionsMap = {
 export default function DraftEditor({
   draftText,
   handleDraftText,
+  handleResultText,
+  setIsResultGenerating,
+  isResultGenerating,
 }: DraftEditorProps) {
   const [operation, setOperation] = useState<Operation>("summarize");
   const [selectedOptions, setSelectedOptions] = useState<Option[]>(
     operationOptionsMap[operation],
   );
+
+  function prepareInput() {
+    return {
+      text: draftText,
+      operation,
+      options: selectedOptions.map((val) => ({
+        label: val.label,
+        value: val.value,
+      })),
+    };
+  }
 
   function handleOperationChange(operation: Operation) {
     setOperation(operation);
@@ -150,6 +167,26 @@ export default function DraftEditor({
         val.key === key ? { ...val, value: value } : val,
       );
     });
+  }
+
+  async function handleGenerateResult() {
+    setIsResultGenerating(true);
+    const data = prepareInput();
+    try {
+      const response = await fetch("/api/document", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+      const jsonResponse = await response.json();
+      handleResultText(jsonResponse.result);
+    } catch (error) {
+      console.log("error", error);
+    } finally {
+      setIsResultGenerating(false);
+    }
   }
 
   return (
@@ -251,6 +288,8 @@ export default function DraftEditor({
             type="button"
             size="xs"
             className="h-[30px] rounded-md border border-primary bg-primary px-[9px] text-[13px] font-semibold text-primary-foreground hover:bg-[#b4ba88]"
+            onClick={handleGenerateResult}
+            disabled={isResultGenerating}
           >
             <Sparkles size={12} />
             Generate

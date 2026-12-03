@@ -6,9 +6,14 @@ import LexoraResult from "@/components/features/write/LexoraResult";
 export default function WritePage() {
   const [draftText, setDraftText] = useState<string>("");
   const [resultText, setResultText] = useState<string>("");
+  const [isResultGenerating, setIsResultGenerating] = useState<boolean>(false);
 
   function handleDraftText(text: string) {
     setDraftText(text);
+  }
+
+  function handleResultText(text: string) {
+    setResultText(text);
   }
 
   return (
@@ -32,8 +37,17 @@ export default function WritePage() {
         </Button> */}
       </header>
       <div className="grid grid-cols-1 items-stretch gap-[15px] min-[850px]:grid-cols-2">
-        <DraftEditor draftText={draftText} handleDraftText={handleDraftText} />
-        <LexoraResult />
+        <DraftEditor
+          draftText={draftText}
+          handleDraftText={handleDraftText}
+          handleResultText={handleResultText}
+          setIsResultGenerating={setIsResultGenerating}
+          isResultGenerating={isResultGenerating}
+        />
+        <LexoraResult
+          resultText={resultText}
+          isResultGenerating={isResultGenerating}
+        />
       </div>
     </div>
   );
