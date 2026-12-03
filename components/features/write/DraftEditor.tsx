@@ -8,18 +8,150 @@ import {
   Mail,
   Sparkles,
   WandSparkles,
+  Check,
+  type LucideIcon,
 } from "lucide-react";
 import SelectDropdown from "../../common/SelectDropdown";
+import { useState } from "react";
 
-const operations = [
-  { label: "Summarize", icon: FileText },
-  { label: "Improve", icon: WandSparkles },
-  { label: "Change tone", icon: Sparkles },
-  { label: "Generate email", icon: Mail },
-  { label: "Translate", icon: Languages },
+interface DraftEditorProps {
+  draftText: string;
+  handleDraftText: (text: string) => void;
+}
+
+type Operation =
+  | "summarize"
+  | "improve"
+  | "changeTone"
+  | "generateEmail"
+  | "translate";
+
+interface Option {
+  key: string;
+  label: string;
+  inputType: string;
+  value: string;
+  options?: string[];
+}
+
+type OperationOptionsMap = Record<Operation, Option[]>;
+
+const operations: { label: string; icon: LucideIcon; value: Operation }[] = [
+  { label: "Summarize", icon: FileText, value: "summarize" },
+  { label: "Improve", icon: WandSparkles, value: "improve" },
+  { label: "Change tone", icon: Sparkles, value: "changeTone" },
+  { label: "Generate email", icon: Mail, value: "generateEmail" },
+  { label: "Translate", icon: Languages, value: "translate" },
 ];
 
-export default function DraftEditor() {
+const operationOptionsMap: OperationOptionsMap = {
+  summarize: [
+    {
+      key: "length",
+      label: "Length",
+      value: "Concise",
+      inputType: "select",
+      options: ["Concise", "Balanced", "Detailed"],
+    },
+    {
+      key: "format",
+      label: "Format",
+      value: "Paragraph",
+      inputType: "select",
+      options: ["Paragraph", "Bullet Points"],
+    },
+  ],
+  improve: [
+    {
+      key: "focus",
+      label: "Focus",
+      value: "Clarity and flow",
+      inputType: "select",
+      options: [
+        "Clarity and flow",
+        "Grammar",
+        "Conciseness",
+        "Professional polish",
+      ],
+    },
+  ],
+  changeTone: [
+    {
+      key: "tone",
+      label: "Tone",
+      value: "Professional",
+      inputType: "select",
+      options: [
+        "Professional",
+        "Friendly",
+        "Confident",
+        "Academic",
+        "Empathetic",
+      ],
+    },
+  ],
+  generateEmail: [
+    {
+      key: "purpose",
+      label: "Purpose",
+      value: "Follow-up",
+      inputType: "select",
+      options: ["Follow-up", "Introduction", "Request", "Announcement"],
+    },
+    {
+      key: "tone",
+      label: "Tone",
+      value: "Warm and professional",
+      inputType: "select",
+      options: ["Warm and professional", "Friendly", "Formal"],
+    },
+    {
+      key: "subject",
+      label: "Subject",
+      value: "yes",
+      inputType: "button",
+    },
+  ],
+  translate: [
+    {
+      key: "from",
+      label: "From",
+      value: "Auto-detect",
+      inputType: "select",
+      options: ["Auto-detect", "English", "Hindi", "Spanish", "French"],
+    },
+    {
+      key: "to",
+      label: "To",
+      value: "English",
+      inputType: "select",
+      options: ["English", "Hindi", "Spanish", "French"],
+    },
+  ],
+};
+
+export default function DraftEditor({
+  draftText,
+  handleDraftText,
+}: DraftEditorProps) {
+  const [operation, setOperation] = useState<Operation>("summarize");
+  const [selectedOptions, setSelectedOptions] = useState<Option[]>(
+    operationOptionsMap[operation],
+  );
+
+  function handleOperationChange(operation: Operation) {
+    setOperation(operation);
+    setSelectedOptions(operationOptionsMap[operation]);
+  }
+
+  function handleSelectedOptionsChange(key: string, value: string) {
+    setSelectedOptions((prev) => {
+      return prev.map((val) =>
+        val.key === key ? { ...val, value: value } : val,
+      );
+    });
+  }
+
   return (
     <Card className="min-h-[570px] gap-0 rounded-[9px] border-[#303030] bg-[#1d1d1d] p-0 text-card-foreground shadow-none">
       <CardHeader className="flex grid-cols-none items-center justify-between gap-3 rounded-none border-b border-[#2d2d2d] px-[17px] pb-3 pt-[15px]">
@@ -32,17 +164,18 @@ export default function DraftEditor() {
       </CardHeader>
       <div className="border-b border-[#2d2d2d] px-3 pb-[9px] pt-[10px]">
         <div className="flex flex-wrap gap-[5px]">
-          {operations.map(({ label, icon: Icon }, index) => (
+          {operations.map(({ value, label, icon: Icon }) => (
             <Button
               type="button"
               key={label}
               variant="ghost"
               size="xs"
               className={`h-[29px] rounded-[5px] border px-[9px] text-[12px] transition-colors ${
-                index === 0
+                value === operation
                   ? "border-[#555b3b] bg-[#303322] text-[#e1e5c8]"
                   : "border-transparent text-[#9b9994] hover:bg-[#282828] hover:text-[#ddd]"
               }`}
+              onClick={() => handleOperationChange(value)}
             >
               <Icon size={12} />
               {label}
@@ -52,16 +185,43 @@ export default function DraftEditor() {
       </div>
       <div className="flex min-h-14 flex-wrap items-center gap-3 border-b border-[#2c2c2c] bg-[#202020] px-[13px] py-[11px]">
         <span className="mr-[-5px] text-[12px] text-[#77756f]">Options</span>
-        <SelectDropdown
-          label="Length"
-          value="Concise"
-          options={["Concise", "Balanced", "Detailed"]}
-        />
-        <SelectDropdown
-          label="Format"
-          value="Key points"
-          options={["Key points", "Paragraph"]}
-        />
+        {selectedOptions.map(({ key, inputType, label, options, value }) => {
+          if (inputType === "select") {
+            return (
+              <SelectDropdown
+                key={key}
+                label={label}
+                optionValue={value}
+                optionKey={key}
+                options={options || []}
+                handleSelectedOptionsChange={handleSelectedOptionsChange}
+              />
+            );
+          } else {
+            return (
+              <Button
+                type="button"
+                key={label}
+                variant="ghost"
+                size="xs"
+                className={`h-[29px] rounded-[5px] border px-[9px] text-[12px] transition-colors ${
+                  value === "yes"
+                    ? "border-[#555b3b] bg-[#303322] text-[#e1e5c8]"
+                    : "border-transparent text-[#9b9994] hover:bg-[#282828] hover:text-[#ddd]"
+                }`}
+                onClick={() =>
+                  handleSelectedOptionsChange(
+                    "subject",
+                    value === "yes" ? "no" : "yes",
+                  )
+                }
+              >
+                {label}
+                {value === "yes" && <Check size={12} />}
+              </Button>
+            );
+          }
+        })}
       </div>
       <Separator className="bg-[#2c2c2c]" />
       <Textarea
@@ -70,6 +230,8 @@ export default function DraftEditor() {
           "Paste or write something here…\n\nTip: A little context helps WriteAI understand what you need."
         }
         className="min-h-[250px] w-full flex-1 resize-none rounded-none border-0 bg-transparent px-[18px] py-[19px] text-[15px] leading-[1.75] text-[#d9d7d2] shadow-none outline-none placeholder:text-[#66645f] focus-visible:ring-0"
+        value={draftText}
+        onChange={(e) => handleDraftText(e.target.value)}
       />
       <CardFooter className="flex-wrap justify-between gap-2.5 border-t border-[#2d2d2d] px-[13px] py-2.5">
         <span className="text-[12px] text-[#77756f]">
@@ -81,6 +243,7 @@ export default function DraftEditor() {
             variant="outline"
             size="xs"
             className="h-[30px] rounded-md border-[#393939] bg-[#242424] px-[9px] text-[13px] text-[#deddd8] hover:bg-[#303030]"
+            onClick={() => handleDraftText("")}
           >
             Clear
           </Button>

@@ -12,6 +12,7 @@ import dayjs from "dayjs";
 import WritingToolCard from "@/components/features/home/WritingToolCard";
 import DocumentRow from "@/components/features/home/RecentDocumentRow";
 import RecentActivityItem from "@/components/features/home/RecentActivityItem";
+import Link from "next/link";
 
 const writingTools = [
   {
@@ -100,13 +101,15 @@ export default function Home() {
             A quiet space to get your next thought into words.
           </p>
         </div>
-        <Button
-          size="sm"
-          className="h-9 shrink-0 rounded-md border border-primary bg-primary px-3 text-sm font-semibold text-primary-foreground hover:bg-[#b4ba88]"
-        >
-          <span className="text-lg leading-none">＋</span>
-          New writing
-        </Button>
+        <Link href="/write">
+          <Button
+            size="sm"
+            className="h-9 shrink-0 rounded-md border border-primary bg-primary px-3 text-sm font-semibold text-primary-foreground hover:bg-[#b4ba88]"
+          >
+            <span className="text-lg leading-none">＋</span>
+            New writing
+          </Button>
+        </Link>
       </header>
       <section className="mb-[33px]">
         <div className="mb-3 flex items-center justify-between">
@@ -131,14 +134,15 @@ export default function Home() {
             <h2 className="font-heading text-[17px] font-semibold tracking-[-0.25px] text-foreground">
               Recent documents
             </h2>
-
-            <Button
-              variant="link"
-              size="xs"
-              className="h-auto gap-1 p-0 text-[13px] text-[#b6bc83] no-underline hover:text-[#d0d59d] hover:no-underline"
-            >
-              View all <ArrowRight size={12} />
-            </Button>
+            <Link href="/documents">
+              <Button
+                variant="link"
+                size="xs"
+                className="h-auto gap-1 p-0 text-[13px] text-[#b6bc83] no-underline hover:text-[#d0d59d] hover:no-underline"
+              >
+                View all <ArrowRight size={12} />
+              </Button>
+            </Link>
           </div>
           <div>
             {documents.map((document) => (
@@ -154,14 +158,15 @@ export default function Home() {
             <h2 className="font-heading text-[17px] font-semibold tracking-[-0.25px] text-foreground">
               Recent activity
             </h2>
-
-            <Button
-              variant="link"
-              size="xs"
-              className="h-auto gap-1 p-0 text-[13px] text-[#b6bc83] no-underline hover:text-[#d0d59d] hover:no-underline"
-            >
-              View history <ArrowRight size={12} />
-            </Button>
+            <Link href="/history">
+              <Button
+                variant="link"
+                size="xs"
+                className="h-auto gap-1 p-0 text-[13px] text-[#b6bc83] no-underline hover:text-[#d0d59d] hover:no-underline"
+              >
+                View history <ArrowRight size={12} />
+              </Button>
+            </Link>
           </div>
           <div className="relative px-0 py-1 before:absolute before:bottom-[18px] before:left-[6px] before:top-[24px] before:border-l before:border-[#343434]">
             {activities.map((activity) => (

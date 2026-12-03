@@ -1,7 +1,16 @@
+"use client";
+import { useState } from "react";
 import DraftEditor from "@/components/features/write/DraftEditor";
 import LexoraResult from "@/components/features/write/LexoraResult";
 
 export default function WritePage() {
+  const [draftText, setDraftText] = useState<string>("");
+  const [resultText, setResultText] = useState<string>("");
+
+  function handleDraftText(text: string) {
+    setDraftText(text);
+  }
+
   return (
     <div className="w-full max-w-[1500px] px-5 pb-[50px] pt-6 sm:px-7 lg:px-[34px]">
       <header className="mb-5 flex items-center gap-[13px]">
@@ -23,7 +32,7 @@ export default function WritePage() {
         </Button> */}
       </header>
       <div className="grid grid-cols-1 items-stretch gap-[15px] min-[850px]:grid-cols-2">
-        <DraftEditor />
+        <DraftEditor draftText={draftText} handleDraftText={handleDraftText} />
         <LexoraResult />
       </div>
     </div>

@@ -7,17 +7,27 @@ import {
 } from "@/components/ui/select";
 export default function SelectDropdown({
   label,
-  value,
   options,
+  optionValue,
+  optionKey,
+  handleSelectedOptionsChange,
 }: {
   label: string;
-  value: string;
   options: string[];
+  optionValue: string;
+  optionKey: string;
+  handleSelectedOptionsChange: (key: string, value: string) => void;
 }) {
   return (
     <label className="flex items-center gap-2">
       <span className="text-[12px] text-[#77756f]">{label}</span>
-      <Select defaultValue={value}>
+      <Select
+        defaultValue={options[0]}
+        value={optionValue}
+        onValueChange={(value) =>
+          handleSelectedOptionsChange(optionKey, value || "")
+        }
+      >
         <SelectTrigger
           size="sm"
           className="h-[27px] min-w-[88px] rounded-[5px] border-[#393939] bg-[#282828] px-2 py-0 text-[12px] text-[#d3d1cc] shadow-none hover:bg-[#303030]"
