@@ -33,7 +33,7 @@ export default function DocumentEditor() {
         <CardContent className="p-0">
           <Textarea
             aria-label="Document content"
-            defaultValue={`We’re excited to share what the team has been building this quarter.\n\nThe new WriteAI experience gives you a quieter, more focused place to work through your words. You can summarize long notes, polish a draft, find the right tone, shape an email, or translate your writing into another language.\n\nWe built these tools to fit naturally into your writing process, so you can spend less time getting started and more time saying what you mean.\n\nWe can’t wait for you to try it. More soon.`}
+            defaultValue={`We’re excited to share what the team has been building this quarter.\n\nThe new Lexora experience gives you a quieter, more focused place to work through your words. You can summarize long notes, polish a draft, find the right tone, shape an email, or translate your writing into another language.\n\nWe built these tools to fit naturally into your writing process, so you can spend less time getting started and more time saying what you mean.\n\nWe can’t wait for you to try it. More soon.`}
             className="min-h-[440px] resize-y rounded-none border-0 bg-transparent px-6 py-[23px] text-base leading-[1.9] text-[#d4d4cb] shadow-none focus-visible:ring-0"
           />
         </CardContent>

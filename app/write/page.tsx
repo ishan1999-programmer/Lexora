@@ -47,6 +47,7 @@ export default function WritePage() {
         <LexoraResult
           resultText={resultText}
           isResultGenerating={isResultGenerating}
+          handleDraftText={handleDraftText}
         />
       </div>
     </div>

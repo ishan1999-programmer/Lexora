@@ -145,6 +145,10 @@ export default function DraftEditor({
     operationOptionsMap[operation],
   );
 
+  const draftTextChars = draftText.length;
+  const draftTextWords =
+    draftText.trim() === "" ? 0 : draftText.trim().split(/\s+/).length;
+
   function prepareInput() {
     return {
       text: draftText,
@@ -264,7 +268,7 @@ export default function DraftEditor({
       <Textarea
         aria-label="Your draft"
         placeholder={
-          "Paste or write something here…\n\nTip: A little context helps WriteAI understand what you need."
+          "Paste or write something here…\n\nTip: A little context helps Lexora understand what you need."
         }
         className="min-h-[250px] w-full flex-1 resize-none rounded-none border-0 bg-transparent px-[18px] py-[19px] text-[15px] leading-[1.75] text-[#d9d7d2] shadow-none outline-none placeholder:text-[#66645f] focus-visible:ring-0"
         value={draftText}
@@ -272,7 +276,7 @@ export default function DraftEditor({
       />
       <CardFooter className="flex-wrap justify-between gap-2.5 border-t border-[#2d2d2d] px-[13px] py-2.5">
         <span className="text-[12px] text-[#77756f]">
-          0 words · 0 characters
+          {`${draftTextWords} words · ${draftTextChars} characters`}
         </span>
         <div className="flex items-center gap-1.5">
           <Button

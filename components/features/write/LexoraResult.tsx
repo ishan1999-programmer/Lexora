@@ -6,16 +6,28 @@ import {
   CardFooter,
   CardHeader,
 } from "@/components/ui/card";
+import { toast } from "sonner";
+import ResultLoading from "@/components/features/write/ResultLoading";
 
 interface DraftEditorProps {
   resultText: string;
   isResultGenerating: boolean;
+  handleDraftText: (text: string) => void;
 }
 
 export default function LexoraResult({
   resultText,
   isResultGenerating,
+  handleDraftText,
 }: DraftEditorProps) {
+  async function copyToClipboard(text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.success("Copied", { position: "top-center" });
+    } catch (err) {
+      toast.error("Failed to copy", { position: "top-center" });
+    }
+  }
   return (
     <Card className="min-h-[570px] gap-0 rounded-[9px] border-[#303030] bg-[#1d1d1d] p-0 text-card-foreground shadow-none">
       <CardHeader className="flex grid-cols-none items-center justify-between gap-3 rounded-none border-b border-[#2d2d2d] px-[17px] pb-3 pt-[15px]">
@@ -29,7 +41,7 @@ export default function LexoraResult({
         </div>
       </CardHeader>
       <CardContent className="flex flex-1 whitespace-pre-wrap px-5 py-5 text-[15px] leading-[1.8] text-[#d9d7d2]">
-        {isResultGenerating ? "Lexora is generating..." : resultText}
+        {isResultGenerating ? <ResultLoading /> : resultText}
       </CardContent>
       <CardFooter className="flex-wrap gap-1.5 border-t border-[#2d2d2d] px-[13px] py-[11px]">
         <Button
@@ -37,6 +49,8 @@ export default function LexoraResult({
           variant="outline"
           size="xs"
           className="h-[30px] rounded-md border-[#393939] bg-[#242424] px-[9px] text-[13px] text-[#deddd8] hover:bg-[#303030]"
+          disabled={isResultGenerating}
+          onClick={() => copyToClipboard(resultText)}
         >
           <Copy size={12} /> Copy
         </Button>
@@ -45,6 +59,7 @@ export default function LexoraResult({
           variant="outline"
           size="xs"
           className="h-[30px] rounded-md border-[#393939] bg-[#242424] px-[9px] text-[13px] text-[#deddd8] hover:bg-[#303030]"
+          disabled={isResultGenerating}
         >
           <RefreshCw size={12} /> Regenerate
         </Button>
@@ -54,6 +69,8 @@ export default function LexoraResult({
           variant="outline"
           size="xs"
           className="h-[30px] rounded-md border-[#393939] bg-[#242424] px-[9px] text-[13px] text-[#deddd8] hover:bg-[#303030]"
+          disabled={isResultGenerating}
+          onClick={() => handleDraftText(resultText)}
         >
           Replace draft
         </Button>
@@ -61,6 +78,7 @@ export default function LexoraResult({
           type="button"
           size="xs"
           className="h-[30px] rounded-md border border-primary bg-primary px-[9px] text-[13px] font-semibold text-primary-foreground hover:bg-[#b4ba88]"
+          disabled={isResultGenerating}
         >
           <Check size={12} /> Save
         </Button>

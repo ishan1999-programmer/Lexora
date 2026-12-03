@@ -6,7 +6,7 @@ export default function AppearanceSettings() {
   return (
     <SettingsPanel
       title="Appearance"
-      description="Make WriteAI feel comfortable to work in."
+      description="Make Lexora feel comfortable to work in."
     >
       <SettingsFieldRow
         id="theme"
