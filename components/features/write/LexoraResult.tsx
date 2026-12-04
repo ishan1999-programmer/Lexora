@@ -7,22 +7,23 @@ import {
   CardHeader,
 } from "@/components/ui/card";
 import { toast } from "sonner";
+import copyToClipboard from "@/utils/copyToClipboard";
 import ResultLoading from "@/components/features/write/ResultLoading";
 
-interface DraftEditorProps {
+interface LexoraResultProps {
   resultText: string;
   isResultGenerating: boolean;
-  handleDraftText: (text: string) => void;
+  setDraftText: (text: string) => void;
 }
 
 export default function LexoraResult({
   resultText,
   isResultGenerating,
-  handleDraftText,
-}: DraftEditorProps) {
-  async function copyToClipboard(text: string) {
+  setDraftText,
+}: LexoraResultProps) {
+  async function handleCopyText() {
     try {
-      await navigator.clipboard.writeText(text);
+      await copyToClipboard(resultText);
       toast.success("Copied", { position: "top-center" });
     } catch (err) {
       toast.error("Failed to copy", { position: "top-center" });
@@ -50,7 +51,7 @@ export default function LexoraResult({
           size="xs"
           className="h-[30px] rounded-md border-[#393939] bg-[#242424] px-[9px] text-[13px] text-[#deddd8] hover:bg-[#303030]"
           disabled={isResultGenerating}
-          onClick={() => copyToClipboard(resultText)}
+          onClick={handleCopyText}
         >
           <Copy size={12} /> Copy
         </Button>
@@ -70,7 +71,7 @@ export default function LexoraResult({
           size="xs"
           className="h-[30px] rounded-md border-[#393939] bg-[#242424] px-[9px] text-[13px] text-[#deddd8] hover:bg-[#303030]"
           disabled={isResultGenerating}
-          onClick={() => handleDraftText(resultText)}
+          onClick={() => setDraftText(resultText)}
         >
           Replace draft
         </Button>

@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import DraftEditor from "@/components/features/write/DraftEditor";
 import LexoraResult from "@/components/features/write/LexoraResult";
 
@@ -7,14 +8,7 @@ export default function WritePage() {
   const [draftText, setDraftText] = useState<string>("");
   const [resultText, setResultText] = useState<string>("");
   const [isResultGenerating, setIsResultGenerating] = useState<boolean>(false);
-
-  function handleDraftText(text: string) {
-    setDraftText(text);
-  }
-
-  function handleResultText(text: string) {
-    setResultText(text);
-  }
+  const defaultOperation = "summarize";
 
   return (
     <div className="w-full max-w-[1500px] px-5 pb-[50px] pt-6 sm:px-7 lg:px-[34px]">
@@ -27,27 +21,20 @@ export default function WritePage() {
             Choose a tool, shape your words, keep what works.
           </p>
         </div>
-        {/* <Button
-          type="button"
-          variant="outline"
-          size="xs"
-          className="ml-auto h-[30px] rounded-md border-[#393939] bg-[#242424] px-[9px] text-[13px] text-[#deddd8] hover:border-[#4a4a4a] hover:bg-[#303030]"
-        >
-          Clear
-        </Button> */}
       </header>
       <div className="grid grid-cols-1 items-stretch gap-[15px] min-[850px]:grid-cols-2">
         <DraftEditor
           draftText={draftText}
-          handleDraftText={handleDraftText}
-          handleResultText={handleResultText}
+          setDraftText={setDraftText}
+          setResultText={setResultText}
           setIsResultGenerating={setIsResultGenerating}
           isResultGenerating={isResultGenerating}
+          defaultOperation={defaultOperation}
         />
         <LexoraResult
           resultText={resultText}
           isResultGenerating={isResultGenerating}
-          handleDraftText={handleDraftText}
+          setDraftText={setDraftText}
         />
       </div>
     </div>

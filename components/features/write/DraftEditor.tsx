@@ -16,10 +16,11 @@ import { useState, Dispatch, SetStateAction } from "react";
 
 interface DraftEditorProps {
   draftText: string;
-  handleDraftText: (text: string) => void;
-  handleResultText: (text: string) => void;
+  setDraftText: (text: string) => void;
+  setResultText: (text: string) => void;
   setIsResultGenerating: Dispatch<SetStateAction<boolean>>;
   isResultGenerating: boolean;
+  defaultOperation: string | null;
 }
 
 type Operation =
@@ -46,6 +47,10 @@ const operations: { label: string; icon: LucideIcon; value: Operation }[] = [
   { label: "Generate email", icon: Mail, value: "generateEmail" },
   { label: "Translate", icon: Languages, value: "translate" },
 ];
+
+function isValidOperation(operation: string | null): operation is Operation {
+  return operations.some((op) => op.value === operation);
+}
 
 const operationOptionsMap: OperationOptionsMap = {
   summarize: [
@@ -135,35 +140,16 @@ const operationOptionsMap: OperationOptionsMap = {
 
 export default function DraftEditor({
   draftText,
-  handleDraftText,
-  handleResultText,
+  setDraftText,
+  setResultText,
   setIsResultGenerating,
   isResultGenerating,
+  defaultOperation,
 }: DraftEditorProps) {
   const [operation, setOperation] = useState<Operation>("summarize");
   const [selectedOptions, setSelectedOptions] = useState<Option[]>(
     operationOptionsMap[operation],
   );
-
-  const draftTextChars = draftText.length;
-  const draftTextWords =
-    draftText.trim() === "" ? 0 : draftText.trim().split(/\s+/).length;
-
-  function prepareInput() {
-    return {
-      text: draftText,
-      operation,
-      options: selectedOptions.map((val) => ({
-        label: val.label,
-        value: val.value,
-      })),
-    };
-  }
-
-  function handleOperationChange(operation: Operation) {
-    setOperation(operation);
-    setSelectedOptions(operationOptionsMap[operation]);
-  }
 
   function handleSelectedOptionsChange(key: string, value: string) {
     setSelectedOptions((prev) => {
@@ -185,13 +171,28 @@ export default function DraftEditor({
         body: JSON.stringify(data),
       });
       const jsonResponse = await response.json();
-      handleResultText(jsonResponse.result);
+      setResultText(jsonResponse.result);
     } catch (error) {
       console.log("error", error);
     } finally {
       setIsResultGenerating(false);
     }
   }
+
+  function prepareInput() {
+    return {
+      text: draftText,
+      operation,
+      options: selectedOptions.map((val) => ({
+        label: val.label,
+        value: val.value,
+      })),
+    };
+  }
+
+  const draftTextChars = draftText.length;
+  const draftTextWords =
+    draftText.trim() === "" ? 0 : draftText.trim().split(/\s+/).length;
 
   return (
     <Card className="min-h-[570px] gap-0 rounded-[9px] border-[#303030] bg-[#1d1d1d] p-0 text-card-foreground shadow-none">
@@ -216,7 +217,10 @@ export default function DraftEditor({
                   ? "border-[#555b3b] bg-[#303322] text-[#e1e5c8]"
                   : "border-transparent text-[#9b9994] hover:bg-[#282828] hover:text-[#ddd]"
               }`}
-              onClick={() => handleOperationChange(value)}
+              onClick={() => {
+                setOperation(value);
+                setSelectedOptions(operationOptionsMap[value]);
+              }}
             >
               <Icon size={12} />
               {label}
@@ -272,7 +276,7 @@ export default function DraftEditor({
         }
         className="min-h-[250px] w-full flex-1 resize-none rounded-none border-0 bg-transparent px-[18px] py-[19px] text-[15px] leading-[1.75] text-[#d9d7d2] shadow-none outline-none placeholder:text-[#66645f] focus-visible:ring-0"
         value={draftText}
-        onChange={(e) => handleDraftText(e.target.value)}
+        onChange={(e) => setDraftText(e.target.value)}
       />
       <CardFooter className="flex-wrap justify-between gap-2.5 border-t border-[#2d2d2d] px-[13px] py-2.5">
         <span className="text-[12px] text-[#77756f]">
@@ -284,7 +288,7 @@ export default function DraftEditor({
             variant="outline"
             size="xs"
             className="h-[30px] rounded-md border-[#393939] bg-[#242424] px-[9px] text-[13px] text-[#deddd8] hover:bg-[#303030]"
-            onClick={() => handleDraftText("")}
+            onClick={() => setDraftText("")}
           >
             Clear
           </Button>
