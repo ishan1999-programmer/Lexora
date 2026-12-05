@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { Check, Copy, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,11 +22,29 @@ export default function LexoraResult({
   isResultGenerating,
   setDraftText,
 }: LexoraResultProps) {
+  const [isCopied, setIsCopied] = useState(false);
+  const copyResetTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyResetTimeout.current) {
+        clearTimeout(copyResetTimeout.current);
+      }
+    };
+  }, []);
+
   async function handleCopyText() {
     try {
       await copyToClipboard(resultText);
-      toast.success("Copied", { position: "top-center" });
-    } catch (err) {
+      setIsCopied(true);
+      if (copyResetTimeout.current) {
+        clearTimeout(copyResetTimeout.current);
+      }
+      copyResetTimeout.current = setTimeout(() => {
+        setIsCopied(false);
+        copyResetTimeout.current = null;
+      }, 2000);
+    } catch {
       toast.error("Failed to copy", { position: "top-center" });
     }
   }
@@ -52,17 +71,10 @@ export default function LexoraResult({
           className="h-[30px] rounded-md border-[#393939] bg-[#242424] px-[9px] text-[13px] text-[#deddd8] hover:bg-[#303030]"
           disabled={isResultGenerating}
           onClick={handleCopyText}
+          aria-label={isCopied ? "Copied to clipboard" : "Copy result"}
         >
-          <Copy size={12} /> Copy
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          size="xs"
-          className="h-[30px] rounded-md border-[#393939] bg-[#242424] px-[9px] text-[13px] text-[#deddd8] hover:bg-[#303030]"
-          disabled={isResultGenerating}
-        >
-          <RefreshCw size={12} /> Regenerate
+          {isCopied ? <Check size={12} /> : <Copy size={12} />}
+          {isCopied ? "Copied" : "Copy"}
         </Button>
         <span className="flex-1" />
         <Button

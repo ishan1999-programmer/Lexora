@@ -180,13 +180,18 @@ export default function DraftEditor({
   }
 
   function prepareInput() {
+    const options = selectedOptions.reduce<Record<string, string>>(
+      (acc, curr) => {
+        acc[curr.label] = curr.value;
+        return acc;
+      },
+      {},
+    );
+
     return {
       text: draftText,
       operation,
-      options: selectedOptions.map((val) => ({
-        label: val.label,
-        value: val.value,
-      })),
+      options,
     };
   }
 
