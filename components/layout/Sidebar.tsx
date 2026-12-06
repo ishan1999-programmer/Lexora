@@ -1,6 +1,8 @@
 "use client";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { authClient } from "@/lib/auth-client";
+import { useRouter } from "next/navigation";
 import {
   Sidebar,
   SidebarContent,
@@ -25,6 +27,14 @@ import {
 
 export default function AppSidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+
+  async function handleLogout() {
+    await authClient.signOut();
+    router.push("/signin");
+    router.refresh();
+  }
+
   return (
     <Sidebar className="border-sidebar-border bg-sidebar px-3 py-4">
       <SidebarHeader className="gap-0 border-0 p-0">
@@ -148,6 +158,7 @@ export default function AppSidebar() {
             <button
               type="button"
               className="flex h-9 w-full items-center gap-2 rounded-md px-2.5 text-[15px] text-[#a6a49f] transition-colors hover:bg-[#2a2a2a] hover:text-[#e3e1dc]"
+              onClick={handleLogout}
             >
               <LogOut size={15} />
               <span>Log out</span>

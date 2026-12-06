@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import getGeminiResult from "@/lib/gemini";
+import { auth } from "@/lib/auth";
+import { headers } from "next/headers";
 
 function createPrompt(
   text: string,
@@ -14,14 +16,20 @@ Options = ${JSON.stringify(options)}`;
 
 export async function POST(request: Request) {
   try {
+    const session = await auth.api.getSession({
+      headers: await headers(),
+    });
+
+    if (!session) {
+      return Response.json({ error: "Unauthorized" }, { status: 401 });
+    }
     const { text, operation, options } = await request.json();
     const input = createPrompt(text, operation, options);
-    console.log(input);
 
     const result = await getGeminiResult(input);
 
     return NextResponse.json(
-      { message: "Data received successfully",result },
+      { message: "Data received successfully", result },
       { status: 201 },
     );
   } catch (error) {
