@@ -16,8 +16,13 @@ import { useState, Dispatch, SetStateAction } from "react";
 
 interface DraftEditorProps {
   draftText: string;
-  setDraftText: (text: string) => void;
-  setResultText: (text: string) => void;
+  setDraftText: Dispatch<SetStateAction<string>>;
+  setResult: Dispatch<
+    SetStateAction<{
+      resultText: string;
+      resultTitle: string;
+    }>
+  >;
   setIsResultGenerating: Dispatch<SetStateAction<boolean>>;
   isResultGenerating: boolean;
   defaultOperation: string | null;
@@ -141,7 +146,7 @@ const operationOptionsMap: OperationOptionsMap = {
 export default function DraftEditor({
   draftText,
   setDraftText,
-  setResultText,
+  setResult,
   setIsResultGenerating,
   isResultGenerating,
   defaultOperation,
@@ -171,7 +176,7 @@ export default function DraftEditor({
         body: JSON.stringify(data),
       });
       const jsonResponse = await response.json();
-      setResultText(jsonResponse.result);
+      setResult(jsonResponse.data);
     } catch (error) {
       console.log("error", error);
     } finally {

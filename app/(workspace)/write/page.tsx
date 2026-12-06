@@ -6,9 +6,14 @@ import LexoraResult from "@/components/features/write/LexoraResult";
 
 export default function WritePage() {
   const [draftText, setDraftText] = useState<string>("");
-  const [resultText, setResultText] = useState<string>("");
+  const [result, setResult] = useState<{
+    resultText: string;
+    resultTitle: string;
+  }>({ resultText: "", resultTitle: "" });
   const [isResultGenerating, setIsResultGenerating] = useState<boolean>(false);
   const defaultOperation = "summarize";
+
+  console.log("result", result);
 
   return (
     <div className="w-full max-w-[1500px] px-5 pb-[50px] pt-6 sm:px-7 lg:px-[34px]">
@@ -26,13 +31,13 @@ export default function WritePage() {
         <DraftEditor
           draftText={draftText}
           setDraftText={setDraftText}
-          setResultText={setResultText}
+          setResult={setResult}
           setIsResultGenerating={setIsResultGenerating}
           isResultGenerating={isResultGenerating}
           defaultOperation={defaultOperation}
         />
         <LexoraResult
-          resultText={resultText}
+          result={result}
           isResultGenerating={isResultGenerating}
           setDraftText={setDraftText}
         />

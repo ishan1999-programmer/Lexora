@@ -2,24 +2,20 @@ import "../globals.css";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import Sidebar from "@/components/layout/Sidebar";
 import { Toaster } from "@/components/ui/sonner";
-import { auth } from "@/lib/auth";
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
+import { Suspense } from "react";
+import SessionLoading from "@/components/layout/SessionLoading";
+import AuthenticatedWorkspace from "./AuthenticatedWorkspace";
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
-
-  if (!session) redirect("/signin");
-
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <SidebarProvider>
       <Sidebar />
       <Toaster />
       <main className="min-w-0 flex-1">
         <SidebarTrigger />
-        {children}
+        <Suspense fallback={<SessionLoading />}>
+          <AuthenticatedWorkspace>{children}</AuthenticatedWorkspace>
+        </Suspense>
       </main>
     </SidebarProvider>
   );

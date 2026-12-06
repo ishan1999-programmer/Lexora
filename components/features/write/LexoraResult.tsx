@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, Dispatch, SetStateAction } from "react";
 import { Check, Copy, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,13 +12,16 @@ import copyToClipboard from "@/utils/copyToClipboard";
 import ResultLoading from "@/components/features/write/ResultLoading";
 
 interface LexoraResultProps {
-  resultText: string;
+  result: {
+    resultText: string;
+    resultTitle: string;
+  };
   isResultGenerating: boolean;
-  setDraftText: (text: string) => void;
+  setDraftText: Dispatch<SetStateAction<string>>;
 }
 
 export default function LexoraResult({
-  resultText,
+  result,
   isResultGenerating,
   setDraftText,
 }: LexoraResultProps) {
@@ -35,7 +38,7 @@ export default function LexoraResult({
 
   async function handleCopyText() {
     try {
-      await copyToClipboard(resultText);
+      await copyToClipboard(result.resultText);
       setIsCopied(true);
       if (copyResetTimeout.current) {
         clearTimeout(copyResetTimeout.current);
@@ -61,7 +64,7 @@ export default function LexoraResult({
         </div>
       </CardHeader>
       <CardContent className="flex flex-1 whitespace-pre-wrap px-5 py-5 text-[15px] leading-[1.8] text-[#d9d7d2]">
-        {isResultGenerating ? <ResultLoading /> : resultText}
+        {isResultGenerating ? <ResultLoading /> : result.resultText}
       </CardContent>
       <CardFooter className="flex-wrap gap-1.5 border-t border-[#2d2d2d] px-[13px] py-[11px]">
         <Button
@@ -83,7 +86,7 @@ export default function LexoraResult({
           size="xs"
           className="h-[30px] rounded-md border-[#393939] bg-[#242424] px-[9px] text-[13px] text-[#deddd8] hover:bg-[#303030]"
           disabled={isResultGenerating}
-          onClick={() => setDraftText(resultText)}
+          onClick={() => setDraftText(result.resultText)}
         >
           Replace draft
         </Button>

@@ -1,4 +1,26 @@
 import { GoogleGenAI } from "@google/genai";
+import * as z from "zod";
+
+const outputSchema = z.object({
+  resultTitle: z.string(),
+  resultText: z.string(),
+});
+
+const responseJsonSchema = {
+  type: "object",
+  properties: {
+    resultTitle: {
+      type: "string",
+      description: "A concise, meaningful title suitable for a saved document.",
+    },
+    resultText: {
+      type: "string",
+      description:
+        "The complete generated content for the requested operation.",
+    },
+  },
+  required: ["resultTitle", "resultText"],
+};
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
@@ -85,6 +107,27 @@ OPERATIONS AND THEIR OPTIONS:
    - Do not summarize, explain, or add information.
    - If the source language is not specified, identify it from the text.
 
+OUTPUT REQUIREMENTS:
+
+Return the generated response using the following fields:
+
+- resultTitle:
+  Generate a short, meaningful title that describes the
+  generated content. The title should be suitable for
+  displaying as the name of a saved document.
+
+- resultText:
+  Contains the actual output of the requested operation.
+  Follow all operation-specific instructions when generating it.
+
+The title should:
+- Be concise and descriptive.
+- Reflect the main subject or purpose of the generated content.
+- Not contain generic titles such as "Generated Text" or "AI Response".
+- Not include unnecessary quotation marks.
+
+Do not include the title inside the result field.
+
 GENERAL RULES:
 
 - Always perform the operation specified in the input.
@@ -106,9 +149,15 @@ async function getGeminiResult(input: string) {
       model: "gemini-3.5-flash-lite",
       system_instruction,
       input,
+      response_format: {
+        type: "text",
+        mime_type: "application/json",
+        schema: responseJsonSchema,
+      },
     });
-
-    return interaction.output_text;
+    const jsonOutput = JSON.parse(interaction.output_text as string);
+    const validatedOutput = outputSchema.parse(jsonOutput);
+    return validatedOutput;
   } catch (error) {
     throw error;
   }

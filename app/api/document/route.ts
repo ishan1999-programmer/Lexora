@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import getGeminiResult from "@/lib/gemini";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
+import dbConnect from "@/lib/mongodb";
+import Document from "@/models/document";
 
 function createPrompt(
   text: string,
@@ -26,16 +28,18 @@ export async function POST(request: Request) {
     const { text, operation, options } = await request.json();
     const input = createPrompt(text, operation, options);
 
-    const result = await getGeminiResult(input);
+    const { resultText, resultTitle } = await getGeminiResult(input);
 
     return NextResponse.json(
-      { message: "Data received successfully", result },
+      { success: true, data: { resultText, resultTitle } },
       { status: 201 },
     );
   } catch (error) {
     return NextResponse.json(
-      { error: "Invalid request payload" },
-      { status: 400 },
+      {
+        message: "An unexpected error occurred while creating user.",
+      },
+      { status: 500 },
     );
   }
 }
