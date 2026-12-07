@@ -150,7 +150,14 @@ export default function LexoraResult({
           onClick={handleDocumentSubmit}
         >
           {isDocumentSubmitting && <Spinner data-icon="inline-start" />}
-          {isDocumentSaved && <Check />}Save
+          {isDocumentSaved ? (
+            <>
+              <Check data-icon="inline-start" />
+              Saved
+            </>
+          ) : (
+            "Save"
+          )}
         </Button>
       </CardFooter>
     </Card>

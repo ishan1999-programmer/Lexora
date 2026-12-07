@@ -1,63 +1,44 @@
-import {
-  FileText,
-  Grid2X2,
-  List,
-  MoreHorizontal,
-  Plus,
-  Search,
-} from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Grid2X2, List, Plus, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import FilterSelect from "@/components/common/FilterSelect";
 import DocumentCard from "@/components/features/documents/DocumentCard";
+import dbConnect from "@/lib/mongodb";
+import Document from "@/models/document.model";
+import { getSession } from "@/lib/get-session";
+import { connection } from "next/server";
+import { formatDate } from "@/lib/format-date";
 
-const documents = [
-  {
-    title: "Q3 product launch announcement",
-    preview:
-      "We’re excited to share what the team has been building this quarter. The new experience makes it easier to find your focus and get started.",
-    date: "Today",
-    operation: "Improve writing",
-  },
-  {
-    title: "Notes for the design review",
-    preview:
-      "A few thoughts on the latest onboarding flow and areas to explore with the team before our next review.",
-    date: "Yesterday",
-    operation: "Summarize",
-  },
-  {
-    title: "A thank-you to the team",
-    preview:
-      "I wanted to take a moment to recognize the care behind this work. Your thoughtful collaboration made a real difference.",
-    date: "Nov 27",
-    operation: "Change tone",
-  },
-  {
-    title: "Customer interview summary",
-    preview:
-      "The conversations surfaced three recurring themes around setup, collaboration, and keeping track of project decisions.",
-    date: "Nov 25",
-    operation: "Summarize",
-  },
-  {
-    title: "Introduction to Jordan Lee",
-    preview:
-      "It was great meeting you at the design meetup. I enjoyed hearing about your onboarding work and would love to continue the conversation.",
-    date: "Nov 22",
-    operation: "Generate email",
-  },
-  {
-    title: "A note for our Spanish customers",
-    preview:
-      "Thank you for making the time to meet with us. I enjoyed hearing about your team and will send a short recap by the end of the week.",
-    date: "Nov 20",
-    operation: "Translate",
-  },
-];
+type Operation =
+  | "summarize"
+  | "improveWriting"
+  | "changeTone"
+  | "generateEmail"
+  | "translate";
 
-export default function DocumentsPage() {
+type OperationLabel =
+  | "Summarize"
+  | "Improve Writing"
+  | "Change Tone"
+  | "Generate Email"
+  | "Translate";
+
+const operationLabels: Record<Operation, OperationLabel> = {
+  summarize: "Summarize",
+  improveWriting: "Improve Writing",
+  changeTone: "Change Tone",
+  generateEmail: "Generate Email",
+  translate: "Translate",
+};
+
+export default async function DocumentsPage() {
+  await connection();
+  await dbConnect();
+  const session = await getSession();
+  const user = session?.user?.id;
+  const documents = await Document.find({ user })
+    .sort({ updatedAt: -1 })
+    .lean();
   return (
     <div className="w-full px-5 pb-[72px] pt-[37px] sm:px-8 lg:px-[42px]">
       <header className="mb-7 flex items-start justify-between gap-5">
@@ -129,7 +110,14 @@ export default function DocumentsPage() {
         className="mt-[17px] grid grid-cols-1 gap-[13px] sm:grid-cols-2 xl:grid-cols-3"
       >
         {documents.map((document) => (
-          <DocumentCard key={document.title} {...document} />
+          <DocumentCard
+            key={String(document._id)}
+            title={document.title}
+            response={document.response}
+            operation={operationLabels[document.operation]}
+            date={formatDate(document.updatedAt)}
+            id={String(document._id)}
+          />
         ))}
       </section>
     </div>

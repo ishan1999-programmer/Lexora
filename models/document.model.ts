@@ -16,6 +16,13 @@ const documentSchema = new mongoose.Schema(
     },
     operation: {
       type: String,
+      enum: [
+        "summarize",
+        "improveWriting",
+        "changeTone",
+        "generateEmail",
+        "translate",
+      ],
       required: true,
     },
   },

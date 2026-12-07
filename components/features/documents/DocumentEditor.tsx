@@ -1,52 +1,135 @@
-import { ArrowLeft, Check, Copy, MoreHorizontal, Sparkles } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+"use client";
+import { Check, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
+import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
+import { useState, useEffect, useRef } from "react";
+import copyToClipboard from "@/utils/copyToClipboard";
+import { toast } from "sonner";
+import { updateDocument } from "@/actions/document.action";
+import { Types } from "mongoose";
+export default function DocumentEditor({
+  title,
+  response,
+  id,
+}: {
+  title: string;
+  response: string;
+  id: string;
+}) {
+  const [documentTitle, setDocumentTitle] = useState<string>(title);
+  const [documentResponse, setDocumentResponse] = useState<string>(response);
+  const [isCopied, setIsCopied] = useState<boolean>(false);
+  const [isDocumentSubmitting, setIsDocumentSubmitting] =
+    useState<boolean>(false);
+  const [isDocumentSaved, setIsDocumentSaved] = useState<boolean>(true);
+  const copyResetTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-export default function DocumentEditor() {
+  async function handleDocumentSubmit() {
+    setIsDocumentSubmitting(true);
+    try {
+      const response = await updateDocument({
+        title: documentTitle,
+        response: documentResponse,
+        id,
+      });
+      if (response.success) {
+        setIsDocumentSaved(true);
+        toast.success("Document saved", { position: "top-center" });
+      } else {
+        throw response.message;
+      }
+    } catch (error) {
+      toast.error("Failed to save document", { position: "top-center" });
+    } finally {
+      setIsDocumentSubmitting(false);
+    }
+  }
+
+  useEffect(() => {
+    return () => {
+      if (copyResetTimeout.current) {
+        clearTimeout(copyResetTimeout.current);
+      }
+    };
+  }, []);
+
+  async function handleCopyText() {
+    try {
+      await copyToClipboard(response);
+      setIsCopied(true);
+      if (copyResetTimeout.current) {
+        clearTimeout(copyResetTimeout.current);
+      }
+      copyResetTimeout.current = setTimeout(() => {
+        setIsCopied(false);
+        copyResetTimeout.current = null;
+      }, 2000);
+    } catch {
+      toast.error("Failed to copy", { position: "top-center" });
+    }
+  }
+
   return (
     <article className="mx-auto mt-[38px] w-full max-w-[760px]">
       <Input
         aria-label="Document title"
-        defaultValue="Q3 product launch announcement"
         className="mb-5 h-auto rounded-none border-0 bg-transparent p-0 font-heading text-[35px] font-bold leading-tight tracking-[-1px] text-foreground shadow-none focus-visible:border-b focus-visible:border-[#555a3e] focus-visible:ring-0 md:text-[35px]"
+        value={documentTitle}
+        onChange={(e) => {
+          setDocumentTitle(e.target.value);
+          setIsDocumentSaved(false);
+        }}
       />
       <Card className="gap-0 overflow-hidden rounded-[10px] border-[#37382f] bg-[#1e1f1b] p-0 text-[#d4d4cb] shadow-[0_10px_28px_#0002]">
-        <CardHeader className="flex grid-cols-none items-center justify-between gap-3 rounded-none px-[17px] py-[7px]">
-          <span className="text-[12px] tracking-[0.15px] text-[#8f9083]">
-            DOCUMENT CONTENT
-          </span>
+        <CardHeader className="flex grid-cols-none items-center justify-end gap-3 rounded-none px-[17px] py-[7px]">
           <Button
             type="button"
             variant="outline"
             size="xs"
             className="h-[30px] rounded-md border-[#393939] bg-[#242424] px-[9px] text-[13px] tracking-normal text-[#deddd8] hover:bg-[#303030]"
+            disabled={isDocumentSubmitting || documentResponse === ""}
+            onClick={handleCopyText}
           >
-            <Copy size={12} />
-            Copy content
+            {isCopied ? <Check size={12} /> : <Copy size={12} />}
+            {isCopied ? "Copied" : "Copy"}
+          </Button>
+          <Button
+            type="button"
+            size="xs"
+            className="h-[30px] rounded-md border border-primary bg-primary px-[9px] text-[13px] font-semibold text-primary-foreground hover:bg-[#b4ba88]"
+            disabled={
+              isDocumentSubmitting || documentResponse === "" || isDocumentSaved
+            }
+            onClick={handleDocumentSubmit}
+          >
+            {isDocumentSubmitting && <Spinner data-icon="inline-start" />}
+            {isDocumentSaved ? (
+              <>
+                <Check data-icon="inline-start" />
+                Saved
+              </>
+            ) : (
+              "Save"
+            )}
           </Button>
         </CardHeader>
         <Separator className="bg-[#34352e]" />
         <CardContent className="p-0">
           <Textarea
             aria-label="Document content"
-            defaultValue={`We’re excited to share what the team has been building this quarter.\n\nThe new Lexora experience gives you a quieter, more focused place to work through your words. You can summarize long notes, polish a draft, find the right tone, shape an email, or translate your writing into another language.\n\nWe built these tools to fit naturally into your writing process, so you can spend less time getting started and more time saying what you mean.\n\nWe can’t wait for you to try it. More soon.`}
             className="min-h-[440px] resize-y rounded-none border-0 bg-transparent px-6 py-[23px] text-base leading-[1.9] text-[#d4d4cb] shadow-none focus-visible:ring-0"
+            value={documentResponse}
+            onChange={(e) => {
+              setDocumentResponse(e.target.value);
+              setIsDocumentSaved(false);
+            }}
           />
         </CardContent>
       </Card>
-      <div className="mt-4 flex items-center justify-between text-[12px] text-[#74716c]">
-        <span>Last edited today</span>
-        <Badge
-          variant="outline"
-          className="h-auto gap-1 rounded border-[#2c4234] bg-[#243129] px-1.5 py-[3px] text-[12px] font-normal text-[#a8c9b1]"
-        >
-          <Check size={12} /> Saved
-        </Badge>
-      </div>
     </article>
   );
 }

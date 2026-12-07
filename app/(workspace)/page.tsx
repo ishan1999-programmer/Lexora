@@ -8,7 +8,6 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import dayjs from "dayjs";
 import WritingToolCard from "@/components/features/home/WritingToolCard";
 import DocumentRow from "@/components/features/home/RecentDocumentRow";
 import RecentActivityItem from "@/components/features/home/RecentActivityItem";
@@ -50,8 +49,20 @@ const writingTools = [
 const documents = [
   {
     title: "Q3 product launch announcement",
-    preview:
-      "We’re excited to share what the team has been building this quarter…",
+    preview: `Subject: Request for Leave - [Your Name]
+
+Dear [Manager Name],
+
+I am writing to formally request leave from work to attend my sister's wedding. I would like to request time off starting from [Start Date] through [End Date]. I plan to return to work on [Return Date].
+
+Ahead of my requested absence, I will ensure that all my current projects are up to date and delegate any urgent responsibilities to [Colleague Name] to ensure a smooth workflow. I will also be reachable by email in case of any critical matters.
+
+Thank you for considering my request. Please let me know if you need any additional information or documentation.
+
+Sincerely,
+
+[Your Name]
+[Your Title]`,
     date: "Today",
   },
   {
