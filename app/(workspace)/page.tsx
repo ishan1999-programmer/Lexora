@@ -12,6 +12,13 @@ import WritingToolCard from "@/components/features/home/WritingToolCard";
 import DocumentRow from "@/components/features/home/RecentDocumentRow";
 import RecentActivityItem from "@/components/features/home/RecentActivityItem";
 import Link from "next/link";
+import NoRecentDocuments from "@/components/features/home/NoRecentDocuments";
+import NoRecentHistory from "@/components/features/home/NoRecentHistory";
+import dbConnect from "@/lib/mongodb";
+import Document from "@/models/document.model";
+import { getSession } from "@/lib/get-session";
+import { connection } from "next/server";
+import { formatDate } from "@/lib/format-date";
 
 const writingTools = [
   {
@@ -46,44 +53,6 @@ const writingTools = [
   },
 ];
 
-const documents = [
-  {
-    title: "Q3 product launch announcement",
-    preview: `Subject: Request for Leave - [Your Name]
-
-Dear [Manager Name],
-
-I am writing to formally request leave from work to attend my sister's wedding. I would like to request time off starting from [Start Date] through [End Date]. I plan to return to work on [Return Date].
-
-Ahead of my requested absence, I will ensure that all my current projects are up to date and delegate any urgent responsibilities to [Colleague Name] to ensure a smooth workflow. I will also be reachable by email in case of any critical matters.
-
-Thank you for considering my request. Please let me know if you need any additional information or documentation.
-
-Sincerely,
-
-[Your Name]
-[Your Title]`,
-    date: "Today",
-  },
-  {
-    title: "Notes for the design review",
-    preview:
-      "A few thoughts on the latest onboarding flow and areas to explore…",
-    date: "Yesterday",
-  },
-  {
-    title: "A thank-you to the team",
-    preview:
-      "I wanted to take a moment to recognize the care behind this work…",
-    date: "Nov 27",
-  },
-  {
-    title: "Customer interview summary",
-    preview: "The conversations surfaced three recurring themes around…",
-    date: "Nov 25",
-  },
-];
-
 const activities = [
   {
     operation: "Improved writing",
@@ -102,7 +71,15 @@ const activities = [
   },
 ];
 
-export default function Home() {
+export default async function Home() {
+  await connection();
+  await dbConnect();
+  const session = await getSession();
+  const user = session?.user?.id;
+  const documents = await Document.find({ user })
+    .sort({ updatedAt: -1 })
+    .limit(5)
+    .lean();
   return (
     <div className="w-full px-5 pb-[72px] pt-[37px] sm:px-8 lg:px-[42px]">
       <header className="mb-7 flex items-start justify-between gap-5 pb-[2px]">
@@ -164,7 +141,12 @@ export default function Home() {
           <div>
             {documents.map((document) => (
               <div key={document.title}>
-                <DocumentRow {...document} />
+                <DocumentRow
+                  key={String(document._id)}
+                  title={document.title}
+                  response={document.response}
+                  date={formatDate(document.updatedAt)}
+                />
                 <Separator className="bg-[#292929]" />
               </div>
             ))}

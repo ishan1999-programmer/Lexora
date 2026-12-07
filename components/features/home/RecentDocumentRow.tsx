@@ -2,13 +2,13 @@ import { FileText } from "lucide-react";
 
 interface RecentDocumentRowProps {
   title: string;
-  preview: string;
+  response: string;
   date: string;
 }
 
 export default function RecentDocumentRow({
   title,
-  preview,
+  response,
   date,
 }: RecentDocumentRowProps) {
   return (
@@ -21,7 +21,7 @@ export default function RecentDocumentRow({
           {title}
         </h3>
         <p className="mt-[3px] truncate text-[12px] text-muted-foreground">
-          {preview}
+          {response}
         </p>
       </div>
       <time className="shrink-0 text-[12px] text-[#6c6b68]">{date}</time>
