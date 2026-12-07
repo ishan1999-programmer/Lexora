@@ -25,31 +25,31 @@ const writingTools = [
     title: "Summarize",
     description: "Get to the heart of long text, faster.",
     icon: FileText,
-    link: "summarize",
+    operation: "summarize",
   },
   {
     title: "Improve writing",
     description: "Make your words clearer and more polished.",
     icon: WandSparkles,
-    link: "improveWriting",
+    operation: "improveWriting",
   },
   {
     title: "Change tone",
     description: "Find the right voice for every message.",
     icon: Sparkles,
-    link: "changeTone",
+    operation: "changeTone",
   },
   {
     title: "Generate email",
     description: "Turn a few notes into a thoughtful email.",
     icon: Mail,
-    link: "generateEmail",
+    operation: "generateEmail",
   },
   {
     title: "Translate",
     description: "Write naturally in another language.",
     icon: Languages,
-    link: "translate",
+    operation: "translate",
   },
 ];
 
@@ -112,7 +112,7 @@ export default async function Home() {
         </div>
         <div className="grid grid-cols-1 gap-[13px] sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
           {writingTools.map((tool) => (
-            <Link href={`/write`} key={tool.title}>
+            <Link href={`/write?tool=${tool.operation}`} key={tool.title}>
               <WritingToolCard
                 title={tool.title}
                 description={tool.description}

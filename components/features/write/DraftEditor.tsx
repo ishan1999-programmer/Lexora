@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import SelectDropdown from "../../common/SelectDropdown";
 import { toast } from "sonner";
-import { useState, Dispatch, SetStateAction } from "react";
+import { useState, Dispatch, SetStateAction, useEffect } from "react";
 
 interface DraftEditorProps {
   draftText: string;
@@ -29,7 +29,7 @@ interface DraftEditorProps {
   setIsDocumentSaved: Dispatch<SetStateAction<boolean>>;
   isResultGenerating: boolean;
   isDocumentSubmitting: boolean;
-  defaultOperation: string | null;
+  defaultOperation: string;
 }
 
 type Operation =
@@ -57,7 +57,7 @@ const operations: { label: string; icon: LucideIcon; value: Operation }[] = [
   { label: "Translate", icon: Languages, value: "translate" },
 ];
 
-function isValidOperation(operation: string | null): operation is Operation {
+function isValidOperation(operation: string): operation is Operation {
   return operations.some((op) => op.value === operation);
 }
 
@@ -157,7 +157,9 @@ export default function DraftEditor({
   setIsDocumentSaved,
   defaultOperation,
 }: DraftEditorProps) {
-  const [operation, setOperation] = useState<Operation>("summarize");
+  const [operation, setOperation] = useState<Operation>(
+    isValidOperation(defaultOperation) ? defaultOperation : "summarize",
+  );
   const [selectedOptions, setSelectedOptions] = useState<Option[]>(
     operationOptionsMap[operation],
   );
@@ -188,11 +190,21 @@ export default function DraftEditor({
       setResult(jsonResponse.data);
       setIsDocumentSaved(false);
     } catch (error) {
-       toast.error("Failed to generate", { position: "top-center" });
+      toast.error("Failed to generate", { position: "top-center" });
     } finally {
       setIsResultGenerating(false);
     }
   }
+
+  useEffect(() => {
+    if (!isValidOperation(defaultOperation)) {
+      setOperation("summarize");
+      setSelectedOptions(operationOptionsMap["summarize"]);
+    } else {
+      setOperation(defaultOperation);
+      setSelectedOptions(operationOptionsMap[defaultOperation]);
+    }
+  }, [defaultOperation]);
 
   function prepareInput() {
     const options = selectedOptions.reduce<Record<string, string>>(
@@ -317,7 +329,9 @@ export default function DraftEditor({
             size="xs"
             className="h-[30px] rounded-md border border-primary bg-primary px-[9px] text-[13px] font-semibold text-primary-foreground hover:bg-[#b4ba88]"
             onClick={handleGenerateResult}
-            disabled={isResultGenerating || isDocumentSubmitting || draftText===""}
+            disabled={
+              isResultGenerating || isDocumentSubmitting || draftText === ""
+            }
           >
             <Sparkles size={12} />
             Generate

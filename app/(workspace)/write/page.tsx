@@ -22,7 +22,8 @@ export default function WritePage() {
   const [isDocumentSubmitting, setIsDocumentSubmitting] =
     useState<boolean>(false);
   const [isDocumentSaved, setIsDocumentSaved] = useState<boolean>(false);
-  const defaultOperation = "summarize";
+  const searchParams = useSearchParams();
+  const defaultOperation = searchParams.get("tool") || "summarize";
 
   return (
     <div className="w-full max-w-[1500px] px-5 pb-[50px] pt-6 sm:px-7 lg:px-[34px]">
