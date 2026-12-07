@@ -14,7 +14,7 @@ const documentSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
-    operationType: {
+    operation: {
       type: String,
       required: true,
     },

@@ -12,6 +12,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import SelectDropdown from "../../common/SelectDropdown";
+import { toast } from "sonner";
 import { useState, Dispatch, SetStateAction } from "react";
 
 interface DraftEditorProps {
@@ -21,10 +22,13 @@ interface DraftEditorProps {
     SetStateAction<{
       resultText: string;
       resultTitle: string;
+      operation: Operation;
     }>
   >;
   setIsResultGenerating: Dispatch<SetStateAction<boolean>>;
+  setIsDocumentSaved: Dispatch<SetStateAction<boolean>>;
   isResultGenerating: boolean;
+  isDocumentSubmitting: boolean;
   defaultOperation: string | null;
 }
 
@@ -129,14 +133,14 @@ const operationOptionsMap: OperationOptionsMap = {
     {
       key: "from",
       label: "From",
-      value: "Auto-detect",
+      value: "English",
       inputType: "select",
-      options: ["Auto-detect", "English", "Hindi", "Spanish", "French"],
+      options: ["English", "Hindi", "Spanish", "French"],
     },
     {
       key: "to",
       label: "To",
-      value: "English",
+      value: "Hindi",
       inputType: "select",
       options: ["English", "Hindi", "Spanish", "French"],
     },
@@ -149,6 +153,8 @@ export default function DraftEditor({
   setResult,
   setIsResultGenerating,
   isResultGenerating,
+  isDocumentSubmitting,
+  setIsDocumentSaved,
   defaultOperation,
 }: DraftEditorProps) {
   const [operation, setOperation] = useState<Operation>("summarize");
@@ -168,17 +174,21 @@ export default function DraftEditor({
     setIsResultGenerating(true);
     const data = prepareInput();
     try {
-      const response = await fetch("/api/document", {
+      const response = await fetch("/api/ai/generate", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(data),
       });
+      if (!response.ok) {
+        throw new Error(`HTTP Error: ${response.status}`);
+      }
       const jsonResponse = await response.json();
       setResult(jsonResponse.data);
+      setIsDocumentSaved(false);
     } catch (error) {
-      console.log("error", error);
+       toast.error("Failed to generate", { position: "top-center" });
     } finally {
       setIsResultGenerating(false);
     }
@@ -307,7 +317,7 @@ export default function DraftEditor({
             size="xs"
             className="h-[30px] rounded-md border border-primary bg-primary px-[9px] text-[13px] font-semibold text-primary-foreground hover:bg-[#b4ba88]"
             onClick={handleGenerateResult}
-            disabled={isResultGenerating}
+            disabled={isResultGenerating || isDocumentSubmitting || draftText===""}
           >
             <Sparkles size={12} />
             Generate

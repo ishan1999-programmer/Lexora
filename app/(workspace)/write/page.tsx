@@ -4,16 +4,25 @@ import { useSearchParams } from "next/navigation";
 import DraftEditor from "@/components/features/write/DraftEditor";
 import LexoraResult from "@/components/features/write/LexoraResult";
 
+type Operation =
+  | "summarize"
+  | "improveWriting"
+  | "changeTone"
+  | "generateEmail"
+  | "translate";
+
 export default function WritePage() {
   const [draftText, setDraftText] = useState<string>("");
   const [result, setResult] = useState<{
     resultText: string;
     resultTitle: string;
-  }>({ resultText: "", resultTitle: "" });
+    operation: Operation;
+  }>({ resultText: "", resultTitle: "", operation: "summarize" });
   const [isResultGenerating, setIsResultGenerating] = useState<boolean>(false);
+  const [isDocumentSubmitting, setIsDocumentSubmitting] =
+    useState<boolean>(false);
+  const [isDocumentSaved, setIsDocumentSaved] = useState<boolean>(false);
   const defaultOperation = "summarize";
-
-  console.log("result", result);
 
   return (
     <div className="w-full max-w-[1500px] px-5 pb-[50px] pt-6 sm:px-7 lg:px-[34px]">
@@ -34,12 +43,18 @@ export default function WritePage() {
           setResult={setResult}
           setIsResultGenerating={setIsResultGenerating}
           isResultGenerating={isResultGenerating}
+          isDocumentSubmitting={isDocumentSubmitting}
+          setIsDocumentSaved={setIsDocumentSaved}
           defaultOperation={defaultOperation}
         />
         <LexoraResult
           result={result}
           isResultGenerating={isResultGenerating}
+          isDocumentSubmitting={isDocumentSubmitting}
+          setIsDocumentSubmitting={setIsDocumentSubmitting}
           setDraftText={setDraftText}
+          isDocumentSaved={isDocumentSaved}
+          setIsDocumentSaved={setIsDocumentSaved}
         />
       </div>
     </div>

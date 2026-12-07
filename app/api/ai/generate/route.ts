@@ -2,8 +2,6 @@ import { NextResponse } from "next/server";
 import getGeminiResult from "@/lib/gemini";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
-import dbConnect from "@/lib/mongodb";
-import Document from "@/models/document";
 
 function createPrompt(
   text: string,
@@ -23,21 +21,27 @@ export async function POST(request: Request) {
     });
 
     if (!session) {
-      return Response.json({ error: "Unauthorized" }, { status: 401 });
+      return Response.json(
+        { success: false, message: "Unauthorized" },
+        { status: 401 },
+      );
     }
     const { text, operation, options } = await request.json();
     const input = createPrompt(text, operation, options);
-
     const { resultText, resultTitle } = await getGeminiResult(input);
 
     return NextResponse.json(
-      { success: true, data: { resultText, resultTitle } },
+      {
+        success: true,
+        data: { resultText, resultTitle, operation },
+      },
       { status: 201 },
     );
   } catch (error) {
     return NextResponse.json(
       {
-        message: "An unexpected error occurred while creating user.",
+        success: false,
+        message: "An unexpected error occurred while generating response",
       },
       { status: 500 },
     );

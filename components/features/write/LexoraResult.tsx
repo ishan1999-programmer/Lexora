@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, Dispatch, SetStateAction } from "react";
-import { Check, Copy, RefreshCw } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 import {
   Card,
   CardContent,
@@ -10,23 +11,61 @@ import {
 import { toast } from "sonner";
 import copyToClipboard from "@/utils/copyToClipboard";
 import ResultLoading from "@/components/features/write/ResultLoading";
+import { createDocument } from "@/actions/document.action";
+
+type Operation =
+  | "summarize"
+  | "improveWriting"
+  | "changeTone"
+  | "generateEmail"
+  | "translate";
 
 interface LexoraResultProps {
   result: {
     resultText: string;
     resultTitle: string;
+    operation: Operation;
   };
   isResultGenerating: boolean;
+  isDocumentSubmitting: boolean;
+  isDocumentSaved: boolean;
   setDraftText: Dispatch<SetStateAction<string>>;
+  setIsDocumentSubmitting: Dispatch<SetStateAction<boolean>>;
+  setIsDocumentSaved: Dispatch<SetStateAction<boolean>>;
 }
 
 export default function LexoraResult({
   result,
   isResultGenerating,
+  isDocumentSubmitting,
+  isDocumentSaved,
+  setIsDocumentSaved,
+  setIsDocumentSubmitting,
   setDraftText,
 }: LexoraResultProps) {
   const [isCopied, setIsCopied] = useState(false);
   const copyResetTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  async function handleDocumentSubmit() {
+    setIsDocumentSubmitting(true);
+    try {
+      const response = await createDocument({
+        title: result.resultTitle,
+        response: result.resultText,
+        operation: result.operation,
+      });
+      if (response.success) {
+        setIsDocumentSaved(true);
+        toast.success("Document saved", { position: "top-center" });
+      } else {
+        throw response.message;
+      }
+    } catch (error) {
+      toast.error("Failed to save document", { position: "top-center" });
+    } finally {
+      setIsDocumentSubmitting(false);
+    }
+  }
 
   useEffect(() => {
     return () => {
@@ -72,7 +111,11 @@ export default function LexoraResult({
           variant="outline"
           size="xs"
           className="h-[30px] rounded-md border-[#393939] bg-[#242424] px-[9px] text-[13px] text-[#deddd8] hover:bg-[#303030]"
-          disabled={isResultGenerating}
+          disabled={
+            isResultGenerating ||
+            isDocumentSubmitting ||
+            result.resultText === ""
+          }
           onClick={handleCopyText}
           aria-label={isCopied ? "Copied to clipboard" : "Copy result"}
         >
@@ -85,7 +128,11 @@ export default function LexoraResult({
           variant="outline"
           size="xs"
           className="h-[30px] rounded-md border-[#393939] bg-[#242424] px-[9px] text-[13px] text-[#deddd8] hover:bg-[#303030]"
-          disabled={isResultGenerating}
+          disabled={
+            isResultGenerating ||
+            isDocumentSubmitting ||
+            result.resultText === ""
+          }
           onClick={() => setDraftText(result.resultText)}
         >
           Replace draft
@@ -94,9 +141,16 @@ export default function LexoraResult({
           type="button"
           size="xs"
           className="h-[30px] rounded-md border border-primary bg-primary px-[9px] text-[13px] font-semibold text-primary-foreground hover:bg-[#b4ba88]"
-          disabled={isResultGenerating}
+          disabled={
+            isResultGenerating ||
+            isDocumentSubmitting ||
+            isDocumentSaved ||
+            result.resultText === ""
+          }
+          onClick={handleDocumentSubmit}
         >
-          <Check size={12} /> Save
+          {isDocumentSubmitting && <Spinner data-icon="inline-start" />}
+          {isDocumentSaved && <Check />}Save
         </Button>
       </CardFooter>
     </Card>
