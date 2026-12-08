@@ -129,9 +129,9 @@ export default async function Home() {
           ))}
         </div>
       </section>
-      <div className="grid max-w-[1100px] grid-cols-1 gap-20 lg:grid-cols-[minmax(0,1.35fr)_minmax(240px,0.8fr)]">
-        <section>
-          <div className="mb-3 flex items-center justify-between">
+      <div className="grid max-w-[1100px] grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(240px,0.8fr)]">
+        <section className="min-w-0 rounded-xl border border-[#303030] bg-[#1d1d1d] p-5 shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
+          <div className="mb-4 flex items-center justify-between">
             <h2 className="font-heading text-[17px] font-semibold tracking-[-0.25px] text-foreground">
               Recent documents
             </h2>
@@ -162,8 +162,8 @@ export default async function Home() {
             </div>
           )}
         </section>
-        <section>
-          <div className="mb-3 flex items-center justify-between">
+        <section className="min-w-0 rounded-xl border border-[#303030] bg-[#1d1d1d] p-5 shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
+          <div className="mb-4 flex items-center justify-between">
             <h2 className="font-heading text-[17px] font-semibold tracking-[-0.25px] text-foreground">
               Recent activity
             </h2>
@@ -177,17 +177,21 @@ export default async function Home() {
               </Button>
             </Link>
           </div>
-          <div className="relative px-0 py-1 before:absolute before:bottom-[18px] before:left-[6px] before:top-[24px] before:border-l before:border-[#343434]">
-            {activities.map((activity) => (
-              <RecentActivityItem
-                key={String(activity._id)}
-                operation={operationLabels[activity.operation]}
-                date={formatDate(activity.createdAt, "time")}
-                original={activity.original}
-                response={activity.response}
-              />
-            ))}
-          </div>
+          {activities.length === 0 ? (
+            <NoRecentDocuments />
+          ) : (
+            <div className="relative px-0 py-1 before:absolute before:bottom-[18px] before:left-[6px] before:top-[24px] before:border-l before:border-[#343434]">
+              {activities.map((activity) => (
+                <RecentActivityItem
+                  key={String(activity._id)}
+                  operation={operationLabels[activity.operation]}
+                  date={formatDate(activity.createdAt, "time")}
+                  original={activity.original}
+                  response={activity.response}
+                />
+              ))}
+            </div>
+          )}
         </section>
       </div>
     </div>
