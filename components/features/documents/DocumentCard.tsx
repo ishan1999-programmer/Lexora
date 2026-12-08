@@ -8,14 +8,20 @@ import {
 import { FileText, MoreHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "../../ui/badge";
-import { Types } from "mongoose";
 import Link from "next/link";
+
+type OperationLabel =
+  | "Summarize"
+  | "Improve Writing"
+  | "Change Tone"
+  | "Generate Email"
+  | "Translate";
 
 interface DocumentCardProps {
   title: string;
   response: string;
   date: string;
-  operation: string;
+  operation: OperationLabel;
   id: string;
 }
 

@@ -8,6 +8,7 @@ import Document from "@/models/document.model";
 import { getSession } from "@/lib/get-session";
 import { connection } from "next/server";
 import { formatDate } from "@/lib/format-date";
+import NoDocuments from "@/components/features/documents/NoDocuments";
 
 type Operation =
   | "summarize"
@@ -105,21 +106,25 @@ export default async function DocumentsPage() {
           </Button>
         </div>
       </div>
-      <section
-        aria-label="Documents"
-        className="mt-[17px] grid grid-cols-1 gap-[13px] sm:grid-cols-2 xl:grid-cols-3"
-      >
-        {documents.map((document) => (
-          <DocumentCard
-            key={String(document._id)}
-            title={document.title}
-            response={document.response}
-            operation={operationLabels[document.operation]}
-            date={formatDate(document.updatedAt)}
-            id={String(document._id)}
-          />
-        ))}
-      </section>
+      {documents.length === 0 ? (
+        <NoDocuments />
+      ) : (
+        <section
+          aria-label="Documents"
+          className="mt-[17px] grid grid-cols-1 gap-[13px] sm:grid-cols-2 xl:grid-cols-3"
+        >
+          {documents.map((document) => (
+            <DocumentCard
+              key={String(document._id)}
+              title={document.title}
+              response={document.response}
+              operation={operationLabels[document.operation]}
+              date={formatDate(document.updatedAt)}
+              id={String(document._id)}
+            />
+          ))}
+        </section>
+      )}
     </div>
   );
 }

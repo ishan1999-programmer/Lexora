@@ -19,6 +19,22 @@ import Document from "@/models/document.model";
 import { getSession } from "@/lib/get-session";
 import { connection } from "next/server";
 import { formatDate } from "@/lib/format-date";
+import History from "@/models/history.model";
+import Greeting from "@/components/features/home/Greeting";
+
+type Operation =
+  | "summarize"
+  | "improveWriting"
+  | "changeTone"
+  | "generateEmail"
+  | "translate";
+
+type OperationLabel =
+  | "Summarize"
+  | "Improve Writing"
+  | "Change Tone"
+  | "Generate Email"
+  | "Translate";
 
 const writingTools = [
   {
@@ -53,43 +69,34 @@ const writingTools = [
   },
 ];
 
-const activities = [
-  {
-    operation: "Improved writing",
-    detail: "Updated a draft",
-    date: "Today, 10:42 AM",
-  },
-  {
-    operation: "Generated email",
-    detail: "Created a new result",
-    date: "Yesterday, 4:18 PM",
-  },
-  {
-    operation: "Summarized text",
-    detail: "Created a new result",
-    date: "Nov 27, 11:06 AM",
-  },
-];
+const operationLabels: Record<Operation, OperationLabel> = {
+  summarize: "Summarize",
+  improveWriting: "Improve Writing",
+  changeTone: "Change Tone",
+  generateEmail: "Generate Email",
+  translate: "Translate",
+};
 
 export default async function Home() {
   await connection();
   await dbConnect();
   const session = await getSession();
-  const user = session?.user?.id;
+  const user = session?.user?.id || "";
+  const fullname = session?.user?.name || "";
+  const name = fullname.split(" ")[0];
   const documents = await Document.find({ user })
     .sort({ updatedAt: -1 })
     .limit(5)
+    .lean();
+  const activities = await History.find({ user })
+    .sort({ createdAt: -1 })
+    .limit(3)
     .lean();
   return (
     <div className="w-full px-5 pb-[72px] pt-[37px] sm:px-8 lg:px-[42px]">
       <header className="mb-7 flex items-start justify-between gap-5 pb-[2px]">
         <div>
-          <p className="mb-2 text-[13px] tracking-[0.2px] text-muted-foreground">
-            {/* {dayjs().format("dddd, MMMM D")} */}
-          </p>
-          <h1 className="mb-[7px] font-heading text-[30px] font-semibold leading-tight tracking-[-0.8px] text-foreground">
-            Good morning, Sam
-          </h1>
+          <Greeting name={name} />
           <p className="text-[15px] text-muted-foreground">
             A quiet space to get your next thought into words.
           </p>
@@ -122,7 +129,7 @@ export default async function Home() {
           ))}
         </div>
       </section>
-      <div className="grid grid-cols-1 gap-9 lg:grid-cols-[minmax(0,1.55fr)_minmax(240px,0.8fr)]">
+      <div className="grid max-w-[1100px] grid-cols-1 gap-20 lg:grid-cols-[minmax(0,1.35fr)_minmax(240px,0.8fr)]">
         <section>
           <div className="mb-3 flex items-center justify-between">
             <h2 className="font-heading text-[17px] font-semibold tracking-[-0.25px] text-foreground">
@@ -138,19 +145,22 @@ export default async function Home() {
               </Button>
             </Link>
           </div>
-          <div>
-            {documents.map((document) => (
-              <div key={document.title}>
-                <DocumentRow
-                  key={String(document._id)}
-                  title={document.title}
-                  response={document.response}
-                  date={formatDate(document.updatedAt)}
-                />
-                <Separator className="bg-[#292929]" />
-              </div>
-            ))}
-          </div>
+          {documents.length === 0 ? (
+            <NoRecentDocuments />
+          ) : (
+            <div>
+              {documents.map((document) => (
+                <div key={String(document._id)}>
+                  <DocumentRow
+                    title={document.title}
+                    response={document.response}
+                    date={formatDate(document.updatedAt)}
+                  />
+                  <Separator className="bg-[#292929]" />
+                </div>
+              ))}
+            </div>
+          )}
         </section>
         <section>
           <div className="mb-3 flex items-center justify-between">
@@ -170,8 +180,11 @@ export default async function Home() {
           <div className="relative px-0 py-1 before:absolute before:bottom-[18px] before:left-[6px] before:top-[24px] before:border-l before:border-[#343434]">
             {activities.map((activity) => (
               <RecentActivityItem
-                key={`${activity.operation}-${activity.date}`}
-                {...activity}
+                key={String(activity._id)}
+                operation={operationLabels[activity.operation]}
+                date={formatDate(activity.createdAt, "time")}
+                original={activity.original}
+                response={activity.response}
               />
             ))}
           </div>

@@ -1,55 +1,46 @@
-import { Search } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import HistoryDetailDialog from "@/components/features/history/HistoryDetailDialog";
 import FilterSelect from "@/components/common/FilterSelect";
 import HistoryEntry from "@/components/features/history/HistoryEntry";
+import { Search } from "lucide-react";
+import dbConnect from "@/lib/mongodb";
+import { getSession } from "@/lib/get-session";
+import { connection } from "next/server";
+import { formatDate } from "@/lib/format-date";
+import History from "@/models/history.model";
+import NoHistory from "@/components/features/history/NoHistory";
 
-const historyItems = [
-  {
-    operation: "Improve writing",
-    date: "Today, 10:42 AM",
-    original:
-      "hey maya just wanted to send a quick update that we made good progress on onboarding and i think the new flow is ready to look at whenever you have a chance this week",
-    result:
-      "Hi Maya, I wanted to share a quick update: we’ve made good progress on the onboarding flow, and the new version is ready for your review. Whenever you have a chance this week, I’d love to hear your thoughts.",
-  },
-  {
-    operation: "Generate email",
-    date: "Yesterday, 4:18 PM",
-    original:
-      "Follow up with Jordan after the design meetup. Mention the onboarding project and ask about a short call next week.",
-    result:
-      "Subject: Great meeting you\n\nHi Jordan, It was great meeting you at the design meetup. I enjoyed hearing about your onboarding work and would love to continue the conversation…",
-  },
-  {
-    operation: "Summarize",
-    date: "Nov 27, 11:06 AM",
-    original:
-      "Our team has spent the last month speaking with independent studio owners. They told us that project updates are scattered across email, chat, and meeting notes…",
-    result:
-      "Key points · Studio owners struggle to keep project updates in one place. A shared project brief helped teams make decisions faster and spend less time searching for context…",
-  },
-  {
-    operation: "Change tone",
-    date: "Nov 26, 2:31 PM",
-    original:
-      "Please send the updated proposal by Thursday afternoon. We need time to review it before the client meeting on Friday.",
-    result:
-      "Hi there, when you have a chance, could you send over the updated proposal by Thursday afternoon? That will give us time to review everything before Friday’s client meeting. Thanks so much!",
-  },
-  {
-    operation: "Translate",
-    date: "Nov 24, 9:15 AM",
-    original:
-      "Thank you for making the time to meet with us. I enjoyed hearing about your team and will send a short recap by the end of the week.",
-    result:
-      "Gracias por dedicar tiempo a reunirse con nosotros. Me encantó conocer a su equipo y enviaré un breve resumen antes de que termine la semana.",
-  },
-];
+type Operation =
+  | "summarize"
+  | "improveWriting"
+  | "changeTone"
+  | "generateEmail"
+  | "translate";
 
-export default function HistoryPage() {
+type OperationLabel =
+  | "Summarize"
+  | "Improve Writing"
+  | "Change Tone"
+  | "Generate Email"
+  | "Translate";
+
+const operationLabels: Record<Operation, OperationLabel> = {
+  summarize: "Summarize",
+  improveWriting: "Improve Writing",
+  changeTone: "Change Tone",
+  generateEmail: "Generate Email",
+  translate: "Translate",
+};
+
+export default async function HistoryPage() {
+  await connection();
+  await dbConnect();
+  const session = await getSession();
+  const user = session?.user?.id;
+  const history = await History.find({ user }).sort({ createdAt: -1 }).lean();
+
   return (
     <div className="w-full px-5 pb-[72px] pt-[37px] sm:px-8 lg:px-[42px]">
       <header className="mb-7">
@@ -83,18 +74,27 @@ export default function HistoryPage() {
           ]}
         />
       </div>
-      <Card className="mt-5 gap-0 rounded-none border-x-0 border-b-0 border-t-[#303030] bg-transparent p-0 text-card-foreground shadow-none">
-        <CardContent className="p-0">
-          {historyItems.map((item, index) => (
-            <div key={`${item.operation}-${item.date}`}>
-              <HistoryEntry {...item} />
-              {index < historyItems.length - 1 ? (
-                <Separator className="bg-[#2c2c2c]" />
-              ) : null}
-            </div>
-          ))}
-        </CardContent>
-      </Card>
+      {history.length === 0 ? (
+        <NoHistory />
+      ) : (
+        <Card className="mt-5 gap-0 rounded-none border-x-0 border-b-0 border-t-[#303030] bg-transparent p-0 text-card-foreground shadow-none">
+          <CardContent className="p-0">
+            {history.map((item, index) => (
+              <div key={String(item._id)}>
+                <HistoryEntry
+                  original={item.original}
+                  response={item.response}
+                  operation={operationLabels[item.operation]}
+                  date={formatDate(item.createdAt, "time")}
+                />
+                {index < history.length - 1 ? (
+                  <Separator className="bg-[#2c2c2c]" />
+                ) : null}
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      )}
       <HistoryDetailDialog open={false} />
     </div>
   );

@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import dbConnect from "@/lib/mongodb";
 import * as z from "zod";
 import Document from "@/models/document.model";
-import mongoose, { Types } from "mongoose";
+import mongoose from "mongoose";
 
 interface CreateDocument {
   title: string;
@@ -24,8 +24,8 @@ interface UpdateDocument {
 }
 
 const createDocumentSchema = z.object({
-  title: z.string(),
-  response: z.string(),
+  title: z.string().nonempty("Cannot be empty"),
+  response: z.string().nonempty("Cannot be empty"),
   operation: z.enum([
     "summarize",
     "improveWriting",
