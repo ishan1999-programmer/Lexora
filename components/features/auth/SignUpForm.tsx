@@ -18,33 +18,76 @@ import { authClient } from "@/lib/auth-client";
 import { MailCheck } from "lucide-react";
 
 interface User {
-  fullname: string;
+  name: string;
   email: string;
   password: string;
 }
 
+type FieldErrors = Partial<Record<keyof User, string>>;
+
 export default function SignUpForm() {
   const [userDetails, setUserDetails] = useState<User>({
-    fullname: "",
+    name: "",
     email: "",
     password: "",
   });
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [error, setError] = useState<string>("");
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [isVerificationSent, setIsVerificationSent] = useState<boolean>(false);
+
+  function getFieldError(field: keyof User, value: string) {
+    const trimmedValue = value.trim();
+
+    if (field === "name") {
+      if (!trimmedValue) return "Please enter your name.";
+      if (trimmedValue.length < 2) return "Name must be at least 2 characters.";
+      if (trimmedValue.length > 80) return "Name must be 80 characters or fewer.";
+    }
+
+    if (field === "email") {
+      if (!trimmedValue) return "Please enter your email address.";
+      if (trimmedValue.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedValue)) {
+        return "Enter a valid email address.";
+      }
+    }
+
+    if (field === "password") {
+      if (!value) return "Please enter a password.";
+      if (value.length < 8) return "Password must be at least 8 characters.";
+      if (value.length > 128) return "Password must be 128 characters or fewer.";
+      if (!/[A-Z]/.test(value)) return "Password must include at least one uppercase letter.";
+      if (!/[a-z]/.test(value)) return "Password must include at least one lowercase letter.";
+      if (!/[0-9]/.test(value)) return "Password must include at least one number.";
+    }
+
+    return "";
+  }
 
   function handleUserDetailsChange(e: React.ChangeEvent<HTMLInputElement>) {
     const { name, value } = e.target;
     setUserDetails((prev) => ({ ...prev, [name]: value }));
+    if (name in fieldErrors) {
+      const field = name as keyof User;
+      setFieldErrors((prev) => ({ ...prev, [field]: getFieldError(field, value) }));
+    }
   }
 
   async function handleSignUp() {
     setError("");
+    const nextFieldErrors: FieldErrors = {
+      name: getFieldError("name", userDetails.name),
+      email: getFieldError("email", userDetails.email),
+      password: getFieldError("password", userDetails.password),
+    };
+    setFieldErrors(nextFieldErrors);
+    if (Object.values(nextFieldErrors).some(Boolean)) return;
+
     setIsSubmitting(true);
     try {
       const { error } = await authClient.signUp.email({
-        name: userDetails.fullname,
-        email: userDetails.email,
+        name: userDetails.name.trim(),
+        email: userDetails.email.trim(),
         password: userDetails.password,
         callbackURL: `${window.location.origin}/`,
       });
@@ -63,7 +106,7 @@ export default function SignUpForm() {
   useEffect(
     () =>
       setUserDetails({
-        fullname: "",
+        name: "",
         email: "",
         password: "",
       }),
@@ -140,22 +183,30 @@ export default function SignUpForm() {
           <div className="space-y-3">
             <div className="space-y-1.5">
               <Label htmlFor="full-name" className="text-xs text-[#d4d2cb]">
-                Full name
+                Name
               </Label>
               <Input
                 id="full-name"
                 autoComplete="name"
-                placeholder="Your name"
+                placeholder="Your fullname"
                 className="h-10 rounded-xl border-[#393a34] bg-[#171815] px-3.5 text-[13px] placeholder:text-[#696961] focus-visible:border-primary/70 focus-visible:ring-primary/20"
-                value={userDetails.fullname}
-                name="fullname"
+                value={userDetails.name}
+                name="name"
                 onChange={handleUserDetailsChange}
                 disabled={isSubmitting}
+                maxLength={80}
+                aria-invalid={Boolean(fieldErrors.name)}
+                aria-describedby={fieldErrors.name ? "signup-name-error" : undefined}
               />
+              {fieldErrors.name && (
+                <p id="signup-name-error" className="text-[11px] leading-relaxed text-destructive">
+                  {fieldErrors.name}
+                </p>
+              )}
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="signup-email" className="text-xs text-[#d4d2cb]">
-                Email address
+                Email
               </Label>
               <Input
                 id="signup-email"
@@ -167,7 +218,15 @@ export default function SignUpForm() {
                 name="email"
                 onChange={handleUserDetailsChange}
                 disabled={isSubmitting}
+                maxLength={254}
+                aria-invalid={Boolean(fieldErrors.email)}
+                aria-describedby={fieldErrors.email ? "signup-email-error" : undefined}
               />
+              {fieldErrors.email && (
+                <p id="signup-email-error" className="text-[11px] leading-relaxed text-destructive">
+                  {fieldErrors.email}
+                </p>
+              )}
             </div>
             <div className="space-y-1.5">
               <Label
@@ -186,7 +245,15 @@ export default function SignUpForm() {
                 name="password"
                 onChange={handleUserDetailsChange}
                 disabled={isSubmitting}
+                maxLength={128}
+                aria-invalid={Boolean(fieldErrors.password)}
+                aria-describedby={fieldErrors.password ? "signup-password-error" : undefined}
               />
+              {fieldErrors.password && (
+                <p id="signup-password-error" className="text-[11px] leading-relaxed text-destructive">
+                  {fieldErrors.password}
+                </p>
+              )}
             </div>
           </div>
           <Button
