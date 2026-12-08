@@ -3,6 +3,7 @@ import type { Operation } from "@/types/operation";
 
 interface HistoryRecord {
   user: mongoose.Types.ObjectId;
+  title: string;
   original: string;
   response: string;
   operation: Operation;
@@ -14,6 +15,10 @@ const historySchema = new mongoose.Schema<HistoryRecord>(
   {
     user: {
       type: mongoose.Schema.Types.ObjectId,
+      required: true,
+    },
+    title: {
+      type: String,
       required: true,
     },
     original: {

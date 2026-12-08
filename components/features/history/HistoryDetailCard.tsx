@@ -1,3 +1,10 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { Check, Copy } from "lucide-react";
+import { toast } from "sonner";
+import copyToClipboard from "@/utils/copyToClipboard";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 
 export default function HistoryDetailCard({
@@ -7,14 +14,48 @@ export default function HistoryDetailCard({
   label: string;
   value: string;
 }) {
+  const [isCopied, setIsCopied] = useState(false);
+  const copyResetTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyResetTimeout.current) clearTimeout(copyResetTimeout.current);
+    };
+  }, []);
+
+  async function handleCopy() {
+    try {
+      await copyToClipboard(value);
+      setIsCopied(true);
+      if (copyResetTimeout.current) clearTimeout(copyResetTimeout.current);
+      copyResetTimeout.current = setTimeout(() => {
+        setIsCopied(false);
+        copyResetTimeout.current = null;
+      }, 2000);
+    } catch {
+      toast.error("Failed to copy", { position: "top-center" });
+    }
+  }
+
   return (
-    <Card className="gap-0 rounded-md border-[#343434] bg-[#202020] p-0 text-card-foreground shadow-none">
-      <CardHeader className="block p-3.5 pb-0">
+    <Card className="flex h-full min-h-0 flex-col gap-0 overflow-hidden rounded-md border-[#343434] bg-[#202020] p-0 text-card-foreground shadow-none">
+      <CardHeader className="flex grid-cols-none flex-row items-center justify-between gap-2 p-3.5 pb-0">
         <h3 className="text-[12px] font-medium uppercase tracking-[0.6px] text-[#85827c]">
           {label}
         </h3>
+        <Button
+          type="button"
+          variant="ghost"
+          size="xs"
+          aria-label={isCopied ? `${label} copied` : `Copy ${label.toLowerCase()}`}
+          className="h-7 shrink-0 gap-1.5 rounded-md px-2 text-[11px] text-[#aaa89f] hover:bg-[#2c2d27] hover:text-[#d8dda8]"
+          onClick={handleCopy}
+        >
+          {isCopied ? <Check /> : <Copy />}
+          {isCopied ? "Copied" : "Copy"}
+        </Button>
       </CardHeader>
-      <CardContent className="px-3.5 pb-3.5 pt-2">
+      <CardContent className="min-h-0 flex-1 overflow-y-auto px-3.5 pb-3.5 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <p className="whitespace-pre-wrap text-[14px] leading-[1.7] text-[#d0cec8]">
           {value}
         </p>

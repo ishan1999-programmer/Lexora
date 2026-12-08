@@ -106,6 +106,7 @@ export async function POST(request: Request) {
 
     await History.create({
       user,
+      title:resultTitle,
       original: validatedBody.text,
       response: resultText,
       operation: validatedBody.operation,

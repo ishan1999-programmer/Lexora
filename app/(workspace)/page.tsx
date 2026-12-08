@@ -178,7 +178,7 @@ export default async function Home() {
             </Link>
           </div>
           {activities.length === 0 ? (
-            <NoRecentDocuments />
+            <NoRecentHistory />
           ) : (
             <div className="relative px-0 py-1 before:absolute before:bottom-[18px] before:left-[6px] before:top-[24px] before:border-l before:border-[#343434]">
               {activities.map((activity) => (
