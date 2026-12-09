@@ -18,6 +18,9 @@ export interface DocumentCardProps {
   id: string;
 }
 
+export type Document = Omit<DocumentCardProps, "operation"> & {
+  operation: Operation;
+};
 export interface DocumentEditorProps {
   title: string;
   response: string;

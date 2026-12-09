@@ -7,11 +7,34 @@ import FilterSelect from "@/components/common/FilterSelect";
 import HistoryEntry from "@/features/history/components/HistoryEntry";
 import { Search } from "lucide-react";
 import NoHistory from "@/features/history/components/NoHistory";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import type {
   HistoryClientProps,
   HistoryItem,
 } from "@/features/history/types/history";
+import { Operation } from "@/types/operation";
+
+const operations: { label: string; value: Operation | "all" }[] = [
+  { label: "All operations", value: "all" },
+  { label: "Summarize", value: "summarize" },
+  { label: "Improve", value: "improveWriting" },
+  { label: "Change tone", value: "changeTone" },
+  { label: "Generate email", value: "generateEmail" },
+  { label: "Translate", value: "translate" },
+];
+
+function applyFilters(
+  history: HistoryItem[],
+  searchValue: string,
+  filterValue: Operation | "all",
+) {
+  const q = searchValue.toLowerCase();
+  return history.filter(
+    (his) =>
+      (filterValue === "all" || his.operation === filterValue) &&
+      his.title.toLowerCase().includes(q),
+  );
+}
 
 export default function HistoryClient({ history }: HistoryClientProps) {
   const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false);
@@ -23,6 +46,13 @@ export default function HistoryClient({ history }: HistoryClientProps) {
     original: "",
     response: "",
   });
+  const [searchValue, setSearchValue] = useState("");
+  const [filterValue, setFilterValue] = useState<Operation | "all">("all");
+
+  const filteredHistory = useMemo(
+    () => applyFilters(history, searchValue, filterValue),
+    [history, searchValue, filterValue],
+  );
   return (
     <>
       <div className="flex flex-wrap items-center gap-2">
@@ -32,27 +62,24 @@ export default function HistoryClient({ history }: HistoryClientProps) {
             aria-label="Search history"
             placeholder="Search history…"
             className="h-auto w-full rounded-none border-0 bg-transparent p-0 text-[13px] text-foreground shadow-none outline-none placeholder:text-[#777] focus-visible:ring-0 sm:w-[190px]"
+            onChange={(e) => setSearchValue(e.target.value)}
           />
         </label>
         <FilterSelect
           label="Filter by operation"
-          value="All operations"
-          items={[
-            "All operations",
-            "Summarize",
-            "Improve writing",
-            "Change tone",
-            "Generate email",
-            "Translate",
-          ]}
+          onChange={setFilterValue}
+          value={filterValue}
+          items={operations}
         />
       </div>
       {history.length === 0 ? (
         <NoHistory />
+      ) : filteredHistory.length === 0 ? (
+        <p>No history matched</p>
       ) : (
         <Card className="mt-5 gap-0 rounded-none border-x-0 border-b-0 border-t-[#303030] bg-transparent p-0 text-card-foreground shadow-none">
           <CardContent className="p-0">
-            {history.map((item, index) => (
+            {filteredHistory.map((item, index) => (
               <div key={String(item.id)}>
                 <HistoryEntry
                   id={item.id}

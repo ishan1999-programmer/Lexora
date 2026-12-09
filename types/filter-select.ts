@@ -1,5 +1,6 @@
-export interface FilterSelectProps {
+export interface FilterSelectProps<T> {
   label: string;
-  value: string;
-  items: string[];
+  value: T;
+  onChange: (value: T) => void;
+  items: { label: string; value: T }[];
 }
