@@ -1,5 +1,5 @@
 import { Leaf } from "lucide-react";
-import SignInForm from "@/components/features/auth/SignInForm";
+import SignInForm from "@/features/auth/components/SignInForm";
 export default function SignInPage() {
   return (
     <main className="relative flex min-h-[calc(100svh-3rem)] w-full items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_50%_-2rem,rgba(167,173,120,0.12),transparent_55%)] px-5 py-4 sm:px-8 sm:py-5">

@@ -1,18 +1,12 @@
-import DocumentEditor from "@/components/features/documents/DocumentEditor";
+import DocumentEditor from "@/features/documents/components/DocumentEditor";
 import DocumentNotFound from "./not-found";
 import dbConnect from "@/lib/mongodb";
 import Document from "@/models/document.model";
 import { connection } from "next/server";
-import { formatDate } from "@/lib/format-date";
 import mongoose from "mongoose";
+import type { DocumentPageProps } from "@/features/documents/types/document";
 
-export default async function DocumentPage({
-  params,
-}: {
-  params: Promise<{
-    documentId: string;
-  }>;
-}) {
+export default async function DocumentPage({ params }: DocumentPageProps) {
   await connection();
   const { documentId } = await params;
   if (!mongoose.Types.ObjectId.isValid(documentId)) {

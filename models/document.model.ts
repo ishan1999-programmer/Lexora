@@ -1,14 +1,6 @@
 import mongoose from "mongoose";
-import type { Operation } from "@/types/operation";
-
-interface DocumentRecord {
-  user: mongoose.Types.ObjectId;
-  title: string;
-  response: string;
-  operation: Operation;
-  createdAt: Date;
-  updatedAt: Date;
-}
+import type { DocumentRecord } from "@/features/documents/types/document";
+import { operationValues } from "@/types/operation";
 
 const documentSchema = new mongoose.Schema<DocumentRecord>(
   {
@@ -26,13 +18,7 @@ const documentSchema = new mongoose.Schema<DocumentRecord>(
     },
     operation: {
       type: String,
-      enum: [
-        "summarize",
-        "improveWriting",
-        "changeTone",
-        "generateEmail",
-        "translate",
-      ],
+      enum: operationValues,
       required: true,
     },
   },

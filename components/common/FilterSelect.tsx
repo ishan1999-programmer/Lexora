@@ -5,16 +5,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import type { FilterSelectProps } from "@/types/filter-select";
 
 export default function FilterSelect({
   label,
   value,
   items,
-}: {
-  label: string;
-  value: string;
-  items: string[];
-}) {
+}: FilterSelectProps) {
   return (
     <Select defaultValue={value}>
       <SelectTrigger

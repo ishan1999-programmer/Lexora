@@ -8,33 +8,20 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import WritingToolCard from "@/components/features/home/WritingToolCard";
-import DocumentRow from "@/components/features/home/RecentDocumentRow";
-import RecentActivityItem from "@/components/features/home/RecentActivityItem";
+import WritingToolCard from "@/features/home/components/WritingToolCard";
+import DocumentRow from "@/features/home/components/RecentDocumentRow";
+import RecentActivityItem from "@/features/home/components/RecentActivityItem";
 import Link from "next/link";
-import NoRecentDocuments from "@/components/features/home/NoRecentDocuments";
-import NoRecentHistory from "@/components/features/home/NoRecentHistory";
+import NoRecentDocuments from "@/features/home/components/NoRecentDocuments";
+import NoRecentHistory from "@/features/home/components/NoRecentHistory";
 import dbConnect from "@/lib/mongodb";
 import Document from "@/models/document.model";
-import { getSession } from "@/lib/get-session";
+import { getSession } from "@/utils/getSession";
 import { connection } from "next/server";
-import { formatDate } from "@/lib/format-date";
+import { formatDate } from "@/utils/formatDate";
 import History from "@/models/history.model";
-import Greeting from "@/components/features/home/Greeting";
-
-type Operation =
-  | "summarize"
-  | "improveWriting"
-  | "changeTone"
-  | "generateEmail"
-  | "translate";
-
-type OperationLabel =
-  | "Summarize"
-  | "Improve Writing"
-  | "Change Tone"
-  | "Generate Email"
-  | "Translate";
+import Greeting from "@/features/home/components/Greeting";
+import { operationLabels } from "@/types/operation";
 
 const writingTools = [
   {
@@ -68,14 +55,6 @@ const writingTools = [
     operation: "translate",
   },
 ];
-
-const operationLabels: Record<Operation, OperationLabel> = {
-  summarize: "Summarize",
-  improveWriting: "Improve Writing",
-  changeTone: "Change Tone",
-  generateEmail: "Generate Email",
-  translate: "Translate",
-};
 
 export default async function Home() {
   await connection();

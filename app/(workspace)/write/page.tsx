@@ -1,23 +1,17 @@
 "use client";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import DraftEditor from "@/components/features/write/DraftEditor";
-import LexoraResult from "@/components/features/write/LexoraResult";
-
-type Operation =
-  | "summarize"
-  | "improveWriting"
-  | "changeTone"
-  | "generateEmail"
-  | "translate";
+import DraftEditor from "@/features/write/components/DraftEditor";
+import LexoraResult from "@/features/write/components/LexoraResult";
+import type { WriteResult } from "@/features/write/types/write";
 
 export default function WritePage() {
   const [draftText, setDraftText] = useState<string>("");
-  const [result, setResult] = useState<{
-    resultText: string;
-    resultTitle: string;
-    operation: Operation;
-  }>({ resultText: "", resultTitle: "", operation: "summarize" });
+  const [result, setResult] = useState<WriteResult>({
+    resultText: "",
+    resultTitle: "",
+    operation: "summarize",
+  });
   const [isResultGenerating, setIsResultGenerating] = useState<boolean>(false);
   const [isDocumentSubmitting, setIsDocumentSubmitting] =
     useState<boolean>(false);

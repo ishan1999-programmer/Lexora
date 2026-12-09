@@ -2,35 +2,14 @@ import { Grid2X2, List, Plus, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import FilterSelect from "@/components/common/FilterSelect";
-import DocumentCard from "@/components/features/documents/DocumentCard";
+import DocumentCard from "@/features/documents/components/DocumentCard";
 import dbConnect from "@/lib/mongodb";
 import Document from "@/models/document.model";
-import { getSession } from "@/lib/get-session";
+import { getSession } from "@/utils/getSession";
 import { connection } from "next/server";
-import { formatDate } from "@/lib/format-date";
-import NoDocuments from "@/components/features/documents/NoDocuments";
-
-type Operation =
-  | "summarize"
-  | "improveWriting"
-  | "changeTone"
-  | "generateEmail"
-  | "translate";
-
-type OperationLabel =
-  | "Summarize"
-  | "Improve Writing"
-  | "Change Tone"
-  | "Generate Email"
-  | "Translate";
-
-const operationLabels: Record<Operation, OperationLabel> = {
-  summarize: "Summarize",
-  improveWriting: "Improve Writing",
-  changeTone: "Change Tone",
-  generateEmail: "Generate Email",
-  translate: "Translate",
-};
+import { formatDate } from "@/utils/formatDate";
+import NoDocuments from "@/features/documents/components/NoDocuments";
+import { operationLabels } from "@/types/operation";
 
 export default async function DocumentsPage() {
   await connection();

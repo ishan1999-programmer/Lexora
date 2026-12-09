@@ -1,15 +1,6 @@
 import mongoose from "mongoose";
-import type { Operation } from "@/types/operation";
-
-interface HistoryRecord {
-  user: mongoose.Types.ObjectId;
-  title: string;
-  original: string;
-  response: string;
-  operation: Operation;
-  createdAt: Date;
-  updatedAt: Date;
-}
+import type { HistoryRecord } from "@/features/history/types/history";
+import { operationValues } from "@/types/operation";
 
 const historySchema = new mongoose.Schema<HistoryRecord>(
   {
@@ -31,13 +22,7 @@ const historySchema = new mongoose.Schema<HistoryRecord>(
     },
     operation: {
       type: String,
-      enum: [
-        "summarize",
-        "improveWriting",
-        "changeTone",
-        "generateEmail",
-        "translate",
-      ],
+      enum: operationValues,
       required: true,
     },
   },

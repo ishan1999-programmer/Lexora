@@ -1,9 +1,9 @@
 import dbConnect from "@/lib/mongodb";
-import { getSession } from "@/lib/get-session";
+import { getSession } from "@/utils/getSession";
 import { connection } from "next/server";
 import History from "@/models/history.model";
-import HistoryClient from "@/components/features/history/HistoryClient";
-import { formatDate } from "@/lib/format-date";
+import HistoryClient from "@/features/history/components/HistoryClient";
+import { formatDate } from "@/utils/formatDate";
 
 export default async function HistoryPage() {
   await connection();
