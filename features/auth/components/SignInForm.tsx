@@ -24,6 +24,7 @@ export default function SignInForm() {
     password: "",
   });
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [isGoogleSubmitting, setIsGoogleSubmitting] = useState<boolean>(false);
   const [error, setError] = useState<string>("");
   const router = useRouter();
 
@@ -52,6 +53,22 @@ export default function SignInForm() {
     }
   }
 
+  async function handleGoogleSignUp() {
+    setError("");
+    setIsGoogleSubmitting(true);
+    try {
+      await authClient.signIn.social({
+        provider: "google",
+        callbackURL: `${window.location.origin}/`,
+        errorCallbackURL: `${window.location.origin}/signin`,
+      });
+    } catch (error) {
+      setError("Unable to continue with Google. Please try again.");
+    } finally {
+      setIsGoogleSubmitting(false);
+    }
+  }
+
   useEffect(
     () =>
       setUserDetails({
@@ -77,6 +94,8 @@ export default function SignInForm() {
           type="button"
           variant="outline"
           className="h-10 w-full rounded-xl border-[#393a34] bg-[#242521] text-[13px] text-[#e2e1dc] hover:border-[#555944] hover:bg-[#2b2c26]"
+          disabled={isSubmitting || isGoogleSubmitting}
+          onClick={handleGoogleSignUp}
         >
           <span className="mr-1 font-semibold text-[#c6cb91]">G</span>
           Continue with Google
@@ -104,7 +123,7 @@ export default function SignInForm() {
               value={userDetails.email}
               name="email"
               onChange={handleUserDetailsChange}
-              disabled={isSubmitting}
+              disabled={isSubmitting || isGoogleSubmitting}
             />
           </div>
 
@@ -129,7 +148,7 @@ export default function SignInForm() {
               value={userDetails.password}
               name="password"
               onChange={handleUserDetailsChange}
-              disabled={isSubmitting}
+              disabled={isSubmitting || isGoogleSubmitting}
             />
           </div>
         </div>
@@ -137,7 +156,7 @@ export default function SignInForm() {
         <Button
           type="button"
           className="h-10 w-full rounded-xl bg-primary text-[13px] font-semibold text-primary-foreground shadow-[0_5px_20px_rgba(167,173,120,0.12)] hover:bg-[#b4ba88]"
-          disabled={isSubmitting}
+          disabled={isSubmitting || isGoogleSubmitting}
           onClick={handleSignIn}
         >
           {isSubmitting && <Spinner data-icon="inline-start" />}

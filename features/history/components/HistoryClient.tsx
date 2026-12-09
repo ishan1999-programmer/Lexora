@@ -7,6 +7,7 @@ import FilterSelect from "@/components/common/FilterSelect";
 import HistoryEntry from "@/features/history/components/HistoryEntry";
 import { Search } from "lucide-react";
 import NoHistory from "@/features/history/components/NoHistory";
+import NoMatchingHistory from "@/features/history/components/NoMatchingHistory";
 import { useState, useMemo } from "react";
 import type {
   HistoryClientProps,
@@ -75,7 +76,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
       {history.length === 0 ? (
         <NoHistory />
       ) : filteredHistory.length === 0 ? (
-        <p>No history matched</p>
+        <NoMatchingHistory />
       ) : (
         <Card className="mt-5 gap-0 rounded-none border-x-0 border-b-0 border-t-[#303030] bg-transparent p-0 text-card-foreground shadow-none">
           <CardContent className="p-0">

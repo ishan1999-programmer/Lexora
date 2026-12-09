@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import FilterSelect from "@/components/common/FilterSelect";
 import DocumentCard from "@/features/documents/components/DocumentCard";
 import NoDocuments from "@/features/documents/components/NoDocuments";
+import NoMatchingDocuments from "@/features/documents/components/NoMatchingDocuments";
 import { operationLabels, Operation } from "@/types/operation";
 import { Document } from "../types/document";
 import { useState, useMemo } from "react";
@@ -90,7 +91,7 @@ export default function DocumentsClient({ documents }: DocumentClientProps) {
       {documents.length === 0 ? (
         <NoDocuments />
       ) : filteredDocuments.length === 0 ? (
-        <p>No documents matched</p>
+        <NoMatchingDocuments />
       ) : (
         <section
           aria-label="Documents"

@@ -12,7 +12,7 @@ export default async function AuthenticatedWorkspace({
   });
 
   if (!session) {
-    redirect("/login");
+    redirect("/signin");
   }
 
   return <>{children}</>;

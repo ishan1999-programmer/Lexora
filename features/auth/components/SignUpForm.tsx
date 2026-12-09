@@ -25,6 +25,7 @@ export default function SignUpForm() {
     password: "",
   });
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [isGoogleSubmitting, setIsGoogleSubmitting] = useState<boolean>(false);
   const [error, setError] = useState<string>("");
   const [fieldErrors, setFieldErrors] = useState<SignUpFieldErrors>({});
   const [isVerificationSent, setIsVerificationSent] = useState<boolean>(false);
@@ -107,6 +108,22 @@ export default function SignUpForm() {
     }
   }
 
+  async function handleGoogleSignUp() {
+    setError("");
+    setIsGoogleSubmitting(true);
+    try {
+      await authClient.signIn.social({
+        provider: "google",
+        callbackURL: `${window.location.origin}/`,
+        errorCallbackURL: `${window.location.origin}/signin`,
+      });
+    } catch (error) {
+      setError("Unable to continue with Google. Please try again.");
+    } finally {
+      setIsGoogleSubmitting(false);
+    }
+  }
+
   useEffect(
     () =>
       setUserDetails({
@@ -172,7 +189,8 @@ export default function SignUpForm() {
             type="button"
             variant="outline"
             className="h-10 w-full rounded-xl border-[#393a34] bg-[#242521] text-[13px] text-[#e2e1dc] hover:border-[#555944] hover:bg-[#2b2c26]"
-            disabled={isSubmitting}
+            disabled={isSubmitting || isGoogleSubmitting}
+            onClick={handleGoogleSignUp}
           >
             <span className="mr-1 font-semibold text-[#c6cb91]">G</span>
             Continue with Google
@@ -197,7 +215,7 @@ export default function SignUpForm() {
                 value={userDetails.name}
                 name="name"
                 onChange={handleUserDetailsChange}
-                disabled={isSubmitting}
+                disabled={isSubmitting || isGoogleSubmitting}
                 maxLength={80}
                 aria-invalid={Boolean(fieldErrors.name)}
                 aria-describedby={
@@ -226,7 +244,7 @@ export default function SignUpForm() {
                 value={userDetails.email}
                 name="email"
                 onChange={handleUserDetailsChange}
-                disabled={isSubmitting}
+                disabled={isSubmitting || isGoogleSubmitting}
                 maxLength={254}
                 aria-invalid={Boolean(fieldErrors.email)}
                 aria-describedby={
@@ -258,7 +276,7 @@ export default function SignUpForm() {
                 value={userDetails.password}
                 name="password"
                 onChange={handleUserDetailsChange}
-                disabled={isSubmitting}
+                disabled={isSubmitting || isGoogleSubmitting}
                 maxLength={128}
                 aria-invalid={Boolean(fieldErrors.password)}
                 aria-describedby={
@@ -278,7 +296,7 @@ export default function SignUpForm() {
           <Button
             type="button"
             className="h-10 w-full rounded-xl bg-primary text-[13px] font-semibold text-primary-foreground shadow-[0_5px_20px_rgba(167,173,120,0.12)] hover:bg-[#b4ba88]"
-            disabled={isSubmitting}
+            disabled={isSubmitting || isGoogleSubmitting}
             onClick={handleSignUp}
           >
             {isSubmitting && <Spinner data-icon="inline-start" />}
