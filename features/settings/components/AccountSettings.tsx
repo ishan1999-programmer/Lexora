@@ -1,55 +1,48 @@
-import { Button } from "@/components/ui/button";
-import SettingsPanel from "./SettingsPanel";
+import {
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import SettingsFieldRow from "./SettingsFieldRow";
+import ChangePasswordDialog from "./ChangePasswordDialog";
+import DeleteAccountDialog from "./DeleteAccountDialog";
+import SignOutButton from "./SignOutButton";
 
 export default function AccountSettings() {
   return (
-    <SettingsPanel
-      title="Account"
-      description="Manage sign-in and account actions."
-    >
-      <SettingsFieldRow
-        id="password"
-        label="Password"
-        help="Last updated recently."
-      >
-        <Button
+    <section className="w-full max-w-[690px]">
+      <CardHeader className="gap-1 px-0 pb-0">
+        <CardTitle className="text-[19px] font-semibold leading-normal">
+          Account
+        </CardTitle>
+        <CardDescription className="text-[13px] text-muted-foreground">
+          Manage sign-in and account actions.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="px-0 pt-[6px]">
+        <SettingsFieldRow
           id="password"
-          variant="outline"
-          size="xs"
-          className="h-[30px] rounded-md border-border bg-secondary px-[9px] text-[13px] text-foreground hover:bg-muted"
+          label="Password"
+          help="Last updated recently."
         >
-          Change password
-        </Button>
-      </SettingsFieldRow>
-      <SettingsFieldRow
-        id="sign-out"
-        label="Sign out"
-        help="End your current session."
-      >
-        <Button
+          <ChangePasswordDialog />
+        </SettingsFieldRow>
+        <SettingsFieldRow
           id="sign-out"
-          variant="outline"
-          size="xs"
-          className="h-[30px] rounded-md border-border bg-secondary px-[9px] text-[13px] text-foreground hover:bg-muted"
+          label="Sign out"
+          help="End your current session."
         >
-          Sign out
-        </Button>
-      </SettingsFieldRow>
-      <SettingsFieldRow
-        id="delete-account"
-        label="Delete account"
-        help="Remove your account and associated data."
-      >
-        <Button
+          <SignOutButton />
+        </SettingsFieldRow>
+        <SettingsFieldRow
           id="delete-account"
-          variant="outline"
-          size="xs"
-          className="h-[30px] rounded-md border-[#493737] bg-transparent px-[9px] text-[13px] text-[#dc9b9b] hover:bg-destructive/10 hover:text-destructive"
+          label="Delete account"
+          help="Remove your account and associated data."
         >
-          Delete account
-        </Button>
-      </SettingsFieldRow>
-    </SettingsPanel>
+          <DeleteAccountDialog />
+        </SettingsFieldRow>
+      </CardContent>
+    </section>
   );
 }

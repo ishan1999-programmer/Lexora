@@ -2,6 +2,8 @@ import { betterAuth } from "better-auth";
 import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { sendEmail } from "./email";
+import Document from "@/models/document.model";
+import History from "@/models/history.model";
 
 const client = new MongoClient(process.env.MONGODB_URI as string);
 const db = client.db();
@@ -18,6 +20,36 @@ export const auth = betterAuth({
   user: {
     changeEmail: {
       enabled: true,
+    },
+
+    deleteUser: {
+      enabled: true,
+      beforeDelete: async (user) => {
+        await Document.deleteMany({
+          user: user.id,
+        });
+
+        await History.deleteMany({
+          user: user.id,
+        });
+      },
+
+      sendDeleteAccountVerification: async ({ user, url }) => {
+        void sendEmail({
+          to: user.email,
+          subject: "Confirm your Lexora account deletion",
+          html: `
+          <div>
+            <h1>Delete your Lexora account?</h1>
+            <p>Click below to permanently delete your account.</p>
+            <a href="${url}">Delete My Account</a>
+            <p>If you didn't request this, ignore this email.</p>
+          </div>
+        `,
+        }).catch((error) => {
+          console.error("Could not send deletion email:", error);
+        });
+      },
     },
   },
 
