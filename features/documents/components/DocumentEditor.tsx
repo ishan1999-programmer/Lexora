@@ -77,13 +77,13 @@ export default function DocumentEditor({ title, response, id }: DocumentEditorPr
           setIsDocumentSaved(false);
         }}
       />
-      <Card className="gap-0 overflow-hidden rounded-[10px] border-[#37382f] bg-[#1e1f1b] p-0 text-[#d4d4cb] shadow-[0_10px_28px_#0002]">
+      <Card className="gap-0 overflow-hidden rounded-[10px] border-border bg-card p-0 text-foreground shadow-[0_10px_28px_#0002]">
         <CardHeader className="flex grid-cols-none items-center justify-end gap-3 rounded-none px-[17px] py-[7px]">
           <Button
             type="button"
             variant="outline"
             size="xs"
-            className="h-[30px] rounded-md border-[#393939] bg-[#242424] px-[9px] text-[13px] tracking-normal text-[#deddd8] hover:bg-[#303030]"
+            className="h-[30px] rounded-md border-border bg-secondary px-[9px] text-[13px] tracking-normal text-foreground hover:bg-muted"
             disabled={isDocumentSubmitting || documentResponse === ""}
             onClick={handleCopyText}
           >
@@ -93,7 +93,7 @@ export default function DocumentEditor({ title, response, id }: DocumentEditorPr
           <Button
             type="button"
             size="xs"
-            className="h-[30px] rounded-md border border-primary bg-primary px-[9px] text-[13px] font-semibold text-primary-foreground hover:bg-[#b4ba88]"
+            className="h-[30px] rounded-md border border-primary bg-primary px-[9px] text-[13px] font-semibold text-primary-foreground hover:bg-primary/90"
             disabled={
               isDocumentSubmitting || documentResponse === "" || isDocumentSaved
             }
@@ -110,11 +110,11 @@ export default function DocumentEditor({ title, response, id }: DocumentEditorPr
             )}
           </Button>
         </CardHeader>
-        <Separator className="bg-[#34352e]" />
+        <Separator className="bg-border" />
         <CardContent className="p-0">
           <Textarea
             aria-label="Document content"
-            className="min-h-[440px] resize-y rounded-none border-0 bg-transparent px-6 py-[23px] text-base leading-[1.9] text-[#d4d4cb] shadow-none focus-visible:ring-0"
+            className="min-h-[440px] resize-y rounded-none border-0 bg-transparent px-6 py-[23px] text-base leading-[1.9] text-foreground shadow-none focus-visible:ring-0"
             value={documentResponse}
             onChange={(e) => {
               setDocumentResponse(e.target.value);

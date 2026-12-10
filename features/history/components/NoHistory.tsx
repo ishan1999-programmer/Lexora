@@ -16,7 +16,7 @@ export default function NoHistory() {
         the ideas and drafts you have created.
       </p>
       <Link href="/write" className="mt-6 inline-flex">
-        <Button className="h-10 min-w-[188px] justify-center gap-2 rounded-md bg-primary px-4 font-semibold leading-none text-primary-foreground hover:bg-[#b4ba88]">
+        <Button className="h-10 min-w-[188px] justify-center gap-2 rounded-md bg-primary px-4 font-semibold leading-none text-primary-foreground hover:bg-primary/90">
           Try a writing tool
           <ArrowRight size={16} />
         </Button>

@@ -3,8 +3,16 @@ import ProfileSettings from "@/features/settings/components/ProfileSettings";
 import AppearanceSettings from "@/features/settings/components/AppearanceSettings";
 import WritingPreferencesSettings from "@/features/settings/components/WritingPreferencesSettings";
 import AccountSettings from "@/features/settings/components/AccountSettings";
+import { auth } from "@/lib/auth";
+import { headers } from "next/headers";
 
-export default function SettingsPage() {
+export default async function SettingsPage() {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  const name = session?.user?.name || "";
+
   return (
     <div className="w-full px-5 pb-[72px] pt-[37px] sm:px-8 lg:px-[42px]">
       <header className="mb-7">
@@ -23,35 +31,35 @@ export default function SettingsPage() {
       >
         <TabsList
           variant="line"
-          className="flex h-auto w-full flex-row items-center justify-start gap-1 overflow-x-auto rounded-none border-b border-[#303030] bg-transparent p-0 pb-2 sm:flex-col sm:items-stretch sm:border-b-0 sm:border-r sm:pb-0 sm:pr-[14px]"
+          className="flex h-auto w-full flex-row items-center justify-start gap-1 overflow-x-auto rounded-none border-b border-border bg-transparent p-0 pb-2 sm:flex-col sm:items-stretch sm:border-b-0 sm:border-r sm:pb-0 sm:pr-[14px]"
         >
           <TabsTrigger
             value="Profile"
-            className="h-auto flex-none justify-start rounded-[5px] px-[10px] py-[9px] text-sm text-[#a09d97] data-active:bg-[#2e3022] data-active:text-[#e2e5ca] after:hidden"
+            className="h-auto flex-none justify-start rounded-[5px] px-[10px] py-[9px] text-sm text-muted-foreground data-active:bg-accent data-active:text-accent-foreground after:hidden"
           >
             Profile
           </TabsTrigger>
           <TabsTrigger
             value="Appearance"
-            className="h-auto flex-none justify-start rounded-[5px] px-[10px] py-[9px] text-sm text-[#a09d97] data-active:bg-[#2e3022] data-active:text-[#e2e5ca] after:hidden"
+            className="h-auto flex-none justify-start rounded-[5px] px-[10px] py-[9px] text-sm text-muted-foreground data-active:bg-accent data-active:text-accent-foreground after:hidden"
           >
             Appearance
           </TabsTrigger>
           <TabsTrigger
             value="Writing preferences"
-            className="h-auto flex-none justify-start rounded-[5px] px-[10px] py-[9px] text-sm text-[#a09d97] data-active:bg-[#2e3022] data-active:text-[#e2e5ca] after:hidden"
+            className="h-auto flex-none justify-start rounded-[5px] px-[10px] py-[9px] text-sm text-muted-foreground data-active:bg-accent data-active:text-accent-foreground after:hidden"
           >
             Writing preferences
           </TabsTrigger>
           <TabsTrigger
             value="Account"
-            className="h-auto flex-none justify-start rounded-[5px] px-[10px] py-[9px] text-sm text-[#a09d97] data-active:bg-[#2e3022] data-active:text-[#e2e5ca] after:hidden"
+            className="h-auto flex-none justify-start rounded-[5px] px-[10px] py-[9px] text-sm text-muted-foreground data-active:bg-accent data-active:text-accent-foreground after:hidden"
           >
             Account
           </TabsTrigger>
         </TabsList>
         <TabsContent value="Profile" className="w-full">
-          <ProfileSettings />
+          <ProfileSettings currentName={name} />
         </TabsContent>
         <TabsContent value="Appearance" className="w-full">
           <AppearanceSettings />

@@ -36,9 +36,9 @@ export default function HistoryDetailCard({
   }
 
   return (
-    <Card className="flex h-full min-h-0 flex-col gap-0 overflow-hidden rounded-md border-[#343434] bg-[#202020] p-0 text-card-foreground shadow-none">
+    <Card className="flex h-full min-h-0 flex-col gap-0 overflow-hidden rounded-md border-border bg-card p-0 text-card-foreground shadow-none">
       <CardHeader className="flex grid-cols-none flex-row items-center justify-between gap-2 p-3.5 pb-0">
-        <h3 className="text-[12px] font-medium uppercase tracking-[0.6px] text-[#85827c]">
+        <h3 className="text-[12px] font-medium uppercase tracking-[0.6px] text-muted-foreground">
           {label}
         </h3>
         <Button
@@ -46,7 +46,7 @@ export default function HistoryDetailCard({
           variant="ghost"
           size="xs"
           aria-label={isCopied ? `${label} copied` : `Copy ${label.toLowerCase()}`}
-          className="h-7 shrink-0 gap-1.5 rounded-md px-2 text-[11px] text-[#aaa89f] hover:bg-[#2c2d27] hover:text-[#d8dda8]"
+          className="h-7 shrink-0 gap-1.5 rounded-md px-2 text-[11px] text-muted-foreground hover:bg-muted hover:text-primary"
           onClick={handleCopy}
         >
           {isCopied ? <Check /> : <Copy />}
@@ -54,7 +54,7 @@ export default function HistoryDetailCard({
         </Button>
       </CardHeader>
       <CardContent className="min-h-0 flex-1 overflow-y-auto px-3.5 pb-3.5 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        <p className="whitespace-pre-wrap text-[14px] leading-[1.7] text-[#d0cec8]">
+        <p className="whitespace-pre-wrap text-[14px] leading-[1.7] text-foreground">
           {value}
         </p>
       </CardContent>

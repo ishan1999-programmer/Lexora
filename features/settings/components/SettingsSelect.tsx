@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Select,
   SelectContent,
@@ -11,16 +13,23 @@ export default function SettingsSelect({
   id,
   value,
   options,
+  onValueChange,
 }: SettingsSelectProps) {
   return (
-    <Select defaultValue={value}>
+    <Select
+      value={onValueChange ? value : undefined}
+      defaultValue={onValueChange ? undefined : value}
+      onValueChange={(nextValue) => {
+        if (nextValue !== null) onValueChange?.(nextValue);
+      }}
+    >
       <SelectTrigger
         id={id}
-        className="h-9 w-full rounded-md border-[#3a3a3a] bg-[#202020] px-[10px] text-[13px] text-[#d4d2cd] shadow-none"
+        className="h-9 w-full rounded-md border-input bg-background px-[10px] text-[13px] text-foreground shadow-none"
       >
         <SelectValue />
       </SelectTrigger>
-      <SelectContent className="border-[#393939] bg-[#252525] text-[#d3d1cc]">
+      <SelectContent className="border-border bg-popover text-popover-foreground">
         {options.map((option) => (
           <SelectItem key={option} value={option} className="text-sm">
             {option}

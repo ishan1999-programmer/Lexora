@@ -16,7 +16,7 @@ export default function NoDocuments() {
         whenever you need it.
       </p>
       <Link href="/write" className="mt-6 inline-flex">
-        <Button className="h-10 min-w-[158px] justify-center gap-2 rounded-md bg-primary px-4 font-semibold leading-none text-primary-foreground hover:bg-[#b4ba88]">
+        <Button className="h-10 min-w-[158px] justify-center gap-2 rounded-md bg-primary px-4 font-semibold leading-none text-primary-foreground hover:bg-primary/90">
           <Plus size={16} />
           Start writing
         </Button>

@@ -8,7 +8,7 @@ export default function SettingsFieldRow({
   children,
 }: SettingsFieldRowProps) {
   return (
-    <div className="grid grid-cols-1 items-start gap-2 border-b border-[#2c2c2c] py-[17px] sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-[18px]">
+    <div className="grid grid-cols-1 items-start gap-2 border-b border-border py-[17px] sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-[18px]">
       <div>
         <Label
           htmlFor={id}
@@ -16,7 +16,7 @@ export default function SettingsFieldRow({
         >
           {label}
         </Label>
-        <p className="mt-1 text-[13px] leading-[1.45] text-[#85827c]">{help}</p>
+        <p className="mt-1 text-[13px] leading-[1.45] text-muted-foreground">{help}</p>
       </div>
       <div>{children}</div>
     </div>

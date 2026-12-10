@@ -49,12 +49,12 @@ export default function DocumentsClient({ documents }: DocumentClientProps) {
   return (
     <>
       <div className="flex flex-wrap items-center gap-2">
-        <label className="flex h-[33px] min-w-[220px] flex-1 items-center gap-[7px] rounded-md border border-[#343434] bg-[#202020] px-[9px] text-[#777] sm:flex-none">
+        <label className="flex h-[33px] min-w-[220px] flex-1 items-center gap-[7px] rounded-md border border-border bg-card px-[9px] text-muted-foreground sm:flex-none">
           <Search size={14} />
           <Input
             aria-label="Search documents"
             placeholder="Search documents…"
-            className="h-auto w-full rounded-none border-0 bg-transparent p-0 text-[13px] text-foreground shadow-none outline-none placeholder:text-[#777] focus-visible:ring-0 sm:w-[190px]"
+            className="h-auto w-full rounded-none border-0 bg-transparent p-0 text-[13px] text-foreground shadow-none outline-none placeholder:text-muted-foreground focus-visible:ring-0 sm:w-[190px]"
             value={searchValue}
             onChange={(e) => setSearchValue(e.target.value)}
           />
@@ -65,13 +65,13 @@ export default function DocumentsClient({ documents }: DocumentClientProps) {
           value={filterValue}
           items={operations}
         />
-        <div className="flex h-[33px] items-center rounded-md border border-[#343434] bg-[#202020] p-0.5">
+        <div className="flex h-[33px] items-center rounded-md border border-border bg-card p-0.5">
           <Button
             type="button"
             variant="ghost"
             size="icon-xs"
             aria-label="Grid view"
-            className={`size-6 rounded-[4px] ${isGridView ? "bg-[#35372c] text-[#e5e8d2]" : "text-[#898781]"} `}
+            className={`size-6 rounded-[4px] ${isGridView ? "bg-accent text-accent-foreground" : "text-muted-foreground"} `}
             onClick={() => setIsGridView(true)}
           >
             <Grid2X2 size={13} />
@@ -81,7 +81,7 @@ export default function DocumentsClient({ documents }: DocumentClientProps) {
             variant="ghost"
             size="icon-xs"
             aria-label="List view"
-            className={`size-6 rounded-[4px] ${!isGridView ? "bg-[#35372c] text-[#e5e8d2]" : "text-[#898781]"} hover:bg-[#35372c]`}
+            className={`size-6 rounded-[4px] ${!isGridView ? "bg-accent text-accent-foreground" : "text-muted-foreground"} hover:bg-accent`}
             onClick={() => setIsGridView(false)}
           >
             <List size={14} />

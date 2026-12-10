@@ -17,7 +17,7 @@ export default function SignUpPage() {
           <h1 className="font-heading text-[27px] font-bold tracking-tight text-foreground">
             Lexora
           </h1>
-          <p className="text-sm font-medium text-[#d0d59d]">
+          <p className="text-sm font-medium text-primary">
             Write Better. Express Smarter.
           </p>
         </div>

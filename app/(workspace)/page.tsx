@@ -83,7 +83,7 @@ export default async function Home() {
         <Link href="/write">
           <Button
             size="sm"
-            className="h-9 shrink-0 rounded-md border border-primary bg-primary px-3 text-sm font-semibold text-primary-foreground hover:bg-[#b4ba88]"
+            className="h-9 shrink-0 rounded-md border border-primary bg-primary px-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
           >
             <span className="text-lg leading-none">＋</span>
             New writing
@@ -109,7 +109,7 @@ export default async function Home() {
         </div>
       </section>
       <div className="grid max-w-[1100px] grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(240px,0.8fr)]">
-        <section className="min-w-0 rounded-xl border border-[#303030] bg-[#1d1d1d] p-5 shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
+        <section className="min-w-0 rounded-xl border border-border bg-card p-5 shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-heading text-[17px] font-semibold tracking-[-0.25px] text-foreground">
               Recent documents
@@ -118,7 +118,7 @@ export default async function Home() {
               <Button
                 variant="link"
                 size="xs"
-                className="h-auto gap-1 p-0 text-[13px] text-[#b6bc83] no-underline hover:text-[#d0d59d] hover:no-underline"
+                className="h-auto gap-1 p-0 text-[13px] text-primary no-underline hover:text-primary hover:no-underline"
               >
                 View all <ArrowRight size={12} />
               </Button>
@@ -135,13 +135,13 @@ export default async function Home() {
                     response={document.response}
                     date={formatDate(document.updatedAt)}
                   />
-                  <Separator className="bg-[#292929]" />
+                  <Separator className="bg-border" />
                 </div>
               ))}
             </div>
           )}
         </section>
-        <section className="min-w-0 rounded-xl border border-[#303030] bg-[#1d1d1d] p-5 shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
+        <section className="min-w-0 rounded-xl border border-border bg-card p-5 shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-heading text-[17px] font-semibold tracking-[-0.25px] text-foreground">
               Recent activity
@@ -150,7 +150,7 @@ export default async function Home() {
               <Button
                 variant="link"
                 size="xs"
-                className="h-auto gap-1 p-0 text-[13px] text-[#b6bc83] no-underline hover:text-[#d0d59d] hover:no-underline"
+                className="h-auto gap-1 p-0 text-[13px] text-primary no-underline hover:text-primary hover:no-underline"
               >
                 View history <ArrowRight size={12} />
               </Button>
@@ -159,7 +159,7 @@ export default async function Home() {
           {activities.length === 0 ? (
             <NoRecentHistory />
           ) : (
-            <div className="relative px-0 py-1 before:absolute before:bottom-[18px] before:left-[6px] before:top-[24px] before:border-l before:border-[#343434]">
+            <div className="relative px-0 py-1 before:absolute before:bottom-[18px] before:left-[6px] before:top-[24px] before:border-l before:border-border">
               {activities.map((activity) => (
                 <RecentActivityItem
                   key={String(activity._id)}

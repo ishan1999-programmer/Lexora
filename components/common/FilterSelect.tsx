@@ -6,7 +6,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import type { FilterSelectProps } from "@/types/filter-select";
-import { operationLabels, Operation } from "@/types/operation";
+import { Operation } from "@/types/operation";
 
 export default function FilterSelect({
   label,
@@ -14,27 +14,24 @@ export default function FilterSelect({
   onChange,
   items,
 }: FilterSelectProps<Operation | "all">) {
-  console.log("items", items);
-
   return (
     <Select
       value={value}
       onValueChange={(value) => {
         if (value) {
-          console.log("value", value);
           onChange(value);
         }
       }}
     >
       <SelectTrigger
         aria-label={label}
-        className="h-[33px] w-auto min-w-[140px] rounded-md border-[#343434] bg-[#202020] px-[9px] text-[13px] text-[#c5c3bd] shadow-none"
+        className="h-[33px] w-auto min-w-[140px] rounded-md border-border bg-card px-[9px] text-[13px] text-foreground shadow-none"
       >
         <SelectValue>
           {(val: string) => items.find((item) => item.value === val)?.label}
         </SelectValue>
       </SelectTrigger>
-      <SelectContent className="border-[#393939] bg-[#252525] text-[#d3d1cc]">
+      <SelectContent className="border-border bg-popover text-foreground">
         {items.map((item) => (
           <SelectItem key={item.value} value={item.value} className="text-sm">
             {item.label}

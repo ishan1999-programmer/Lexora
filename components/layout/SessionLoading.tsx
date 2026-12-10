@@ -9,7 +9,7 @@ export default function SessionLoading() {
           aria-label="Checking your session"
         />
       </div>
-      <p className="text-sm text-[#a3a298]">Checking your session…</p>
+      <p className="text-sm text-muted-foreground">Checking your session…</p>
     </div>
   );
 }

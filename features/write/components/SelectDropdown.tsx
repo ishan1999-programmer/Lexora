@@ -15,7 +15,7 @@ export default function SelectDropdown({
 }: SelectDropdownProps) {
   return (
     <label className="flex items-center gap-2">
-      <span className="text-[12px] text-[#77756f]">{label}</span>
+      <span className="text-[12px] text-muted-foreground">{label}</span>
       <Select
         defaultValue={options[0]}
         value={optionValue}
@@ -25,11 +25,11 @@ export default function SelectDropdown({
       >
         <SelectTrigger
           size="sm"
-          className="h-[27px] min-w-[88px] rounded-[5px] border-[#393939] bg-[#282828] px-2 py-0 text-[12px] text-[#d3d1cc] shadow-none hover:bg-[#303030]"
+          className="h-[27px] min-w-[88px] rounded-[5px] border-border bg-muted px-2 py-0 text-[12px] text-foreground shadow-none hover:bg-muted"
         >
           <SelectValue />
         </SelectTrigger>
-        <SelectContent className="rounded-md border-[#393939] bg-[#282828] text-[#d3d1cc]">
+        <SelectContent className="rounded-md border-border bg-muted text-foreground">
           {options.map((option) => (
             <SelectItem
               key={option}

@@ -17,4 +17,5 @@ export interface SettingsSelectProps {
   id: string;
   value: string;
   options: string[];
+  onValueChange?: (value: string) => void;
 }

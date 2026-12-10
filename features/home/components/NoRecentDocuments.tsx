@@ -9,7 +9,7 @@ export default function NoRecentDocuments() {
       <h3 className="text-sm font-semibold text-foreground">
         No recent documents
       </h3>
-      <p className="mt-1.5 max-w-[260px] text-[12px] leading-relaxed text-[#8f8d86]">
+      <p className="mt-1.5 max-w-[260px] text-[12px] leading-relaxed text-muted-foreground">
         Documents you save will show up here for quick access.
       </p>
     </div>

@@ -5,7 +5,7 @@ function DocumentCardSkeleton() {
   return (
     <Card
       aria-hidden="true"
-      className="min-h-[173px] gap-0 rounded-lg border-[#303030] bg-[#1e1e1e] p-[15px] shadow-none"
+      className="min-h-[173px] gap-0 rounded-lg border-border bg-card p-[15px] shadow-none"
     >
       <CardHeader className="flex grid-cols-none items-center justify-between gap-0 p-0">
         <Skeleton className="size-[15px] rounded-sm" />
@@ -46,7 +46,7 @@ export default function DocumentsLoading() {
         <Skeleton className="h-[33px] w-[220px] rounded-md" />
         <Skeleton className="h-[33px] w-[164px] rounded-md" />
         <Skeleton className="h-[33px] w-[148px] rounded-md" />
-        <div className="flex h-[33px] items-center gap-1 rounded-md border border-[#343434] bg-[#202020] p-0.5">
+        <div className="flex h-[33px] items-center gap-1 rounded-md border border-border bg-card p-0.5">
           <Skeleton className="size-6 rounded-[4px]" />
           <Skeleton className="size-6 rounded-[4px]" />
         </div>

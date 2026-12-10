@@ -17,12 +17,12 @@ export default function DocumentLoading() {
       <article className="mx-auto mt-[38px] w-full max-w-[760px]">
         <Skeleton className="mb-5 h-[42px] w-3/4 max-w-[520px] rounded-sm" />
 
-        <Card className="min-h-[480px] gap-0 overflow-hidden rounded-[10px] border-[#37382f] bg-[#1e1f1b] p-0 shadow-none">
+        <Card className="min-h-[480px] gap-0 overflow-hidden rounded-[10px] border-border bg-card p-0 shadow-none">
           <CardHeader className="flex grid-cols-none items-center justify-between gap-3 rounded-none px-[17px] py-[7px]">
             <Skeleton className="h-3 w-[122px] rounded-sm" />
             <Skeleton className="h-[30px] w-[112px] rounded-md" />
           </CardHeader>
-          <Separator className="bg-[#34352e]" />
+          <Separator className="bg-border" />
           <CardContent className="space-y-4 px-6 py-[23px]">
             <Skeleton className="h-4 w-full rounded-sm" />
             <Skeleton className="h-4 w-[96%] rounded-sm" />

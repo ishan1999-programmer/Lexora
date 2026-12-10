@@ -62,7 +62,7 @@ export default function SidebarSkeleton() {
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter className="mt-auto border-t border-[#2a2a2a] px-0 pb-0 pt-[13px]">
+      <SidebarFooter className="mt-auto border-t border-border px-0 pb-0 pt-[13px]">
         <div className="flex items-center gap-[9px] rounded-md px-[9px] py-[7px]">
           <Skeleton className="size-[28px] rounded-md" />
           <div className="min-w-0 flex-1 space-y-1.5">

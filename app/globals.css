@@ -40,6 +40,11 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-raised: var(--surface-raised);
+  --color-border-subtle: var(--border-subtle);
+  --color-text-dim: var(--text-dim);
   --color-radius: var(--radius);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -51,9 +56,55 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* WriteAI charcoal and olive palette */
+  --background: #f7f7f3;
+  --foreground: #24251f;
+  --card: #ffffff;
+  --card-foreground: #24251f;
+  --popover: #ffffff;
+  --popover-foreground: #24251f;
+  --primary: #697247;
+  --primary-foreground: #ffffff;
+  --secondary: #eeefe8;
+  --secondary-foreground: #303127;
+  --muted: #eeefe8;
+  --muted-foreground: #68695f;
+  --accent: #e9ebdf;
+  --accent-foreground: #40452e;
+  --destructive: #b84747;
+  --border: #dedfd6;
+  --input: #dedfd6;
+  --ring: #697247;
+  --chart-1: #697247;
+  --chart-2: #4d8963;
+  --chart-3: #a77b35;
+  --chart-4: #77786e;
+  --chart-5: #a3a398;
+  --radius: 0.5rem;
+
+  --sidebar: #f0f1eb;
+  --sidebar-foreground: #24251f;
+  --sidebar-primary: #697247;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e3e6d7;
+  --sidebar-accent-foreground: #343923;
+  --sidebar-border: #dedfd6;
+  --sidebar-ring: #697247;
+
+  --font-interface: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Manrope", var(--font-interface);
+  --surface: #ffffff;
+  --surface-hover: #f0f1eb;
+  --surface-raised: #e9eae3;
+  --border-subtle: #dedfd6;
+  --text-dim: #77786e;
+  --success: #3d8056;
+  --warning: #966a27;
+}
+
+.dark {
+  color-scheme: dark;
   --background: #191919;
   --foreground: #e8e7e4;
   --card: #202020;
@@ -77,8 +128,6 @@
   --chart-3: #d5ad72;
   --chart-4: #969591;
   --chart-5: #6c6b68;
-  --radius: 0.5rem;
-
   --sidebar: #151515;
   --sidebar-foreground: #e8e7e4;
   --sidebar-primary: #a7ad78;
@@ -87,10 +136,6 @@
   --sidebar-accent-foreground: #e0e4c8;
   --sidebar-border: #303030;
   --sidebar-ring: #a7ad78;
-
-  --font-interface:
-    "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: "Manrope", var(--font-interface);
   --surface: #202020;
   --surface-hover: #252525;
   --surface-raised: #2b2b2b;
@@ -98,10 +143,6 @@
   --text-dim: #6c6b68;
   --success: #89b99b;
   --warning: #d5ad72;
-}
-
-.dark {
-  color-scheme: dark;
 }
 
 .result-shimmer-line {

@@ -39,7 +39,7 @@ export default async function DocumentsPage() {
           </p>
         </div>
         <Link href="/write">
-          <Button className="h-9 shrink-0 rounded-md border border-primary bg-primary px-3 text-sm font-semibold text-primary-foreground hover:bg-[#b4ba88]">
+          <Button className="h-9 shrink-0 rounded-md border border-primary bg-primary px-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
             <Plus size={14} />
             New document
           </Button>

@@ -17,7 +17,7 @@ export default function AccountSettings() {
           id="password"
           variant="outline"
           size="xs"
-          className="h-[30px] rounded-md border-[#393939] bg-[#242424] px-[9px] text-[13px] text-[#deddd8] hover:bg-[#303030]"
+          className="h-[30px] rounded-md border-border bg-secondary px-[9px] text-[13px] text-foreground hover:bg-muted"
         >
           Change password
         </Button>
@@ -31,7 +31,7 @@ export default function AccountSettings() {
           id="sign-out"
           variant="outline"
           size="xs"
-          className="h-[30px] rounded-md border-[#393939] bg-[#242424] px-[9px] text-[13px] text-[#deddd8] hover:bg-[#303030]"
+          className="h-[30px] rounded-md border-border bg-secondary px-[9px] text-[13px] text-foreground hover:bg-muted"
         >
           Sign out
         </Button>
@@ -45,7 +45,7 @@ export default function AccountSettings() {
           id="delete-account"
           variant="outline"
           size="xs"
-          className="h-[30px] rounded-md border-[#493737] bg-transparent px-[9px] text-[13px] text-[#dc9b9b] hover:bg-[#2b2020] hover:text-[#e5aaaa]"
+          className="h-[30px] rounded-md border-[#493737] bg-transparent px-[9px] text-[13px] text-[#dc9b9b] hover:bg-destructive/10 hover:text-destructive"
         >
           Delete account
         </Button>

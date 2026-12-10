@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 function WritingToolSkeleton() {
   return (
-    <div className="min-h-[142px] rounded-lg border border-[#303030] bg-[#1d1d1d] p-[15px]">
+    <div className="min-h-[142px] rounded-lg border border-border bg-card p-[15px]">
       <Skeleton className="mb-[13px] size-[30px] rounded-[7px]" />
       <Skeleton className="h-4 w-28 rounded-sm" />
       <Skeleton className="mt-2 h-3.5 w-full rounded-sm" />
@@ -69,7 +69,7 @@ export default function HomePageSkeleton() {
             {Array.from({ length: 4 }, (_, index) => (
               <div key={index}>
                 <RecentDocumentSkeleton />
-                {index < 3 && <div className="h-px bg-[#292929]" />}
+                {index < 3 && <div className="h-px bg-border" />}
               </div>
             ))}
           </div>
@@ -77,7 +77,7 @@ export default function HomePageSkeleton() {
 
         <section>
           <Skeleton className="mb-3 h-5 w-[130px] rounded-sm" />
-          <div className="relative px-0 py-1 before:absolute before:bottom-[18px] before:left-[6px] before:top-[24px] before:border-l before:border-[#343434]">
+          <div className="relative px-0 py-1 before:absolute before:bottom-[18px] before:left-[6px] before:top-[24px] before:border-l before:border-border">
             {Array.from({ length: 3 }, (_, index) => (
               <RecentActivitySkeleton key={index} />
             ))}

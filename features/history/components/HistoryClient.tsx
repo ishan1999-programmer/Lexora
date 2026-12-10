@@ -57,12 +57,12 @@ export default function HistoryClient({ history }: HistoryClientProps) {
   return (
     <>
       <div className="flex flex-wrap items-center gap-2">
-        <label className="flex h-[33px] min-w-[220px] flex-1 items-center gap-[7px] rounded-md border border-[#343434] bg-[#202020] px-[9px] text-[#777] sm:flex-none">
+        <label className="flex h-[33px] min-w-[220px] flex-1 items-center gap-[7px] rounded-md border border-border bg-card px-[9px] text-muted-foreground sm:flex-none">
           <Search size={14} />
           <Input
             aria-label="Search history"
             placeholder="Search history…"
-            className="h-auto w-full rounded-none border-0 bg-transparent p-0 text-[13px] text-foreground shadow-none outline-none placeholder:text-[#777] focus-visible:ring-0 sm:w-[190px]"
+            className="h-auto w-full rounded-none border-0 bg-transparent p-0 text-[13px] text-foreground shadow-none outline-none placeholder:text-muted-foreground focus-visible:ring-0 sm:w-[190px]"
             onChange={(e) => setSearchValue(e.target.value)}
           />
         </label>
@@ -78,7 +78,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
       ) : filteredHistory.length === 0 ? (
         <NoMatchingHistory />
       ) : (
-        <Card className="mt-5 gap-0 rounded-none border-x-0 border-b-0 border-t-[#303030] bg-transparent p-0 text-card-foreground shadow-none">
+        <Card className="mt-5 gap-0 rounded-none border-x-0 border-b-0 border-t-border bg-transparent p-0 text-card-foreground shadow-none">
           <CardContent className="p-0">
             {filteredHistory.map((item, index) => (
               <div key={String(item.id)}>
@@ -93,7 +93,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                   setDialogData={setDialogData}
                 />
                 {index < history.length - 1 ? (
-                  <Separator className="bg-[#2c2c2c]" />
+                  <Separator className="bg-border" />
                 ) : null}
               </div>
             ))}

@@ -39,11 +39,11 @@ export default function HistoryLoading() {
         <Skeleton className="h-[33px] w-[164px] rounded-md" />
       </div>
 
-      <section aria-hidden="true" className="mt-5 border-t border-[#303030]">
+      <section aria-hidden="true" className="mt-5 border-t border-border">
         {Array.from({ length: 5 }, (_, index) => (
           <div key={index}>
             <HistoryEntrySkeleton />
-            {index < 4 && <div className="h-px bg-[#2c2c2c]" />}
+            {index < 4 && <div className="h-px bg-border" />}
           </div>
         ))}
       </section>

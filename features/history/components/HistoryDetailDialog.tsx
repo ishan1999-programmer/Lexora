@@ -52,23 +52,23 @@ export default function HistoryDetailDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         showCloseButton={false}
-        className="flex h-[min(680px,calc(100vh-2rem))] w-[calc(100%-2rem)] max-h-[calc(100vh-2rem)] max-w-[820px] flex-col gap-0 overflow-hidden rounded-xl border border-[#393939] bg-[#202020] p-0 text-foreground shadow-[0_20px_60px_#0008] ring-0 sm:max-w-[820px]"
+        className="flex h-[min(680px,calc(100vh-2rem))] w-[calc(100%-2rem)] max-h-[calc(100vh-2rem)] max-w-[820px] flex-col gap-0 overflow-hidden rounded-xl border border-border bg-card p-0 text-foreground shadow-[0_20px_60px_#0008] ring-0 sm:max-w-[820px]"
       >
-        <DialogHeader className="flex flex-row items-center justify-between gap-4 border-b border-[#303030] bg-[linear-gradient(110deg,#24251f_0%,#202020_62%)] px-5 py-4 sm:px-6">
+        <DialogHeader className="flex flex-row items-center justify-between gap-4 border-b border-border bg-popover px-5 py-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="grid size-10 shrink-0 place-items-center rounded-xl border border-[#53583a] bg-[#303326] text-[#c3ca8d] shadow-[0_0_20px_rgba(167,173,120,0.08)]">
+            <div className="grid size-10 shrink-0 place-items-center rounded-xl border border-border bg-accent text-primary shadow-[0_0_20px_rgba(167,173,120,0.08)]">
               <Sparkles size={18} strokeWidth={1.8} />
             </div>
             <div className="min-w-0">
               <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-                <DialogTitle className="truncate text-[15px] font-semibold tracking-[-0.15px] text-[#eeede8] sm:text-base">
+                <DialogTitle className="truncate text-[15px] font-semibold tracking-[-0.15px] text-foreground sm:text-base">
                   {operationLabels[dialogData.operation]}
                 </DialogTitle>
-                <span className="rounded-full border border-[#393a32] bg-[#1b1c19] px-2 py-0.5 text-[10px] font-medium text-[#a5a397]">
+                <span className="rounded-full border border-border bg-background px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
                   {dialogData.date}
                 </span>
               </div>
-              <DialogDescription className="mt-1 text-[12px] leading-relaxed text-[#85837b]">
+              <DialogDescription className="mt-1 text-[12px] leading-relaxed text-muted-foreground">
                 Review your original input and generated result.
               </DialogDescription>
             </div>
@@ -85,7 +85,7 @@ export default function HistoryDetailDialog({
             value={dialogData.response}
           />
         </div>
-        <Separator className="bg-[#303030]" />
+        <Separator className="bg-muted" />
         <DialogFooter className="flex-row flex-wrap justify-end gap-2 px-5 py-3.5">
           <DialogClose
             render={
@@ -93,7 +93,7 @@ export default function HistoryDetailDialog({
                 type="button"
                 variant="outline"
                 size="xs"
-                className="h-8 rounded-md border-[#393939] bg-[#242424] px-3 text-[13px] text-[#deddd8] hover:bg-[#303030]"
+                className="h-8 rounded-md border-border bg-secondary px-3 text-[13px] text-foreground hover:bg-muted"
               />
             }
           >
@@ -102,7 +102,7 @@ export default function HistoryDetailDialog({
           <Button
             type="button"
             size="xs"
-            className="h-8 rounded-md border border-primary bg-primary px-3 text-[13px] font-semibold text-primary-foreground hover:bg-[#b4ba88]"
+            className="h-8 rounded-md border border-primary bg-primary px-3 text-[13px] font-semibold text-primary-foreground hover:bg-primary/90"
             disabled={
               isDocumentSubmitting ||
               isDocumentSaved 

@@ -9,10 +9,18 @@ const db = client.db();
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL,
   database: mongodbAdapter(db),
+
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: true,
   },
+
+  user: {
+    changeEmail: {
+      enabled: true,
+    },
+  },
+
   emailVerification: {
     sendOnSignUp: true,
     sendOnSignIn: true,
@@ -26,7 +34,7 @@ export const auth = betterAuth({
         html: `
           <div>
             <h1>Welcome to Lexora!</h1>
-            <p>Please verify your email address to activate your account.</p>
+            <p>Please verify your email address.</p>
             <a href="${url}">Verify Email Address</a>
             <p>This link expires in one hour.</p>
           </div>
@@ -36,6 +44,7 @@ export const auth = betterAuth({
       });
     },
   },
+
   socialProviders: {
     google: {
       clientId: process.env.GOOGLE_CLIENT_ID!,

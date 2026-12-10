@@ -9,7 +9,7 @@ export default function NoRecentHistory() {
       <h3 className="text-sm font-semibold text-foreground">
         No recent activity
       </h3>
-      <p className="mt-1.5 max-w-[260px] text-[12px] leading-relaxed text-[#8f8d86]">
+      <p className="mt-1.5 max-w-[260px] text-[12px] leading-relaxed text-muted-foreground">
         Your writing activity will appear here after you use a tool.
       </p>
     </div>

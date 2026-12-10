@@ -24,7 +24,7 @@ export default function SettingsPanel({
       </CardHeader>
       <CardContent className="px-0 pt-[6px]">{children}</CardContent>
       <div className="mt-[18px] flex justify-end">
-        <Button className="h-8 rounded-md border border-primary bg-primary px-[10px] text-[13px] font-semibold text-primary-foreground hover:bg-[#b4ba88]">
+        <Button className="h-8 rounded-md border border-primary bg-primary px-[10px] text-[13px] font-semibold text-primary-foreground hover:bg-primary/90">
           Save changes
         </Button>
       </div>

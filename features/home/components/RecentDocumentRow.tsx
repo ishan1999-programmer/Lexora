@@ -7,8 +7,8 @@ export default function RecentDocumentRow({
   date,
 }: RecentDocumentRowProps) {
   return (
-    <div className="flex items-center gap-3 rounded-[5px] px-[10px] py-[11px] transition-colors hover:bg-[#222]">
-      <div className="grid h-8 w-[29px] shrink-0 place-items-center rounded-[5px] bg-[#292929] text-[15px] text-[#aaa]">
+    <div className="flex items-center gap-3 rounded-[5px] px-[10px] py-[11px] transition-colors hover:bg-muted">
+      <div className="grid h-8 w-[29px] shrink-0 place-items-center rounded-[5px] bg-border text-[15px] text-muted-foreground">
         <FileText size={14} strokeWidth={1.7} />
       </div>
       <div className="min-w-0 flex-1">
@@ -19,7 +19,7 @@ export default function RecentDocumentRow({
           {response}
         </p>
       </div>
-      <time className="shrink-0 text-[12px] text-[#6c6b68]">{date}</time>
+      <time className="shrink-0 text-[12px] text-muted-foreground">{date}</time>
     </div>
   );
 }
