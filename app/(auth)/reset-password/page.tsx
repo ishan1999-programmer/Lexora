@@ -8,7 +8,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import PasswordInput from "@/components/common/PasswordInput";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/authClient";
 import { ArrowLeft, CheckCircle2, KeyRound, Leaf } from "lucide-react";
@@ -129,9 +129,8 @@ export default function ResetPasswordPage() {
                   <Label htmlFor="new-password" className="text-[13px]">
                     New password
                   </Label>
-                  <Input
+                  <PasswordInput
                     id="new-password"
-                    type="password"
                     autoComplete="new-password"
                     placeholder="Enter a new password"
                     className="h-10 rounded-xl border-border bg-background px-3.5 text-[13px] placeholder:text-muted-foreground focus-visible:border-primary/70 focus-visible:ring-primary/20"
@@ -145,9 +144,8 @@ export default function ResetPasswordPage() {
                   <Label htmlFor="confirm-password" className="text-[13px]">
                     Confirm new password
                   </Label>
-                  <Input
+                  <PasswordInput
                     id="confirm-password"
-                    type="password"
                     autoComplete="new-password"
                     placeholder="Re-enter your new password"
                     className="h-10 rounded-xl border-border bg-background px-3.5 text-[13px] placeholder:text-muted-foreground focus-visible:border-primary/70 focus-visible:ring-primary/20"

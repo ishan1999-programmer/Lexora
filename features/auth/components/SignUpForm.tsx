@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
 import { Input } from "@/components/ui/input";
+import PasswordInput from "@/components/common/PasswordInput";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import React, { useEffect, useState } from "react";
@@ -267,9 +268,8 @@ export default function SignUpForm() {
               >
                 Password
               </Label>
-              <Input
+              <PasswordInput
                 id="signup-password"
-                type="password"
                 autoComplete="new-password"
                 placeholder="Create a password"
                 className="h-10 rounded-xl border-border bg-background px-3.5 text-[13px] placeholder:text-muted-foreground focus-visible:border-primary/70 focus-visible:ring-primary/20"

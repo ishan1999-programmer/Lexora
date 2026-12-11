@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import { Input } from "@/components/ui/input";
+import PasswordInput from "@/components/common/PasswordInput";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import {
@@ -106,9 +106,8 @@ export default function ChangePasswordDialog() {
               <Label htmlFor="current-password" className="text-[13px]">
                 Current password
               </Label>
-              <Input
+              <PasswordInput
                 id="current-password"
-                type="password"
                 autoComplete="current-password"
                 placeholder="Enter your current password"
                 className="h-10 rounded-lg border-input bg-background text-sm"
@@ -123,9 +122,8 @@ export default function ChangePasswordDialog() {
               <Label htmlFor="new-password" className="text-[13px]">
                 New password
               </Label>
-              <Input
+              <PasswordInput
                 id="new-password"
-                type="password"
                 autoComplete="new-password"
                 placeholder="Enter a new password"
                 className="h-10 rounded-lg border-input bg-background text-sm"
@@ -140,10 +138,9 @@ export default function ChangePasswordDialog() {
               <Label htmlFor="confirm-password" className="text-[13px]">
                 Confirm new password
               </Label>
-              <Input
+              <PasswordInput
                 id="confirm-password"
                 name="confirmPassword"
-                type="password"
                 autoComplete="new-password"
                 placeholder="Re-enter your new password"
                 className="h-10 rounded-lg border-input bg-background text-sm"
