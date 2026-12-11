@@ -5,6 +5,7 @@ import Document from "@/models/document.model";
 import History from "@/models/history.model";
 import { waitUntil } from "@vercel/functions";
 import clientPromise from "@/lib/mongoClient";
+import dbConnect from "./mongodb";
 
 const client = await clientPromise;
 const db = client.db();
@@ -51,6 +52,8 @@ export const auth = betterAuth({
       enabled: true,
 
       beforeDelete: async (user) => {
+        await dbConnect();
+
         await Document.deleteMany({
           user: user.id,
         });
