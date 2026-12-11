@@ -1,12 +1,12 @@
 import { betterAuth } from "better-auth";
-import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { createLexoraEmail, sendEmail } from "./email";
 import Document from "@/models/document.model";
 import History from "@/models/history.model";
 import { waitUntil } from "@vercel/functions";
+import clientPromise from "@/lib/mongoClient";
 
-const client = new MongoClient(process.env.MONGODB_URI as string);
+const client = await clientPromise;
 const db = client.db();
 
 export const auth = betterAuth({
