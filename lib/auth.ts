@@ -15,12 +15,14 @@ export const auth = betterAuth({
       handler: waitUntil,
     },
   },
+
   baseURL: process.env.BETTER_AUTH_URL,
   database: mongodbAdapter(db),
 
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: true,
+
     sendResetPassword: async ({ user, url }) => {
       const email = createLexoraEmail({
         preheader: "Let’s get you back into your Lexora account.",
@@ -47,6 +49,7 @@ export const auth = betterAuth({
 
     deleteUser: {
       enabled: true,
+
       beforeDelete: async (user) => {
         await Document.deleteMany({
           user: user.id,
@@ -68,7 +71,7 @@ export const auth = betterAuth({
           note: "If you didn’t request this, you can safely ignore this email. Your account will remain active.",
         });
 
-        void sendEmail({
+        await sendEmail({
           to: user.email,
           subject: "Your Lexora account deletion request",
           ...email,
@@ -96,12 +99,10 @@ export const auth = betterAuth({
         note: "This verification link expires in one hour. If you didn’t create a Lexora account, you can ignore this email.",
       });
 
-      void sendEmail({
+      await sendEmail({
         to: user.email,
         subject: "Welcome to Lexora — one quick step to get started",
         ...email,
-      }).catch((error) => {
-        console.error("Could not send verification email:", error);
       });
     },
   },
