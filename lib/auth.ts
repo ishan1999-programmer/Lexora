@@ -4,11 +4,17 @@ import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { createLexoraEmail, sendEmail } from "./email";
 import Document from "@/models/document.model";
 import History from "@/models/history.model";
+import { waitUntil } from "@vercel/functions";
 
 const client = new MongoClient(process.env.MONGODB_URI as string);
 const db = client.db();
 
 export const auth = betterAuth({
+  advanced: {
+    backgroundTasks: {
+      handler: waitUntil,
+    },
+  },
   baseURL: process.env.BETTER_AUTH_URL,
   database: mongodbAdapter(db),
 
