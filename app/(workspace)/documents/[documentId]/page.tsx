@@ -5,15 +5,22 @@ import Document from "@/models/document.model";
 import { connection } from "next/server";
 import mongoose from "mongoose";
 import type { DocumentPageProps } from "@/features/documents/types/document";
+import { headers } from "next/headers";
+import { auth } from "@/lib/auth";
 
 export default async function DocumentPage({ params }: DocumentPageProps) {
   await connection();
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  const user = session?.user?.id || "";
   const { documentId } = await params;
   if (!mongoose.Types.ObjectId.isValid(documentId)) {
     return <DocumentNotFound />;
   }
   await dbConnect();
-  const document = await Document.findById(documentId).lean();
+  const document = await Document.findOne({ user, _id: documentId }).lean();
   if (!document) {
     return <DocumentNotFound />;
   }

@@ -8,8 +8,10 @@ import mongoose from "mongoose";
 import type {
   CreateDocumentInput,
   UpdateDocumentInput,
+  DeleteDocumentInput,
 } from "@/features/documents/types/document";
 import { operationValues } from "@/types/operation";
+import { revalidatePath } from "next/cache";
 
 const createDocumentSchema = z.object({
   title: z.string().nonempty("Cannot be empty"),
@@ -20,6 +22,12 @@ const createDocumentSchema = z.object({
 const updateDocumentSchema = z.object({
   title: z.string(),
   response: z.string(),
+  id: z.string().refine((val) => mongoose.isValidObjectId(val), {
+    message: "Invalid MongoDB ObjectId",
+  }),
+});
+
+const deleteDocumentSchema = z.object({
   id: z.string().refine((val) => mongoose.isValidObjectId(val), {
     message: "Invalid MongoDB ObjectId",
   }),
@@ -110,6 +118,54 @@ export async function updateDocument(document: UpdateDocumentInput) {
     return {
       success: false,
       message: "Document updation failed",
+    };
+  }
+}
+
+export async function deleteDocument(document: DeleteDocumentInput) {
+  try {
+    const session = await auth.api.getSession({
+      headers: await headers(),
+    });
+
+    if (!session) {
+      return {
+        success: false,
+        message: "Unauthorized",
+      };
+    }
+    const { id: documentId } = deleteDocumentSchema.parse(document);
+    const { id: user } = session.user;
+
+    await dbConnect();
+
+    const deletedDocument = await Document.findOneAndDelete({
+      user,
+      _id: documentId,
+    });
+
+    if (!deletedDocument) {
+      return {
+        success: false,
+        message: "Document not found",
+      };
+    }
+    revalidatePath("/documents");
+    return {
+      success: true,
+      message: "Document deleted",
+    };
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      return {
+        success: false,
+        message: "Document invalid",
+      };
+    }
+
+    return {
+      success: false,
+      message: "Document deletion failed",
     };
   }
 }

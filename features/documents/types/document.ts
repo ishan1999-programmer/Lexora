@@ -42,3 +42,7 @@ export interface UpdateDocumentInput {
   response: string;
   id: string;
 }
+
+export interface DeleteDocumentInput {
+  id: string;
+}
