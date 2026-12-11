@@ -1,36 +1,116 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lexora
 
-## Getting Started
+Lexora is an AI writing assistant I built to help with common writing tasks. It can summarize text, improve writing, change tone, draft emails, and translate text. Users can save results as documents and come back to their previous work in History.
 
-First, run the development server:
+I built this project to learn how AI features fit into a full-stack app, from validating a request to saving the result for a signed-in user.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Features
+
+- **Summarize:** create concise, balanced, or detailed summaries in paragraph or bullet point form.
+- **Improve writing:** focus on clarity and flow, grammar, conciseness, or professional polish.
+- **Change tone:** rewrite text in a professional, friendly, confident, academic, or empathetic tone.
+- **Generate email:** draft an email by choosing its purpose, tone, and whether it should include a subject.
+- **Translate:** translate between English, Hindi, Spanish, and French.
+- **Documents:** save generated results, search and filter documents, edit them, and delete them.
+- **History:** review past AI requests, compare the original text with the result, copy either side, and save a result as a document.
+- **Accounts:** sign up with email and password or Google, verify an email address, reset or change a password, and request account deletion.
+- **Appearance:** choose dark, light, or system theme.
+
+## Tech stack
+
+- Next.js App Router and TypeScript
+- Tailwind CSS and Shadcn UI
+- Google Gemini API
+- MongoDB and Mongoose
+- Better Auth
+- Resend for verification, password reset, and account deletion emails
+
+## How it works
+
+1. A signed-in user chooses a writing tool and enters text and options.
+2. The app sends the request to `/api/ai/generate`.
+3. The API checks the session and validates the input with a Zod schema specific to the selected operation.
+4. The server sends the validated request to Gemini and checks the returned title and text.
+5. The request and generated result are saved to the user's History. The user can then save the result as a document.
+
+Document actions also check the current session and scope updates and deletions to the signed-in user. Workspace pages are protected by a server-side session check.
+
+## Run locally
+
+You need Node.js, npm, and a MongoDB database.
+
+1. Clone the repository and install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+2. Create a `.env.local` file in the project root and add the variables below.
+
+3. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+4. Open [http://localhost:3000](http://localhost:3000).
+
+## Environment variables
+
+```env
+MONGODB_URI=
+BETTER_AUTH_SECRET=
+BETTER_AUTH_URL=http://localhost:3000
+GEMINI_API_KEY=
+RESEND_API_KEY=
+EMAIL_FROM="Lexora <your-verified-sender@your-domain.com>"
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Create a MongoDB database and put its connection string in `MONGODB_URI`.
+- Set `BETTER_AUTH_SECRET` to a long, private random value. Keep it out of source control.
+- Create a Gemini API key and add it to `GEMINI_API_KEY`.
+- Set up Resend and use a sender address verified with Resend for `EMAIL_FROM`.
+- Google sign-in requires OAuth credentials. Configure the local app URL and Better Auth callback URL in your Google OAuth settings.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The repository ignores `.env*` files. Don’t commit your local environment file or API keys.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+```text
+app/          Routes, layouts, loading states, and the AI API route
+features/     Feature-specific components, types, and server actions
+components/   Shared UI and layout components
+models/       Mongoose models for documents and history
+lib/          Auth, database, Gemini, email, and shared utilities
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Project decisions
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- The AI API validates each operation separately, so a tool only accepts its own options.
+- Gemini calls happen on the server. The API key is not sent to the browser.
+- History and documents are associated with the authenticated user.
+- Pages that load database data use server components; interactive forms and filters use client components.
+- Email links use a shared Lexora template with both HTML and plain-text content.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Current gaps
 
-## Deploy on Vercel
+This is still a work in progress. A few things I plan to finish:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Writing preference selections in Settings are not saved or applied yet.
+- History entries cannot be deleted individually or cleared in bulk.
+- Email change is enabled in the auth configuration, but there is no email change screen yet.
+- Terms of Service and Privacy Policy need real pages and links.
+- Password validation currently checks length, uppercase, lowercase, and a number. It does not require a special character.
+- The AI endpoint does not have rate limiting or a maximum input length yet.
+- An automated test suite has not been added.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Available scripts
+
+```bash
+npm run dev    # Start the local development server
+npm run lint   # Run ESLint
+npm run build  # Create a production build
+npm run start  # Start the production server
+```
