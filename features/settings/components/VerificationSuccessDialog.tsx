@@ -6,7 +6,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { CheckCircle2, MailCheck } from "lucide-react";
+import { MailCheck } from "lucide-react";
 
 export default function VerificationSuccessDialog() {
   return (
@@ -23,13 +23,6 @@ export default function VerificationSuccessDialog() {
           your Lexora account.
         </DialogDescription>
       </DialogHeader>
-      <div className="flex items-start gap-3 px-6 py-5 text-left">
-        <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
-        <p className="text-[13px] leading-relaxed text-muted-foreground">
-          Your account will remain active until you confirm the request using
-          that link.
-        </p>
-      </div>
       <DialogFooter className="border-t border-border px-6 py-4">
         <DialogClose
           render={

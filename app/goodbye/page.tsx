@@ -1,13 +1,12 @@
 import { Button } from "@/components/ui/button";
 import {
   Card,
-  CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Check, Leaf, ShieldCheck } from "lucide-react";
+import { Check, Trash2 } from "lucide-react";
 import Link from "next/link";
 
 export default function GoodbyePage() {
@@ -16,43 +15,41 @@ export default function GoodbyePage() {
       <div className="pointer-events-none absolute left-1/2 top-1/3 size-[420px] -translate-x-1/2 rounded-full bg-primary/[0.05] blur-[120px]" />
 
       <Card className="relative w-full max-w-[480px] gap-0 rounded-2xl border-border bg-card/95 px-6 py-7 text-center shadow-[0_24px_80px_rgba(0,0,0,0.2)] backdrop-blur sm:px-9 sm:py-9">
-        <CardHeader className="items-center gap-0 p-0">
-          <div className="mb-5 flex size-14 items-center justify-center rounded-2xl border border-primary/25 bg-primary/10 text-primary shadow-[0_0_30px_rgba(167,173,120,0.12)]">
-            <div className="relative grid size-8 place-items-center">
-              <Leaf className="size-8" strokeWidth={1.8} />
-              <span className="absolute -right-1 -bottom-1 grid size-4 place-items-center rounded-full bg-primary text-primary-foreground ring-2 ring-card">
-                <Check className="size-2.5" strokeWidth={3} />
-              </span>
+        <CardHeader className="flex flex-col items-center gap-3 px-7 pb-3 pt-8 text-center sm:px-9 sm:pt-9">
+          {/* Deletion success icon */}
+          <div className="relative flex size-14 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 text-primary shadow-[0_0_28px_rgba(167,173,120,0.12)]">
+            <Trash2 size={25} strokeWidth={1.8} />
+
+            <div className="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full border-2 border-card bg-primary text-primary-foreground">
+              <Check size={12} strokeWidth={3} />
             </div>
           </div>
+
           <CardTitle className="font-heading text-[25px] font-bold tracking-tight text-foreground sm:text-[28px]">
-            Your account has been deleted
+            Account successfully deleted
           </CardTitle>
+
           <CardDescription className="mt-2 max-w-[360px] text-sm leading-relaxed text-muted-foreground">
-            Your Lexora account and its saved documents and writing history have
-            been permanently removed.
+            Your Lexora account, along with all your saved documents and writing
+            history, has been permanently deleted.
           </CardDescription>
         </CardHeader>
 
-        <CardContent className="px-0 pt-6">
-          <div className="flex items-start gap-3 rounded-xl border border-border bg-muted/60 px-4 py-3.5 text-left">
-            <ShieldCheck className="mt-0.5 size-[18px] shrink-0 text-primary" />
-            <p className="text-[13px] leading-relaxed text-muted-foreground">
-              You have been signed out. You can create a new account whenever
-              you’re ready.
-            </p>
-          </div>
-        </CardContent>
-
         <CardFooter className="flex-col gap-4 p-0 pt-6">
-          <Link href="/signin">
+          <Link href="/signin" className="w-full">
             <Button className="h-10 w-full rounded-lg bg-primary font-semibold text-primary-foreground hover:bg-primary/90">
               Return to sign in
             </Button>
           </Link>
-          <p className="text-xs text-muted-foreground">
-            Thank you for spending time with Lexora.
-          </p>
+
+          <div className="space-y-1 pt-2">
+            <p className="text-xs font-medium text-foreground">
+              Thank you for being a part of Lexora.
+            </p>
+            <p className="text-xs text-muted-foreground">
+              We're sorry to see you go! You're always welcome to join us again.
+            </p>
+          </div>
         </CardFooter>
       </Card>
     </main>
