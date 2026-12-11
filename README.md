@@ -74,8 +74,6 @@ GOOGLE_CLIENT_SECRET=
 - Set up Resend and use a sender address verified with Resend for `EMAIL_FROM`.
 - Google sign-in requires OAuth credentials. Configure the local app URL and Better Auth callback URL in your Google OAuth settings.
 
-The repository ignores `.env*` files. Don’t commit your local environment file or API keys.
-
 ## Project structure
 
 ```text
@@ -93,18 +91,6 @@ lib/          Auth, database, Gemini, email, and shared utilities
 - History and documents are associated with the authenticated user.
 - Pages that load database data use server components; interactive forms and filters use client components.
 - Email links use a shared Lexora template with both HTML and plain-text content.
-
-## Current gaps
-
-This is still a work in progress. A few things I plan to finish:
-
-- Writing preference selections in Settings are not saved or applied yet.
-- History entries cannot be deleted individually or cleared in bulk.
-- Email change is enabled in the auth configuration, but there is no email change screen yet.
-- Terms of Service and Privacy Policy need real pages and links.
-- Password validation currently checks length, uppercase, lowercase, and a number. It does not require a special character.
-- The AI endpoint does not have rate limiting or a maximum input length yet.
-- An automated test suite has not been added.
 
 ## Available scripts
 
