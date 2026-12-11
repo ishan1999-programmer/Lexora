@@ -22,6 +22,7 @@ import { formatDate } from "@/utils/formatDate";
 import History from "@/models/history.model";
 import Greeting from "@/features/home/components/Greeting";
 import { operationLabels } from "@/types/operation";
+import { redirect } from "next/navigation";
 
 const writingTools = [
   {
@@ -58,9 +59,14 @@ const writingTools = [
 
 export default async function Home() {
   await connection();
-  await dbConnect();
   const session = await getSession();
-  const user = session?.user?.id || "";
+  const user = session?.user?.id;
+
+  if (!user) {
+    redirect("/signin");
+  }
+
+  await dbConnect();
   const fullname = session?.user?.name || "";
   const name = fullname.split(" ")[0];
   const documents = await Document.find({ user })

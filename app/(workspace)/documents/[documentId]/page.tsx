@@ -7,6 +7,7 @@ import mongoose from "mongoose";
 import type { DocumentPageProps } from "@/features/documents/types/document";
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
+import { redirect } from "next/navigation";
 
 export default async function DocumentPage({ params }: DocumentPageProps) {
   await connection();
@@ -14,7 +15,11 @@ export default async function DocumentPage({ params }: DocumentPageProps) {
     headers: await headers(),
   });
 
-  const user = session?.user?.id || "";
+  const user = session?.user?.id;
+  if (!user) {
+    redirect("/signin");
+  }
+
   const { documentId } = await params;
   if (!mongoose.Types.ObjectId.isValid(documentId)) {
     return <DocumentNotFound />;

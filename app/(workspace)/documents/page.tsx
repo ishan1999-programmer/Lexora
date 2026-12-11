@@ -7,12 +7,18 @@ import { connection } from "next/server";
 import Link from "next/link";
 import DocumentsClient from "@/features/documents/components/DocumentsClient";
 import { formatDate } from "@/utils/formatDate";
+import { redirect } from "next/navigation";
 
 export default async function DocumentsPage() {
   await connection();
-  await dbConnect();
   const session = await getSession();
   const user = session?.user?.id;
+
+  if (!user) {
+    redirect("/signin");
+  }
+
+  await dbConnect();
   const documents = await Document.find({ user })
     .sort({ updatedAt: -1 })
     .lean();

@@ -4,12 +4,18 @@ import { connection } from "next/server";
 import History from "@/models/history.model";
 import HistoryClient from "@/features/history/components/HistoryClient";
 import { formatDate } from "@/utils/formatDate";
+import { redirect } from "next/navigation";
 
 export default async function HistoryPage() {
   await connection();
-  await dbConnect();
   const session = await getSession();
   const user = session?.user?.id;
+
+  if (!user) {
+    redirect("/signin");
+  }
+
+  await dbConnect();
   const history = await History.find({ user }).sort({ createdAt: -1 }).lean();
 
   const historyData = history.map((item) => ({
