@@ -20,7 +20,7 @@ import VerificationSuccessDialog from "./VerificationSuccessDialog";
 export default function DeleteAccountDialog() {
   const [error, setError] = useState<string>("");
   const [isDeleting, setIsDeleting] = useState<boolean>(false);
-  const [isVerificationSent, setIsVerificationSent] = useState<boolean>(true);
+  const [isVerificationSent, setIsVerificationSent] = useState<boolean>(false);
 
   async function handleDeleteAccount() {
     setIsDeleting(true);
