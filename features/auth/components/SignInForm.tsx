@@ -135,9 +135,11 @@ export default function SignInForm() {
               >
                 Password
               </Label>
-              <span className="cursor-pointer text-[11px] font-medium text-primary hover:text-primary/80">
-                Forgot password?
-              </span>
+              <Link href="/forgot-password">
+                <span className="cursor-pointer text-[11px] font-medium text-primary hover:text-primary/80">
+                  Forgot password?
+                </span>
+              </Link>
             </div>
             <Input
               id="signin-password"
