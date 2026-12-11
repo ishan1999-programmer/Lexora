@@ -11,20 +11,16 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import {
-  AlertCircle,
-  AlertTriangle,
-  CheckCircle2,
-  MailCheck,
-} from "lucide-react";
+import { AlertCircle, AlertTriangle } from "lucide-react";
 import { authClient } from "@/lib/authClient";
 import { useState } from "react";
 import { Spinner } from "@/components/ui/spinner";
+import VerificationSuccessDialog from "./VerificationSuccessDialog";
 
 export default function DeleteAccountDialog() {
   const [error, setError] = useState<string>("");
   const [isDeleting, setIsDeleting] = useState<boolean>(false);
-  const [isVerificationSent, setIsVerificationSent] = useState<boolean>(false);
+  const [isVerificationSent, setIsVerificationSent] = useState<boolean>(true);
 
   async function handleDeleteAccount() {
     setIsDeleting(true);
@@ -61,36 +57,7 @@ export default function DeleteAccountDialog() {
       </DialogTrigger>
       <DialogContent className="gap-0 rounded-2xl border border-border bg-card p-0 text-foreground sm:max-w-[440px]">
         {isVerificationSent ? (
-          <>
-            <DialogHeader className="items-center border-b border-border px-6 py-8 text-center">
-              <div className="mb-3 grid size-12 place-items-center rounded-2xl border border-primary/20 bg-primary/10 text-primary">
-                <MailCheck size={22} />
-              </div>
-              <DialogTitle className="text-lg font-semibold">
-                Check your email
-              </DialogTitle>
-              <DialogDescription className="max-w-[330px] text-[13px] leading-relaxed">
-                We sent you a verification link. Open it to confirm the deletion
-                of your Lexora account.
-              </DialogDescription>
-            </DialogHeader>
-            <div className="flex items-start gap-3 px-6 py-5 text-left">
-              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
-              <p className="text-[13px] leading-relaxed text-muted-foreground">
-                Your account will remain active until you confirm the request
-                using that link.
-              </p>
-            </div>
-            <DialogFooter className="border-t border-border px-6 py-4">
-              <DialogClose
-                render={
-                  <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90" />
-                }
-              >
-                Got it
-              </DialogClose>
-            </DialogFooter>
-          </>
+          <VerificationSuccessDialog />
         ) : (
           <>
             <DialogHeader className="border-b border-border px-6 py-5 pr-12">

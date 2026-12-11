@@ -16,8 +16,8 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import React, { useEffect, useState } from "react";
 import { authClient } from "@/lib/authClient";
-import { MailCheck } from "lucide-react";
 import type { SignUpFieldErrors, SignUpUser } from "@/features/auth/types/auth";
+import VerificationSuccessCard from "./VerificationSuccessCard";
 
 export default function SignUpForm() {
   const [userDetails, setUserDetails] = useState<SignUpUser>({
@@ -135,199 +135,178 @@ export default function SignUpForm() {
     [],
   );
 
-  if (isVerificationSent) {
-    return (
-      <div className="relative left-1/2 w-[520px] max-w-[calc(100vw_-_2.5rem)] -translate-x-1/2">
-        <Card className="gap-0 rounded-2xl border-border bg-card/95 py-0 text-center shadow-[0_24px_80px_rgba(0,0,0,0.32)] backdrop-blur">
-          <CardHeader className="flex flex-col items-center gap-3 px-7 pb-3 pt-8 text-center sm:px-9 sm:pt-9">
-            <div className="flex size-14 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 text-primary shadow-[0_0_28px_rgba(167,173,120,0.12)]">
-              <MailCheck size={26} strokeWidth={1.8} />
-            </div>
-
-            <CardTitle className="font-heading text-2xl font-semibold tracking-tight">
-              Check your email
-            </CardTitle>
-
-            <CardDescription className="w-full max-w-none text-sm leading-relaxed text-muted-foreground">
-              If you're creating a new account, a verification link will be sent
-              to{" "}
-              <span className="break-words font-medium text-primary">
-                {userDetails.email}
-              </span>
-              , if eligible. Please check your inbox and spam folder.
-            </CardDescription>
-          </CardHeader>
-
-          <CardFooter className="flex-col justify-center gap-2 px-7 pb-8 pt-4">
-            <p className="text-[13px] text-muted-foreground">
-              Already have an account and verified your email?
-            </p>
-            <Link
-              href="/signin"
-              className="text-[13px] font-medium text-primary underline-offset-4 hover:text-primary/80 hover:underline"
-            >
-              Sign in to continue
-            </Link>
-          </CardFooter>
-        </Card>
-      </div>
-    );
-  }
-
   return (
     <div>
-      <Card className="gap-0 rounded-2xl border-border bg-card/95 py-0 shadow-[0_24px_80px_rgba(0,0,0,0.32)] backdrop-blur">
-        <CardHeader className="gap-1.5 px-6 pb-3 pt-5 sm:px-7 sm:pt-6">
-          <CardTitle className="font-heading text-xl font-semibold tracking-tight">
-            Create your account
-          </CardTitle>
-          <CardDescription className="text-[13px] leading-relaxed text-muted-foreground">
-            Your clearer, more confident writing starts here.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4 px-6 sm:px-7">
-          <Button
-            type="button"
-            variant="outline"
-            className="h-10 w-full rounded-xl border-border bg-secondary text-[13px] text-foreground hover:border-primary/60 hover:bg-muted"
-            disabled={isSubmitting || isGoogleSubmitting}
-            onClick={handleGoogleSignUp}
-          >
-            <span className="mr-1 font-semibold text-primary">G</span>
-            Continue with Google
-          </Button>
-          <div className="flex items-center gap-3">
-            <Separator className="flex-1 bg-border" />
-            <span className="text-[11px] text-muted-foreground">
-              or sign up with email
-            </span>
-            <Separator className="flex-1 bg-border" />
-          </div>
-          <div className="space-y-3">
-            <div className="space-y-1.5">
-              <Label htmlFor="full-name" className="text-xs text-foreground">
-                Name
-              </Label>
-              <Input
-                id="full-name"
-                autoComplete="name"
-                placeholder="Your fullname"
-                className="h-10 rounded-xl border-border bg-background px-3.5 text-[13px] placeholder:text-muted-foreground focus-visible:border-primary/70 focus-visible:ring-primary/20"
-                value={userDetails.name}
-                name="name"
-                onChange={handleUserDetailsChange}
+      <Card
+        className={`gap-0 rounded-2xl border-border bg-card/95 py-0 shadow-[0_24px_80px_rgba(0,0,0,0.32)] backdrop-blur ${
+          isVerificationSent ? "text-center" : ""
+        }`}
+      >
+        {isVerificationSent ? (
+          <VerificationSuccessCard email={userDetails.email} />
+        ) : (
+          <>
+            <CardHeader className="gap-1.5 px-6 pb-3 pt-5 sm:px-7 sm:pt-6">
+              <CardTitle className="font-heading text-xl font-semibold tracking-tight">
+                Create your account
+              </CardTitle>
+              <CardDescription className="text-[13px] leading-relaxed text-muted-foreground">
+                Your clearer, more confident writing starts here.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4 px-6 sm:px-7">
+              <Button
+                type="button"
+                variant="outline"
+                className="h-10 w-full rounded-xl border-border bg-secondary text-[13px] text-foreground hover:border-primary/60 hover:bg-muted"
                 disabled={isSubmitting || isGoogleSubmitting}
-                maxLength={80}
-                aria-invalid={Boolean(fieldErrors.name)}
-                aria-describedby={
-                  fieldErrors.name ? "signup-name-error" : undefined
-                }
-              />
-              {fieldErrors.name && (
-                <p
-                  id="signup-name-error"
-                  className="text-[11px] leading-relaxed text-destructive"
-                >
-                  {fieldErrors.name}
-                </p>
-              )}
-            </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="signup-email" className="text-xs text-foreground">
-                Email
-              </Label>
-              <Input
-                id="signup-email"
-                type="email"
-                autoComplete="email"
-                placeholder="you@example.com"
-                className="h-10 rounded-xl border-border bg-background px-3.5 text-[13px] placeholder:text-muted-foreground focus-visible:border-primary/70 focus-visible:ring-primary/20"
-                value={userDetails.email}
-                name="email"
-                onChange={handleUserDetailsChange}
-                disabled={isSubmitting || isGoogleSubmitting}
-                maxLength={254}
-                aria-invalid={Boolean(fieldErrors.email)}
-                aria-describedby={
-                  fieldErrors.email ? "signup-email-error" : undefined
-                }
-              />
-              {fieldErrors.email && (
-                <p
-                  id="signup-email-error"
-                  className="text-[11px] leading-relaxed text-destructive"
-                >
-                  {fieldErrors.email}
-                </p>
-              )}
-            </div>
-            <div className="space-y-1.5">
-              <Label
-                htmlFor="signup-password"
-                className="text-xs text-foreground"
+                onClick={handleGoogleSignUp}
               >
-                Password
-              </Label>
-              <PasswordInput
-                id="signup-password"
-                autoComplete="new-password"
-                placeholder="Create a password"
-                className="h-10 rounded-xl border-border bg-background px-3.5 text-[13px] placeholder:text-muted-foreground focus-visible:border-primary/70 focus-visible:ring-primary/20"
-                value={userDetails.password}
-                name="password"
-                onChange={handleUserDetailsChange}
+                <span className="mr-1 font-semibold text-primary">G</span>
+                Continue with Google
+              </Button>
+              <div className="flex items-center gap-3">
+                <Separator className="flex-1 bg-border" />
+                <span className="text-[11px] text-muted-foreground">
+                  or sign up with email
+                </span>
+                <Separator className="flex-1 bg-border" />
+              </div>
+              <div className="space-y-3">
+                <div className="space-y-1.5">
+                  <Label
+                    htmlFor="full-name"
+                    className="text-xs text-foreground"
+                  >
+                    Name
+                  </Label>
+                  <Input
+                    id="full-name"
+                    autoComplete="name"
+                    placeholder="Your fullname"
+                    className="h-10 rounded-xl border-border bg-background px-3.5 text-[13px] placeholder:text-muted-foreground focus-visible:border-primary/70 focus-visible:ring-primary/20"
+                    value={userDetails.name}
+                    name="name"
+                    onChange={handleUserDetailsChange}
+                    disabled={isSubmitting || isGoogleSubmitting}
+                    maxLength={80}
+                    aria-invalid={Boolean(fieldErrors.name)}
+                    aria-describedby={
+                      fieldErrors.name ? "signup-name-error" : undefined
+                    }
+                  />
+                  {fieldErrors.name && (
+                    <p
+                      id="signup-name-error"
+                      className="text-[11px] leading-relaxed text-destructive"
+                    >
+                      {fieldErrors.name}
+                    </p>
+                  )}
+                </div>
+                <div className="space-y-1.5">
+                  <Label
+                    htmlFor="signup-email"
+                    className="text-xs text-foreground"
+                  >
+                    Email
+                  </Label>
+                  <Input
+                    id="signup-email"
+                    type="email"
+                    autoComplete="email"
+                    placeholder="you@example.com"
+                    className="h-10 rounded-xl border-border bg-background px-3.5 text-[13px] placeholder:text-muted-foreground focus-visible:border-primary/70 focus-visible:ring-primary/20"
+                    value={userDetails.email}
+                    name="email"
+                    onChange={handleUserDetailsChange}
+                    disabled={isSubmitting || isGoogleSubmitting}
+                    maxLength={254}
+                    aria-invalid={Boolean(fieldErrors.email)}
+                    aria-describedby={
+                      fieldErrors.email ? "signup-email-error" : undefined
+                    }
+                  />
+                  {fieldErrors.email && (
+                    <p
+                      id="signup-email-error"
+                      className="text-[11px] leading-relaxed text-destructive"
+                    >
+                      {fieldErrors.email}
+                    </p>
+                  )}
+                </div>
+                <div className="space-y-1.5">
+                  <Label
+                    htmlFor="signup-password"
+                    className="text-xs text-foreground"
+                  >
+                    Password
+                  </Label>
+                  <PasswordInput
+                    id="signup-password"
+                    autoComplete="new-password"
+                    placeholder="Create a password"
+                    className="h-10 rounded-xl border-border bg-background px-3.5 text-[13px] placeholder:text-muted-foreground focus-visible:border-primary/70 focus-visible:ring-primary/20"
+                    value={userDetails.password}
+                    name="password"
+                    onChange={handleUserDetailsChange}
+                    disabled={isSubmitting || isGoogleSubmitting}
+                    maxLength={128}
+                    aria-invalid={Boolean(fieldErrors.password)}
+                    aria-describedby={
+                      fieldErrors.password ? "signup-password-error" : undefined
+                    }
+                  />
+                  {fieldErrors.password && (
+                    <p
+                      id="signup-password-error"
+                      className="text-[11px] leading-relaxed text-destructive"
+                    >
+                      {fieldErrors.password}
+                    </p>
+                  )}
+                </div>
+              </div>
+              <Button
+                type="button"
+                className="h-10 w-full rounded-xl bg-primary text-[13px] font-semibold text-primary-foreground shadow-[0_5px_20px_rgba(167,173,120,0.12)] hover:bg-primary/90"
                 disabled={isSubmitting || isGoogleSubmitting}
-                maxLength={128}
-                aria-invalid={Boolean(fieldErrors.password)}
-                aria-describedby={
-                  fieldErrors.password ? "signup-password-error" : undefined
-                }
-              />
-              {fieldErrors.password && (
+                onClick={handleSignUp}
+              >
+                {isSubmitting && <Spinner data-icon="inline-start" />}
+                Create account
+              </Button>
+              {error && (
                 <p
-                  id="signup-password-error"
-                  className="text-[11px] leading-relaxed text-destructive"
+                  role="alert"
+                  className="text-center text-[12px] leading-relaxed text-destructive"
                 >
-                  {fieldErrors.password}
+                  {error}
                 </p>
               )}
-            </div>
-          </div>
-          <Button
-            type="button"
-            className="h-10 w-full rounded-xl bg-primary text-[13px] font-semibold text-primary-foreground shadow-[0_5px_20px_rgba(167,173,120,0.12)] hover:bg-primary/90"
-            disabled={isSubmitting || isGoogleSubmitting}
-            onClick={handleSignUp}
-          >
-            {isSubmitting && <Spinner data-icon="inline-start" />}
-            Create account
-          </Button>
-          {error && (
-            <p
-              role="alert"
-              className="text-center text-[12px] leading-relaxed text-destructive"
-            >
-              {error}
-            </p>
-          )}
-        </CardContent>
-        <CardFooter className="justify-center px-6 pb-5 pt-3 sm:px-7 sm:pb-6">
-          <p className="text-[13px] text-muted-foreground">
-            Already have an account?{" "}
-            <Link
-              href="/signin"
-              className="font-medium text-primary underline-offset-4 hover:text-primary/80 hover:underline"
-            >
-              Sign in
-            </Link>
-          </p>
-        </CardFooter>
+            </CardContent>
+            <CardFooter className="justify-center px-6 pb-5 pt-3 sm:px-7 sm:pb-6">
+              <p className="text-[13px] text-muted-foreground">
+                Already have an account?{" "}
+                <Link
+                  href="/signin"
+                  className="font-medium text-primary underline-offset-4 hover:text-primary/80 hover:underline"
+                >
+                  Sign in
+                </Link>
+              </p>
+            </CardFooter>
+          </>
+        )}
       </Card>
-      <p className="mt-3 text-center text-[11px] leading-relaxed text-muted-foreground">
-        By creating an account, you agree to our{" "}
-        <span className="text-muted-foreground">Terms of Service</span> and{" "}
-        <span className="text-muted-foreground">Privacy Policy</span>.
-      </p>
+      {!isVerificationSent && (
+        <p className="mt-3 text-center text-[11px] leading-relaxed text-muted-foreground">
+          By creating an account, you agree to our{" "}
+          <span className="text-muted-foreground">Terms of Service</span> and{" "}
+          <span className="text-muted-foreground">Privacy Policy</span>.
+        </p>
+      )}
     </div>
   );
 }

@@ -11,8 +11,9 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
+import ResetLinkSuccessCard from "@/features/auth/components/ResetLinkSuccessCard";
 import { authClient } from "@/lib/authClient";
-import { ArrowLeft, CheckCircle2, Leaf, Mail, MailCheck } from "lucide-react";
+import { ArrowLeft, Leaf, Mail } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -61,43 +62,7 @@ export default function ForgotPasswordPage() {
 
         <Card className="gap-0 rounded-2xl border-border bg-card/95 py-0 shadow-[0_24px_80px_rgba(0,0,0,0.28)] backdrop-blur">
           {isResetLinkSent ? (
-            <>
-              <CardHeader className="flex flex-col items-center gap-3 px-7 pb-3 pt-8 text-center sm:px-9 sm:pt-9">
-                <div className="flex size-14 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 text-primary shadow-[0_0_28px_rgba(167,173,120,0.12)]">
-                  <MailCheck size={26} strokeWidth={1.8} />
-                </div>
-                <CardTitle className="font-heading text-2xl font-semibold tracking-tight">
-                  Check your email
-                </CardTitle>
-                <CardDescription className="max-w-[390px] text-sm leading-relaxed text-muted-foreground">
-                  If an account exists with the email address you entered,
-                  you’ll receive a password reset link shortly. Please check
-                  your inbox and spam folder.
-                </CardDescription>
-              </CardHeader>
-
-              <CardContent className="px-7 pb-6 pt-3 sm:px-9">
-                <div className="flex items-start gap-3 rounded-xl border border-border bg-muted/60 px-4 py-3.5 text-left">
-                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
-                  <p className="text-[13px] leading-relaxed text-muted-foreground">
-                    Once you receive the email, follow its link to choose a new
-                    password.
-                  </p>
-                </div>
-              </CardContent>
-
-              <CardFooter className="justify-center border-t border-border px-6 py-4 sm:px-7">
-                <Button
-                  variant="link"
-                  className="h-auto gap-2 p-0 text-[13px] font-medium text-muted-foreground no-underline hover:text-foreground hover:no-underline"
-                  nativeButton={false}
-                  render={<Link href="/signin" />}
-                >
-                  <ArrowLeft size={14} />
-                  Back to sign in
-                </Button>
-              </CardFooter>
-            </>
+            <ResetLinkSuccessCard />
           ) : (
             <>
               <CardHeader className="flex flex-col items-center gap-3 px-7 pb-3 pt-8 text-center sm:px-9 sm:pt-9">
